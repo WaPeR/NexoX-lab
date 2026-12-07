@@ -1,16 +1,17 @@
 ---
-title: "Duskfade recibe Coliseum, un DLC gratuito lleno de desafíos"
-description: "Weird Beluga añade al plataformas un modo de combate y plataformas con nuevos jefes, doblaje al español y modo foto, sin coste adicional."
+title: Duskfade recibe Coliseum, un DLC gratuito lleno de desafíos
+description: Weird Beluga añade al plataformas un modo de combate y plataformas
+  con nuevos jefes, doblaje al español y modo foto, sin coste adicional.
 date: 2026-12-07T18:00:00.000Z
 featured: false
-image: "https://images.nintendolife.com/e148f9ad7dea8/large.jpg"
+image: https://images.nintendolife.com/e148f9ad7dea8/large.jpg
 imageAlt: ""
 platforms:
   - PC
   - Nintendo Switch 2
-sourceName: "Nintendo Life"
-sourceUrl: "https://www.nintendolife.com/news/2026/12/duskfade-the-beautiful-kingdom-hearts-esque-3d-platformer-is-getting-free-dlc"
-draft: true
+sourceName: Nintendo Life
+sourceUrl: https://www.nintendolife.com/news/2026/12/duskfade-the-beautiful-kingdom-hearts-esque-3d-platformer-is-getting-free-dlc
+draft: false
 ---
 
 El estudio español Weird Beluga ha anunciado Coliseum, un DLC gratuito para Duskfade. El contenido ya está disponible en PC y llegará «muy pronto» a Nintendo Switch 2, según la desarrolladora, que no ha concretado una fecha exacta.
