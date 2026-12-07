@@ -2,7 +2,7 @@
 title: Duskfade recibe Coliseum, un DLC gratuito lleno de desafíos
 description: Weird Beluga añade al plataformas un modo de combate y plataformas
   con nuevos jefes, doblaje al español y modo foto, sin coste adicional.
-date: 2026-12-07T18:00:00.000Z
+date: 2026-12-07T22:12:00.000+01:00
 featured: false
 image: https://images.nintendolife.com/e148f9ad7dea8/large.jpg
 imageAlt: ""
