@@ -1,17 +1,18 @@
 ---
-title: "Xbox permite crear una cuenta con Google o Apple"
-description: "Microsoft empieza a desplegar el acceso con cuentas de Google y Apple para adultos, disponible en consola, PC, web y móvil."
+title: Xbox permite crear una cuenta con Google o Apple
+description: Microsoft empieza a desplegar el acceso con cuentas de Google y
+  Apple para adultos, disponible en consola, PC, web y móvil.
 date: 2026-12-07T16:00:00.000Z
 featured: false
-image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_3_D.jpg?quality=90&"
+image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_3_D.jpg?quality=90&
 imageAlt: ""
 platforms:
   - PC
   - Xbox Series X|S
   - Xbox One
-sourceName: "Xbox Wire"
-sourceUrl: "https://news.xbox.com/en-us/2026/12/07/xbox-sign-in-faster-simpler-apple-google/"
-draft: true
+sourceName: Xbox Wire
+sourceUrl: https://news.xbox.com/en-us/2026/12/07/xbox-sign-in-faster-simpler-apple-google/
+draft: false
 ---
 
 Xbox ha comenzado a permitir que los adultos creen una cuenta utilizando una cuenta de Google o de Apple que ya tengan, sin necesidad de registrar una nueva cuenta de Microsoft. La opción se está desplegando esta semana en consola, PC, web y móvil, incluida la versión de Minecraft para PC y consolas.
