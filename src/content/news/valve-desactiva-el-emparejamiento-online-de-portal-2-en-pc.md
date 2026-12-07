@@ -1,15 +1,17 @@
 ---
-title: "Valve desactiva el emparejamiento online de Portal 2 en PC por seguridad"
-description: "La compañía elimina la opción de buscar pareja online tras una actualización con correcciones de seguridad y en pleno temor a exploits en el motor Source."
-date: 2026-12-07T21:01:02.000Z
+title: Valve desactiva el emparejamiento online de Portal 2 en PC por seguridad
+description: La compañía elimina la opción de buscar pareja online tras una
+  actualización con correcciones de seguridad y en pleno temor a exploits en el
+  motor Source.
+date: 2026-12-08T00:03:00.000+01:00
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/rtEXSTFGZzEkLC9GYTpUUW-1920-80.jpg"
+image: https://cdn.mos.cms.futurecdn.net/rtEXSTFGZzEkLC9GYTpUUW-1920-80.jpg
 imageAlt: ""
 platforms:
   - PC
-sourceName: "GamesRadar"
-sourceUrl: "https://www.gamesradar.com/games/platformer/valve-disables-portal-2-co-op-matchmaking-amid-source-engine-hacking-scare/"
-draft: true
+sourceName: GamesRadar
+sourceUrl: https://www.gamesradar.com/games/platformer/valve-disables-portal-2-co-op-matchmaking-amid-source-engine-hacking-scare/
+draft: false
 ---
 
 Valve ha publicado una actualización de Portal 2 en Steam que incluye «correcciones y mejoras de seguridad». El cambio más visible es la desaparición de la opción «Buscar pareja online», el sistema que emparejaba a los jugadores con desconocidos para el modo cooperativo.
