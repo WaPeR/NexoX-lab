@@ -1,15 +1,16 @@
 ---
-title: "EA retira el aviso de IA generativa de la ficha de Iron Man en Steam"
-description: "La ficha del juego de Iron Man de EA Motive incluyó un aviso sobre el uso de IA generativa que desapareció pocas horas después, sin explicación."
+title: EA retira el aviso de IA generativa de la ficha de Iron Man en Steam
+description: La ficha del juego de Iron Man de EA Motive incluyó un aviso sobre
+  el uso de IA generativa que desapareció pocas horas después, sin explicación.
 date: 2026-12-07T19:04:57.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/EhGpD2vuiQ5r5PCeBb5dzb-1920-80.jpg"
+image: https://cdn.mos.cms.futurecdn.net/EhGpD2vuiQ5r5PCeBb5dzb-1920-80.jpg
 imageAlt: ""
 platforms:
   - PC
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/software/ai/ea-says-its-iron-man-game-may-have-used-generative-ai-and-im-pretty-sure-that-means-it-did/"
-draft: true
+sourceName: PC Gamer
+sourceUrl: https://www.pcgamer.com/software/ai/ea-says-its-iron-man-game-may-have-used-generative-ai-and-im-pretty-sure-that-means-it-did/
+draft: false
 ---
 
 La ficha de Steam de Marvel's Iron Man, el juego de EA Motive, mostró durante un tiempo un aviso sobre el uso de inteligencia artificial generativa. El texto indicaba que la IA «podría haberse utilizado» para crear contenido prerrenderizado o generado en tiempo real, y añadía que todo ese contenido era fruto de un proceso creativo dirigido por personas.
