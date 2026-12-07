@@ -4,24 +4,16 @@ import Layout from '../../layouts/Layout.astro';
 import ArticleShare from '../../components/ArticleShare.astro';
 import { withBase } from '../../lib/paths';
 import { getYouTubeId } from '../../lib/youtube';
+import { safeHttpUrl } from '../../lib/urls.js';
 export async function getStaticPaths() {
   const entries = await getCollection('news', ({ data }) => !data.draft);
   return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
-}
-function toSourceUrl(value?: string | null): string | null {
-  if (!value?.trim()) return null;
-  try {
-    const url = new URL(value.trim());
-    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null;
-  } catch {
-    return null;
-  }
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
 const youtubeId = getYouTubeId(data.youtube);
-const sourceUrl = toSourceUrl(data.sourceUrl);
+const sourceUrl = safeHttpUrl(data.sourceUrl);
 const sourceName = data.sourceName?.trim();
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---

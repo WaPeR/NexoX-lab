@@ -102,7 +102,13 @@ async function main() {
 
     const markdown = `---\ntitle: "${escapeYaml(title)}"\ndescription: "${escapeYaml(description)}"\ndate: ${date}\nfeatured: false\nimage: ""\nimageAlt: ""\nplatforms: []\nsourceName: "${escapeYaml(sourceName)}"\nsourceUrl: "${escapeYaml(url)}"\nyoutube: ""\ndraft: true\n---\n\n${body}`;
 
-    await writeFile(path.join(NEWS_DIR, `${slug}.md`), markdown, 'utf8');
+    const target = path.join(NEWS_DIR, `${slug}.md`);
+    if (existsSync(target)) {
+      newUrls.push(url);
+      continue;
+    }
+
+    await writeFile(target, markdown, 'utf8');
     newUrls.push(url);
     created += 1;
   }

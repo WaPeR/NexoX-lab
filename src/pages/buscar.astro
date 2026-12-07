@@ -25,7 +25,7 @@ const entries = [
 })).sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.href.localeCompare(b.href));
 const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
 ---
-<Layout title="Buscar" description="Busca reviews, previews y noticias de NexoX por título, resumen, plataforma y tipo de contenido.">
+<Layout title="Buscar" description="Busca reviews, previews y noticias de NexoX por título, resumen, plataforma y tipo de contenido." noindex>
   <h1>Buscar en NexoX</h1>
   <p class="lead">Encuentra reviews, previews y noticias. Abre la lupa para escribir o ajustar los filtros.</p>
   <section data-search-results aria-labelledby="search-results">

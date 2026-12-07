@@ -5,6 +5,8 @@ import ArticleShare from '../../components/ArticleShare.astro';
 import GameFacts from '../../components/GameFacts.astro';
 import { withBase } from '../../lib/paths';
 import { getYouTubeId } from '../../lib/youtube';
+import { contentPath } from '../../lib/content-types.js';
+import { safeHttpUrl } from '../../lib/urls.js';
 export async function getStaticPaths() {
   const entries = await getCollection('reviews', ({ data }) => !data.draft);
   return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
@@ -27,16 +29,7 @@ function selectRelatedReviews(entries, current, limit = 3) {
     .map(candidate => candidate.entry);
 }
 function toPurchaseUrl(value) {
-  if (typeof value !== 'string') return undefined;
-  const input = value.trim();
-  if (!/^https?:\/\//i.test(input)) return undefined;
-  try {
-    const url = new URL(input);
-    if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password) return undefined;
-    return url.href;
-  } catch {
-    return undefined;
-  }
+  return safeHttpUrl(value) ?? undefined;
 }
 function getPurchaseLinks(data) {
   return [
@@ -59,7 +52,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
     <nav class="breadcrumbs" aria-label="Ruta de navegación">
       <ol>
         <li><a href={withBase('/')}>Inicio</a></li>
-        <li><a href={withBase('/#latest')}>Reviews</a></li>
+        <li><a href={withBase('/reviews/')}>Reviews</a></li>
         <li><span aria-current="page">{data.title}</span></li>
       </ol>
     </nav>
@@ -105,7 +98,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
       <p class="meta">Más reviews por género o plataforma.</p>
       <div class="grid">
         {relatedReviews.map(({ id, data: related }) => (
-          <a class="card" href={withBase(`/reviews/${id}/`)}>
+          <a class="card" href={withBase(contentPath('reviews', id))}>
             {related.image && <img src={withBase(related.image)} alt={related.imageAlt?.trim() || ''} loading="lazy" />}
             <div class="card-content">
               {related.genre && <span class="eyebrow">{related.genre}</span>}

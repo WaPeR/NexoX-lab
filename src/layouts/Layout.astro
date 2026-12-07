@@ -1,10 +1,12 @@
 ---
 import { withBase } from '../lib/paths';
 import HeaderSearch from '../components/HeaderSearch.astro';
-const { title = 'NexoX', description = 'Videojuegos, historias y mundos por descubrir.', image, imageAlt, type = 'website' } = Astro.props;
+const { title = 'NexoX', description = 'Videojuegos, historias y mundos por descubrir.', image, imageAlt, type = 'website', noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(withBase(image || '/og-default.jpg'), Astro.site);
+const usesDefaultImage = !image;
 const imageDescription = imageAlt?.trim() || (image ? `Portada de ${title}` : 'NexoX — Reviews, previews y noticias de videojuegos');
+const currentYear = new Date().getFullYear();
 const pageTitle = title === 'NexoX' ? 'NexoX — Reviews, previews y noticias de videojuegos' : `${title} | NexoX`;
 const socialTitle = title === 'NexoX' ? pageTitle : title;
 const isReviews = Astro.url.pathname.startsWith(withBase('/reviews/'));
@@ -18,6 +20,7 @@ const isPreviews = Astro.url.pathname.startsWith(withBase('/previews/'));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:site_name" content="NexoX" />
     <meta property="og:locale" content="es_ES" />
@@ -26,8 +29,10 @@ const isPreviews = Astro.url.pathname.startsWith(withBase('/previews/'));
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:image" content={imageURL.href} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {usesDefaultImage && <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>}
     <meta property="og:image:alt" content={imageDescription} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={socialTitle} />
@@ -49,7 +54,7 @@ const isPreviews = Astro.url.pathname.startsWith(withBase('/previews/'));
       <HeaderSearch />
     </header>
     <main><slot /></main>
-    <footer>© 2026 NexoX · <a href={withBase('/sobre-nexox/')}>Sobre NexoX</a> · <a href={withBase('/privacidad/')}>Privacidad</a> · <a href={withBase('/rss.xml')}>RSS</a></footer>
+    <footer>© {currentYear} NexoX · <a href={withBase('/sobre-nexox/')}>Sobre NexoX</a> · <a href={withBase('/privacidad/')}>Privacidad</a> · <a href={withBase('/rss.xml')}>RSS</a></footer>
     <!-- Cloudflare Web Analytics -->
     <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c79295e2de3f4786ae22d48c024effa9"}'></script>
     <!-- End Cloudflare Web Analytics -->

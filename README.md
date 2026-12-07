@@ -9,9 +9,9 @@ Blog de videojuegos con Astro, Decap CMS y GitHub Pages.
 
 ## Publicación
 
-Decap guarda los cambios en este repositorio y el flujo Publicar NexoX construye y publica la web. El flujo no importa contenido del original ni tiene permiso de escritura sobre los archivos del repositorio.
+Decap guarda los cambios en este repositorio y el flujo Publicar NexoX construye y publica la web. El flujo no importa contenido del original ni tiene permiso de escritura sobre los archivos del repositorio. El mismo flujo valida las propuestas de cambio: las pull requests ejecutan las pruebas y la compilación sin desplegar.
 
-Instalación local: npm ci. Desarrollo: npm run dev. Construcción: npm run build.
+Instalación local: npm ci. Desarrollo: npm run dev. Pruebas: npm test. Construcción: npm run build.
 
 En Settings > Pages deben estar seleccionados GitHub Actions y el dominio nexox.eu. Activar Enforce HTTPS cuando el certificado esté disponible. Los DNS y la verificación del dominio se gestionan aparte del código.
 

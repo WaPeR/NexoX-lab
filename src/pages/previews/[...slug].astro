@@ -6,16 +6,13 @@ import GameFacts from '../../components/GameFacts.astro';
 import { withBase } from '../../lib/paths';
 import { getYouTubeId } from '../../lib/youtube';
 import { contentPath, getContentType } from '../../lib/content-types.js';
+import { safeHttpUrl } from '../../lib/urls.js';
 export async function getStaticPaths() {
   const entries = await getCollection('previews', ({ data }) => !data.draft);
   return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
 function purchaseUrl(value: unknown) {
-  if (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim())) return undefined;
-  try {
-    const url = new URL(value.trim());
-    return ['http:', 'https:'].includes(url.protocol) && url.hostname && !url.username && !url.password ? url.href : undefined;
-  } catch { return undefined; }
+  return safeHttpUrl(value) ?? undefined;
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);

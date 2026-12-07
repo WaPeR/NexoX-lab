@@ -13,6 +13,7 @@ concurrency:
 jobs:
   generate-drafts:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,7 +21,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Generar borradores desde GameBeeper
         run: node scripts/generate-news-drafts.mjs
