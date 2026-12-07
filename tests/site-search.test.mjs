@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { filterSearchEntries, getSearchState, normalizeSearch } from '../src/lib/site-search.js';
-import { getNewsPage, newsPagePath } from '../src/lib/news-pagination.js';
 
 const entries = [
   { title: 'Acción y terror', description: 'Análisis cooperativo', type: 'reviews', platforms: ['PC'] },
@@ -45,10 +44,4 @@ test('cero coincidencias es una página vacía válida', () => {
   assert.equal(state.totalPages, 1);
   assert.equal(state.page, 1);
   assert.deepEqual(state.items, []);
-});
-test('paginación de noticias conserva rutas y tamaño', () => {
-  assert.equal(newsPagePath(1), '/noticias/');
-  assert.equal(newsPagePath(2), '/noticias/pagina/2/');
-  assert.equal(getNewsPage(Array.from({ length: 7 }), 2).items.length, 1);
-  assert.equal(getNewsPage([], 2).page, 1);
 });

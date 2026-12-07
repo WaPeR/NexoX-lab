@@ -1,5 +1,5 @@
 const legacyBase = '/NexoX-lab';
-export function withBase(value: string): string {
+export function withBase(value) {
   if (!value) return value;
   if (value === legacyBase) return '/';
   if (value.startsWith(legacyBase + '/')) return value.slice(legacyBase.length);

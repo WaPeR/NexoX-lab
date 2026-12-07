@@ -1,8 +1,8 @@
 import { getCollection } from 'astro:content';
 import { getHomeFeed } from '../lib/home-feed.js';
-import { NEWS_PAGE_SIZE, newsPagePath } from '../lib/news-pagination.js';
-import { getPage } from '../lib/review-pagination.js';
+import { getPage } from '../lib/pagination.js';
 import { contentPath } from '../lib/content-types.js';
+import { sectionPagePath } from '../lib/section-archive.js';
 
 export const prerender = true;
 
@@ -12,6 +12,14 @@ function escapeXml(value) {
   })[character]);
 }
 
+function latestDate(entries) {
+  let latest;
+  for (const { data } of entries) {
+    if (!latest || data.date > latest) latest = data.date;
+  }
+  return latest;
+}
+
 export async function GET({ site }) {
   if (!site) throw new Error('Configura site en astro.config.mjs para generar el sitemap.');
   const [reviews, news, previews] = await Promise.all([
@@ -19,33 +27,38 @@ export async function GET({ site }) {
     getCollection('news', ({ data }) => !data.draft),
     getCollection('previews', ({ data }) => !data.draft)
   ]);
-  const { totalPages } = getHomeFeed([
+  const homePages = getHomeFeed([
     ...reviews.map(entry => ({ entry, type: 'reviews' })),
     ...news.map(entry => ({ entry, type: 'noticias' })),
     ...previews.map(entry => ({ entry, type: 'previews' }))
-  ]);
-  const reviewPages = getPage(reviews).totalPages;
-  const newsPages = Math.max(1, Math.ceil(news.length / NEWS_PAGE_SIZE));
-  const previewPages = getPage(previews).totalPages;
-  const urls = [...new Set([
-    new URL('/', site).href,
-    new URL('/reviews/', site).href,
-    new URL('/noticias/', site).href,
-    new URL('/previews/', site).href,
-    new URL('/sobre-nexox/', site).href,
-    new URL('/privacidad/', site).href,
-    ...Array.from({ length: totalPages - 1 }, (_, index) => new URL(`/pagina/${index + 2}/`, site).href),
-    ...Array.from({ length: reviewPages - 1 }, (_, index) => new URL(`/reviews/pagina/${index + 2}/`, site).href),
-    ...Array.from({ length: newsPages - 1 }, (_, index) => new URL(newsPagePath(index + 2), site).href),
-    ...Array.from({ length: previewPages - 1 }, (_, index) => new URL(`/previews/pagina/${index + 2}/`, site).href),
-    ...reviews.map(({ id }) => new URL(contentPath('reviews', id), site).href),
-    ...news.map(({ id }) => new URL(contentPath('noticias', id), site).href),
-    ...previews.map(({ id }) => new URL(contentPath('previews', id), site).href)
-  ])].sort();
+  ]).totalPages;
+  const latest = latestDate([...reviews, ...news, ...previews]);
+  const urls = new Map();
+  const add = (path, date) => {
+    const url = new URL(path, site).href;
+    const previous = urls.get(url);
+    if (!previous || (date && date > previous)) urls.set(url, date);
+  };
+
+  add('/', latest);
+  add('/sobre-nexox/');
+  add('/privacidad/');
+  for (let page = 2; page <= homePages; page += 1) add(`/pagina/${page}/`, latest);
+
+  for (const [type, entries] of [['reviews', reviews], ['previews', previews], ['noticias', news]]) {
+    const sectionLatest = latestDate(entries);
+    const { totalPages } = getPage(entries);
+    add(sectionPagePath(type), sectionLatest);
+    for (let page = 2; page <= totalPages; page += 1) add(sectionPagePath(type, page), sectionLatest);
+    for (const { id, data } of entries) add(contentPath(type, id), data.date);
+  }
+
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map(url => `  <url><loc>${escapeXml(url)}</loc></url>`),
+    ...Array.from(urls.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([url, date]) => `  <url><loc>${escapeXml(url)}</loc>${date ? `<lastmod>${date.toISOString()}</lastmod>` : ''}</url>`),
     '</urlset>'
   ].join('\n') + '\n';
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

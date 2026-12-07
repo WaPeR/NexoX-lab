@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { withBase } from '../lib/paths';
-import { getPage } from '../lib/review-pagination.js';
+import { getPage } from '../lib/pagination.js';
 import { contentPath } from '../lib/content-types.js';
 import { getSectionArchive, sectionPagePath } from '../lib/section-archive.js';
 interface Props { type: 'reviews' | 'previews' | 'noticias'; pageNumber?: number; }

@@ -1,4 +1,4 @@
-import { getPage } from './review-pagination.js';
+import { getPage } from './pagination.js';
 import { CONTENT_TYPES } from './content-types.js';
 
 export function normalizeSearch(value) {

@@ -1,7 +1,7 @@
 const validId = /^[A-Za-z0-9_-]{11}$/;
 const youtubeHosts = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com']);
 
-export function getYouTubeId(value?: string | null): string | null {
+export function getYouTubeId(value) {
   if (!value?.trim()) return null;
   try {
     const url = new URL(value.trim());
@@ -9,7 +9,7 @@ export function getYouTubeId(value?: string | null): string | null {
     if (url.username || url.password || url.port) return null;
     const host = url.hostname.toLowerCase();
     const segments = url.pathname.split('/').filter(Boolean);
-    let id: string | null = null;
+    let id = null;
     if (host === 'youtu.be' || host === 'www.youtu.be') {
       if (segments.length === 1) id = segments[0];
     } else if (youtubeHosts.has(host)) {
