@@ -2,7 +2,7 @@
 title: Xbox permite crear una cuenta con Google o Apple
 description: Microsoft empieza a desplegar el acceso con cuentas de Google y
   Apple para adultos, disponible en consola, PC, web y móvil.
-date: 2026-12-07T16:00:00.000Z
+date: 2026-12-07T23:24:00.000+01:00
 featured: false
 image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_3_D.jpg?quality=90&
 imageAlt: ""
