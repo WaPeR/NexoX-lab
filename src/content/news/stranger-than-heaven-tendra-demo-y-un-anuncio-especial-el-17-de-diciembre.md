@@ -1,15 +1,15 @@
 ---
-title: "Stranger Than Heaven tendrá demo y un anuncio especial el 17 de diciembre"
-description: "SEGA celebra una retransmisión con un «anuncio importante» y todo apunta a la demo del juego de RGG Studio, que llega en enero de 2027."
-date: 2026-12-07T18:15:00.000Z
+title: Stranger Than Heaven tendrá demo y un anuncio especial el 17 de diciembre
+description: SEGA celebra una retransmisión con un «anuncio importante» y todo
+  apunta a la demo del juego de RGG Studio, que llega en enero de 2027.
+date: 2026-12-08T06:36:00.000+01:00
 featured: false
-image: "https://images.pushsquare.com/d9016b42150e7/large.jpg"
+image: https://images.pushsquare.com/d9016b42150e7/large.jpg
 imageAlt: ""
-platforms:
-  - PlayStation 5
-sourceName: "Push Square"
-sourceUrl: "https://www.pushsquare.com/news/2026/12/stranger-than-heaven-ps5-demo-seemingly-incoming-major-announcement-planned-for-17th-december"
-draft: true
+platforms: null
+sourceName: Push Square
+sourceUrl: https://www.pushsquare.com/news/2026/12/stranger-than-heaven-ps5-demo-seemingly-incoming-major-announcement-planned-for-17th-december
+draft: false
 ---
 
 SEGA ha anunciado una retransmisión especial dedicada a Stranger Than Heaven para el 17 de diciembre, con un «anuncio importante» y emisión en su canal oficial de YouTube a las 14:00 GMT (15:00 en la España peninsular). La cita llega después de que apareciera por error un anuncio que invitaba a «jugar ya la demo», lo que apunta a que el estudio presentará oficialmente esa versión de prueba.
