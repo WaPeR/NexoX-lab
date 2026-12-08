@@ -1,18 +1,20 @@
 ---
-title: "Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante seis meses"
-description: "Sony confirma la fecha del RPG de mundo abierto de NetEase, que también estará en PC y móviles, pero no en otras consolas hasta julio de 2027."
-date: 2026-12-08T13:00:00.000Z
+title: Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante
+  seis meses
+description: Sony confirma la fecha del RPG de mundo abierto de NetEase, que
+  también estará en PC y móviles, pero no en otras consolas hasta julio de 2027.
+date: 2026-12-08T22:14:00.000+01:00
 featured: false
-image: "https://images.pushsquare.com/8a7f769b40978/large.jpg"
+image: https://images.pushsquare.com/8a7f769b40978/large.jpg
 imageAlt: ""
 platforms:
   - PlayStation 5
   - PC
   - Android
   - iOS
-sourceName: "Push Square"
-sourceUrl: "https://www.pushsquare.com/news/2026/12/ananta-will-be-a-ps5-console-exclusive-for-at-least-6-months"
-draft: true
+sourceName: Push Square
+sourceUrl: https://www.pushsquare.com/news/2026/12/ananta-will-be-a-ps5-console-exclusive-for-at-least-6-months
+draft: false
 ---
 
 Ananta, el RPG de mundo abierto urbano de NetEase y Naked Rain Studio, llegará a PlayStation 5 el 15 de enero de 2027. El nuevo tráiler de ocho minutos publicado por PlayStation confirma la fecha y muestra la exploración, los combates y las actividades de sus ciudades.
