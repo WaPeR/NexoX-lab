@@ -1,17 +1,18 @@
 ---
-title: "Cairn llegará a Xbox Series en primavera de 2027"
-description: "El juego de escalada de The Game Bakers, hasta ahora exclusivo de consola en PS5, se estrena en Xbox tras recibir muy buenas críticas."
-date: 2026-12-08T18:00:00.000Z
+title: Cairn llegará a Xbox Series en primavera de 2027
+description: El juego de escalada de The Game Bakers, hasta ahora exclusivo de
+  consola en PS5, se estrena en Xbox tras recibir muy buenas críticas.
+date: 2026-12-08T19:45:00.000+01:00
 featured: false
-image: "https://images.purexbox.com/b303381722da1/large.jpg"
+image: https://images.purexbox.com/b303381722da1/large.jpg
 imageAlt: ""
 platforms:
   - Xbox Series X|S
   - PC
   - PlayStation 5
-sourceName: "Pure Xbox"
-sourceUrl: "https://www.purexbox.com/news/2026/12/ps5-console-exclusive-cairn-is-making-its-xbox-debut-in-spring-2027"
-draft: true
+sourceName: Pure Xbox
+sourceUrl: https://www.purexbox.com/news/2026/12/ps5-console-exclusive-cairn-is-making-its-xbox-debut-in-spring-2027
+draft: false
 ---
 
 El estudio The Game Bakers ha confirmado que Cairn llegará a Xbox Series X|S en primavera de 2027. El juego de escalada y supervivencia se lanzó en enero en PC y PS5, y hasta ahora era exclusivo de consola en la plataforma de Sony.
