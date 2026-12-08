@@ -1,17 +1,18 @@
 ---
-title: "Assassin's Creed Black Flag Resynced recibe su última actualización"
-description: "Ubisoft publica el parche 1.0.9, centrado en corregir errores y disponible el 8 de diciembre en todas las plataformas."
-date: 2026-12-07T19:34:38.000Z
+title: Assassin's Creed Black Flag Resynced recibe su última actualización
+description: Ubisoft publica el parche 1.0.9, centrado en corregir errores y
+  disponible el 8 de diciembre en todas las plataformas.
+date: 2026-12-08T15:10:00.000+01:00
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/vRavbZZwn4ZDyQAShun7NS-1920-80.jpg"
+image: https://cdn.mos.cms.futurecdn.net/vRavbZZwn4ZDyQAShun7NS-1920-80.jpg
 imageAlt: ""
 platforms:
   - PC
   - PlayStation 5
   - Xbox Series X|S
-sourceName: "GamesRadar"
-sourceUrl: "https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-black-flag-resynced-is-getting-one-last-update-and-its-full-of-bug-fixes/"
-draft: true
+sourceName: GamesRadar
+sourceUrl: https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-black-flag-resynced-is-getting-one-last-update-and-its-full-of-bug-fixes/
+draft: false
 ---
 
 Ubisoft ha anunciado la que será la última actualización de Assassin's Creed Black Flag Resynced. El parche 1.0.9 llega el 8 de diciembre a las 14:00 UTC (15:00 en la España peninsular) a todas las plataformas y se centra en corregir errores, sin añadir contenido nuevo.
