@@ -1,6 +1,6 @@
 ---
 title: "Memory of Memorie llega a PS5 y PS4"
-description: "Lanzamiento en marzo de 2027"
+description: "El juego de aventuras de BeXide llegará a PS5 y PS4 en marzo de 2027, tras su paso por Switch 2 y PC."
 date: 2026-12-09T05:35:12.000Z
 featured: false
 image: "https://www.gematsu.com/wp-content/uploads/2026/11/Memory-of-Memoire_11-29-26.jpg"

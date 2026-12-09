@@ -36,7 +36,8 @@ El flujo Generar borradores de noticias lee el feed de GameBeeper, elige noticia
 - Horario: 07:00 y 19:00 (hora de España en invierno; en verano una hora más, porque GitHub usa UTC).
 - Cantidad: 5 borradores por tanda. Se puede lanzar a mano desde Actions con otro número.
 - Proveedor de IA: Cloudflare Workers AI, con el modelo @cf/meta/llama-3.3-70b-instruct-fp8-fast por defecto.
-- Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs y titulares sensacionalistas, y solo hechos presentes en el titular y el extracto.
+- Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs, guías, ofertas y contenido no gaming, y solo hechos presentes en el artículo original o en el extracto.
+- Calidad: descarga el artículo original para extraer datos concretos; si la web no lo permite, usa el extracto. Rechaza titulares genéricos y elimina frases de relleno.
 - Registro: scripts/processed-news.json guarda las URLs y los títulos ya tratados para no repetirlos.
 
 ### Configuración
