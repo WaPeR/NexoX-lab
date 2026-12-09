@@ -19,5 +19,3 @@ La demanda se debe a la decisión de la empresa de reinstalar a Huang como CEO d
 La situación de Nvidia es complicada, ya que la empresa es fundamental para la economía global y su valor ha disminuido significativamente en los últimos tiempos. La decisión de reinstalar a Huang como CEO ha generado críticas y ha llevado a una caída en el precio de las acciones de la empresa.
 
 La demanda de Jennis es un ejemplo de la presión que están ejerciendo los accionistas sobre la empresa para que tome medidas para abordar los problemas de gestión y conducta. La situación de Nvidia es un recordatorio de la importancia de la transparencia y la responsabilidad en la gestión de las empresas, especialmente en el sector tecnológico.
-
-**Fuente original:** [Kotaku](https://kotaku.com/nvidia-shareholders-jensen-huang-stock-price-lawsuit-affair-collapse-2001006596)

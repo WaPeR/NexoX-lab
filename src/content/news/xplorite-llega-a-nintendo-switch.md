@@ -20,5 +20,3 @@ El juego sigue la historia de Sy, quien es enviado a Nargal para investigar la d
 La exploración en Xplorite implica seguir pasillos ocultos y encontrar nuevas áreas, lo que puede llevar a descubrir módulos y habilidades que permiten acceder a zonas previamente inaccesibles. Además, el juego incluye combates contra robots hostiles, donde el jugador debe observar los patrones de movimiento de los enemigos y buscar oportunidades para atacar. La capacidad de equipar diferentes drones también ofrece variedad en el combate.
 
 Con su lanzamiento programado para marzo de 2027, los jugadores podrán sumergirse en el mundo de Nargal y descubrir sus secretos. La combinación de exploración, combate y resolución de puzzles promete hacer de Xplorite un título destacado en la biblioteca de Nintendo Switch.
-
-**Fuente original:** [Nintendo Everything](https://nintendoeverything.com/xplorite-heading-to-nintendo-switch/)

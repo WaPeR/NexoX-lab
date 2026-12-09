@@ -21,5 +21,3 @@ La actualización también incluye mejoras específicas para la versión de Swit
 La actualización 'Deep Freeze' es una adición significativa al juego, que ya ha recibido actualizaciones y expansiones en el pasado, como la reciente actualización de Minecraft Dungeons II.
 
 La disponibilidad de 'Deep Freeze' en Switch 2 puede ser un factor importante para los jugadores que buscan una experiencia de Minecraft más completa en la consola de Nintendo. Con estas mejoras, los jugadores pueden disfrutar de una experiencia de juego más rica y variada, con nuevos desafíos y oportunidades para explorar y crear en el mundo de Minecraft.
-
-**Fuente original:** [Nintendo Life](https://www.nintendolife.com/news/2026/12/minecrafts-deep-freeze-content-drop-adds-two-welcome-updates-on-switch-2)

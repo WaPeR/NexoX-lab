@@ -38,7 +38,8 @@ El flujo Generar borradores de noticias lee el feed de GameBeeper, elige noticia
 - Proveedor de IA: Cloudflare Workers AI, con el modelo @cf/meta/llama-3.3-70b-instruct-fp8-fast por defecto.
 - Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs, guías, ofertas y contenido no gaming, y solo hechos presentes en el artículo original o en el extracto.
 - Calidad: descarga el artículo original para extraer datos concretos; si la web no lo permite, usa el extracto. Exige cuatro párrafos y entre 1.100 y 1.500 caracteres, rechaza titulares genéricos y elimina frases de relleno.
-- Registro: scripts/processed-news.json guarda las URLs y los títulos ya tratados para no repetirlos.
+- Atribución: la caja de fuente de la ficha se rellena con sourceName y sourceUrl; el cuerpo no repite el enlace.
+- Registro: scripts/processed-news.json guarda las URLs y los títulos ya tratados para no repetirlos. scripts/last-run.json resume la última ejecución (creados y candidatas omitidas con su motivo).
 
 ### Configuración
 
