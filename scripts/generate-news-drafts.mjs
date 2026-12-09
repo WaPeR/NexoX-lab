@@ -48,9 +48,9 @@ const GAMING_SIGNAL =
 const ESPORTS_TITLE =
   /\b(esports?|e-?sports|valorant|league of legends|dota|counter-?strike|cs2|overwatch league|rocket league|cod league|call of duty league|roster|qualifiers?|scrim|grand finals?|playoffs?|kickoff|lineup|free agent|transfer window|worlds|the international|blast premier|iem|esl|faceit)\b/i;
 
-// Temas ajenos al videojuego: bolsa, demandas y adaptaciones a otros medios.
+// Temas ajenos al videojuego: bolsa, demandas, cine, televisión y adaptaciones.
 const OFF_TOPIC =
-  /\b(accionistas?|shareholders?|demandad[oa]|lawsuit|sues|sued|stock price|shares? (fall|rise|drop|jump)|quarterly (results|earnings)|box office|comic|comics|manga|anime series|tv show|tv series|film adaptation|movie adaptation)\b/i;
+  /\b(accionistas?|shareholders?|demandad[oa]|lawsuit|sues|sued|stock price|shares? (fall|rise|drop|jump)|quarterly (results|earnings)|box office|comic|comics|manga|anime series|tv show|tv series|movie|movies|film|films|cinema|live-action|paramount|netflix|hbo|theatrical|the big screen|in theatres|in theaters|cinematic universe)\b/i;
 
 // Guías, mantenimientos y adaptaciones que no son noticia de videojuegos.
 const NON_NEWS_TITLE =
@@ -173,7 +173,7 @@ function rankCandidates(articles, state, now) {
       if (LOW_VALUE_TITLE.test(cleanText(item.title))) return false;
       if (NON_NEWS_TITLE.test(cleanText(item.title))) return false;
       if (ESPORTS_TITLE.test(`${cleanText(item.title)} ${cleanText(item.category)}`)) return false;
-      if (OFF_TOPIC.test(`${cleanText(item.title)} ${cleanText(item.summary)}`)) return false;
+      if (OFF_TOPIC.test(`${cleanText(item.title)} ${cleanText(item.summary)} ${item.link}`)) return false;
       if (!GAMING_SIGNAL.test(`${item.title} ${item.summary} ${item.category}`)) return false;
       return cleanText(item.summary).length >= 40;
     })
@@ -357,6 +357,12 @@ async function main() {
           articleText ? `${articleText.length} caracteres` : 'no disponible, se usa el extracto'
         }`
       );
+
+      // El extracto del feed a veces viene recortado; el texto completo revela
+      // si la noticia es de cine, televisión u otro medio.
+      if (OFF_TOPIC.test(`${originalTitle} ${cleanText(item.summary)} ${articleText}`)) {
+        throw new Error('Noticia ajena al videojuego (cine, TV u otros medios)');
+      }
 
       const article = await requestArticle(item, articleText);
       if (isNearDuplicate(article.title, state.processedTitles)) {
