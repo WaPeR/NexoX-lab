@@ -63,8 +63,6 @@ Reglas estrictas:
 - No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
 - Devuelve SOLO un objeto JSON válido con las claves "title", "description" y "body". Sin markdown ni texto adicional.`;
 
-const ARTICLE_MAX_CHARS = 6000;
-
 function positiveInt(value, fallback) {
   const parsed = Number.parseInt(value ?? '', 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
