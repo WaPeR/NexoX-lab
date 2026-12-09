@@ -57,6 +57,12 @@ test('extractJson tolera bloques de código y texto alrededor', () => {
   assert.deepEqual(extractJson(raw), { title: 'Hola', description: 'Mundo', body: 'Texto' });
 });
 
+test('extractJson repara saltos de línea reales dentro de las cadenas', () => {
+  const raw = '{"title":"Título","description":"Descripción","body":"Primer párrafo.\n\nSegundo párrafo."}';
+  const parsed = extractJson(raw);
+  assert.equal(parsed.body, 'Primer párrafo.\n\nSegundo párrafo.');
+});
+
 test('validateArticle recorta campos largos y rechaza cuerpos vacíos', () => {
   const longTitle = 'a'.repeat(200);
   const longDescription = 'b'.repeat(300);

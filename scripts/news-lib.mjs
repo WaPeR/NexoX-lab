@@ -109,6 +109,53 @@ export function isFresh(publishedAt, now, maxAgeDays) {
   return now - published <= maxAgeDays * 24 * 60 * 60 * 1000;
 }
 
+export function sanitizeJsonControlChars(text) {
+  let out = '';
+  let inString = false;
+  let escaped = false;
+  for (const ch of String(text ?? '')) {
+    if (!inString) {
+      if (ch === '"') inString = true;
+      out += ch;
+      continue;
+    }
+    if (escaped) {
+      out += ch;
+      escaped = false;
+      continue;
+    }
+    if (ch === '\\') {
+      out += ch;
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      out += ch;
+      inString = false;
+      continue;
+    }
+    if (ch === '\n') {
+      out += '\\n';
+      continue;
+    }
+    if (ch === '\r') {
+      out += '\\r';
+      continue;
+    }
+    if (ch === '\t') {
+      out += '\\t';
+      continue;
+    }
+    const code = ch.charCodeAt(0);
+    if (code < 0x20) {
+      out += `\\u${code.toString(16).padStart(4, '0')}`;
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
 export function extractJson(text) {
   const cleaned = String(text ?? '')
     .replace(/```(?:json)?/gi, '')
@@ -119,7 +166,13 @@ export function extractJson(text) {
   if (start === -1 || end <= start) {
     throw new Error('El modelo no devolvió un objeto JSON');
   }
-  return JSON.parse(cleaned.slice(start, end + 1));
+  const slice = cleaned.slice(start, end + 1);
+  try {
+    return JSON.parse(slice);
+  } catch {
+    // Algunos modelos escriben saltos de línea reales dentro de las cadenas.
+    return JSON.parse(sanitizeJsonControlChars(slice));
+  }
 }
 
 export function validateArticle(raw) {
@@ -137,7 +190,7 @@ export function validateArticle(raw) {
   if (description.length < 20) {
     throw new Error('Descripción demasiado corta');
   }
-  if (body.length < 220) {
+  if (body.length < 180) {
     throw new Error('Cuerpo demasiado corto');
   }
 

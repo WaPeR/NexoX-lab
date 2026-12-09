@@ -194,26 +194,24 @@ function rankCandidates(articles, state, now) {
 
 async function requestArticle(item) {
   const endpoint = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/v1/chat/completions`;
-  const payload = {
-    model: AI_MODEL,
-    temperature: 0.3,
-    max_tokens: 900,
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      {
-        role: 'user',
-        content: [
-          `Titular original: ${cleanText(item.title)}`,
-          `Fuente: ${cleanText(item.source)}`,
-          `Categoría: ${cleanText(item.category)}`,
-          `Extracto: ${cleanText(item.summary)}`
-        ].join('\n')
-      }
-    ]
-  };
+  const baseMessages = [
+    { role: 'system', content: SYSTEM_PROMPT },
+    {
+      role: 'user',
+      content: [
+        `Titular original: ${cleanText(item.title)}`,
+        `Fuente: ${cleanText(item.source)}`,
+        `Categoría: ${cleanText(item.category)}`,
+        `Extracto: ${cleanText(item.summary)}`
+      ].join('\n')
+    }
+  ];
 
+  let correction = '';
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const messages = correction ? [...baseMessages, { role: 'user', content: correction }] : baseMessages;
+
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -221,7 +219,12 @@ async function requestArticle(item) {
           Authorization: `Bearer ${CF_API_TOKEN}`,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          model: AI_MODEL,
+          temperature: 0.3,
+          max_tokens: 1200,
+          messages
+        })
       });
 
       if (!response.ok) {
@@ -235,6 +238,9 @@ async function requestArticle(item) {
       return validateArticle(extractJson(content));
     } catch (error) {
       lastError = error;
+      correction =
+        `El intento anterior no fue válido: ${error.message}. ` +
+        'Devuelve solo JSON válido, con "body" de al menos 400 caracteres repartidos en dos o tres párrafos y sin inventar datos.';
       if (attempt < 3) await sleep(1500 * attempt);
     }
   }
@@ -354,6 +360,12 @@ async function main() {
   }
   if (created.length === 0 && failures.length === 0) {
     console.log('No hay noticias nuevas que cumplan los criterios.');
+  }
+  if (created.length === 0 && failures.length > 0) {
+    throw new Error(
+      `No se pudo generar ningún borrador: ${failures.length} candidatas omitidas. ` +
+        'Revisa el primer error para saber si es el token, el modelo o la respuesta de la IA.'
+    );
   }
 }
 
