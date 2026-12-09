@@ -96,6 +96,30 @@ test('validateArticle rechaza titulares genéricos de solo dos palabras', () => 
   );
 });
 
+test('validateArticle rechaza titulares vagos', () => {
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Minecraft Deep Freeze agrega contenido',
+        description: 'La actualización incluye un bioma de hielo y un zombi nuevo.',
+        body: 'x'.repeat(300)
+      }),
+    /vago/
+  );
+});
+
+test('validateArticle elimina frases de relleno', () => {
+  const article = validateArticle({
+    title: 'Minecraft Deep Freeze añade un bioma de hielo',
+    description: 'La actualización incluye cuevas heladas y un nuevo zombi.',
+    body: `La actualización añade un bioma de cuevas de hielo, un nuevo tipo de zombi congelado y varios bloques adicionales para construir. También incluye mejoras en el almacenamiento de mundos y soporte para el modo ratón del mando. ${'x'.repeat(
+      120
+    )}\n\nEstos cambios buscan mejorar la experiencia de juego en la consola.`
+  });
+  assert.doesNotMatch(article.body, /Estos cambios/);
+  assert.match(article.body, /cuevas de hielo/);
+});
+
 test('parseFrontmatter une los títulos partidos en varias líneas', () => {
   const content = `---
 title: Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante

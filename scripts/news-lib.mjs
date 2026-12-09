@@ -248,6 +248,11 @@ export function extractJson(text) {
   }
 }
 
+const FILLER_SENTENCE =
+  /(estos cambios (buscan|pretenden)|mejorar la experiencia|experiencia (de juego )?única|nuevas características|ya está disponible|se espera su lanzamiento|sin duda|sin lugar a dudas|en resumen|como era de esperar|una experiencia única)/i;
+
+const VAGUE_TITLE = /\b(agrega contenido|añade contenido|trae consigo|novedades|actualización disponible|mejoras para)\b/i;
+
 export function validateArticle(raw, { minBody = 180 } = {}) {
   let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');
   let description = String(raw?.description ?? '').trim().replace(/\s+/g, ' ');
@@ -261,20 +266,36 @@ export function validateArticle(raw, { minBody = 180 } = {}) {
   if (title.length < 25 || words.length < 4) {
     throw new Error('Titular demasiado genérico');
   }
-  if (description.length < 20) {
-    throw new Error('Descripción demasiado corta');
+  if (VAGUE_TITLE.test(title)) {
+    throw new Error('Titular vago o sin datos concretos');
   }
-  if (body.length < minBody) {
-    throw new Error('Cuerpo demasiado corto');
+  if (description.length < 32) {
+    throw new Error('Descripción demasiado corta o sin datos');
   }
   if (title.toLowerCase() === description.toLowerCase()) {
     throw new Error('Titular y descripción idénticos');
   }
 
+  const cleanedBody = body
+    .split(/\n{2,}/)
+    .map((paragraph) =>
+      paragraph
+        .split(/(?<=[.!?])\s+/)
+        .filter((sentence) => !FILLER_SENTENCE.test(sentence))
+        .join(' ')
+        .trim()
+    )
+    .filter(Boolean)
+    .join('\n\n');
+
+  if (cleanedBody.length < minBody) {
+    throw new Error('Cuerpo demasiado corto');
+  }
+
   if (title.length > 140) title = `${title.slice(0, 137).trimEnd()}...`;
   if (description.length > 240) description = `${description.slice(0, 237).trimEnd()}...`;
 
-  return { title, description, body };
+  return { title, description, body: cleanedBody };
 }
 
 function yamlString(value) {

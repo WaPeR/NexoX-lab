@@ -212,7 +212,7 @@ async function requestArticle(item, articleText) {
       ].join('\n')
     }
   ];
-  const minBody = articleText ? 300 : 180;
+  const minBody = articleText ? 220 : 180;
 
   let correction = '';
   let lastError;
@@ -247,8 +247,9 @@ async function requestArticle(item, articleText) {
       lastError = error;
       correction =
         `El intento anterior no fue válido: ${error.message}. ` +
-        'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, no solo el nombre del juego. ' +
-        'El "body" debe tener al menos dos párrafos y 400 caracteres, sin inventar datos ni usar frases de relleno.';
+        'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, sin frases vagas como "agrega contenido". ' +
+        'La descripción debe aportar un dato (fecha, plataforma o cambio), no solo "novedades". ' +
+        'El "body" debe tener al menos dos párrafos de datos concretos y 400 caracteres, sin frases de relleno.';
       if (attempt < 3) await sleep(1500 * attempt);
     }
   }
