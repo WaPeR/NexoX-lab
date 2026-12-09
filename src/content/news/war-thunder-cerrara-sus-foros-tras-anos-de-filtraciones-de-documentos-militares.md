@@ -1,15 +1,16 @@
 ---
-title: "War Thunder cerrará sus foros tras años de filtraciones de documentos militares"
-description: "Gaijin convierte el foro en solo lectura el 28 de diciembre y lo borrará el 8 de febrero; las conversaciones se trasladan a Discord."
-date: 2026-12-08T15:49:50.000Z
+title: War Thunder cerrará sus foros tras años de filtraciones de documentos militares
+description: Gaijin convierte el foro en solo lectura el 28 de diciembre y lo
+  borrará el 8 de febrero; las conversaciones se trasladan a Discord.
+date: 2026-12-09T18:33:00.000+01:00
 featured: false
-image: "https://assetsio.gnwcdn.com/F35.png?width=690&quality=85&format=jpg&auto=webp"
+image: https://assetsio.gnwcdn.com/F35.png?width=690&quality=85&format=jpg&auto=webp
 imageAlt: ""
 platforms:
   - PC
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead"
-draft: true
+sourceName: Rock Paper Shotgun
+sourceUrl: https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead
+draft: false
 ---
 
 Gaijin Entertainment ha anunciado el cierre de los foros oficiales de War Thunder. Según explicó el community manager Stona_WT en el propio foro, el próximo 28 de diciembre pasará a modo de solo lectura y el 8 de febrero se eliminará por completo. Todos los mensajes, comentarios e hilos desaparecerán.
