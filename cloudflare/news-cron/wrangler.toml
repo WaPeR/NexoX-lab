@@ -1,0 +1,7 @@
+name = "nexox-news-cron"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# Cada 5 minutos; el Worker decide si toca lanzar una tanda según la hora de España.
+crons = ["*/5 * * * *"]

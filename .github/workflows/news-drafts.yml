@@ -1,16 +1,10 @@
 name: Generar noticias
 
 on:
-  schedule:
-    # GitHub usa UTC. Las tandas caen cada 1,5 h en horario de España
-    # (07:00, 08:30, 10:00, 11:30, 13:00, 15:00, 16:30, 18:00, 19:30, 21:00).
-    # Se declaran los horarios de invierno (CET, UTC+1) y de verano (CEST,
-    # UTC+2); el paso "Comprobar la hora local" descarta las ejecuciones que
-    # no caen en la franja, así no hay que tocar nada al cambiar la hora.
-    - cron: '0 6,9,12,14,17,20 * * *' # invierno, en punto
-    - cron: '30 7,10,15,18 * * *' # invierno, y media
-    - cron: '0 5,8,11,13,16,19 * * *' # verano, en punto
-    - cron: '30 6,9,14,17 * * *' # verano, y media
+  # El planificador propio de GitHub no dispara ejecuciones `schedule` en este
+  # repositorio (comprobado: ninguna se registra). Las tandas las lanza un
+  # Worker de Cloudflare con Cron Trigger, que llama a este workflow por la API.
+  # Ver cloudflare/news-cron/.
   workflow_dispatch:
     inputs:
       count:
@@ -35,46 +29,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Comprobar la hora local
-        id: window
-        if: github.event_name == 'schedule'
-        run: |
-          now=$(TZ=Europe/Madrid date +%H:%M)
-          h=${now%:*}; m=${now#*:}
-          total=$((10#$h * 60 + 10#$m))
-          ok=false
-          for s in 420 510 600 690 780 900 990 1080 1170 1260; do
-            d=$((total - s))
-            [ "$d" -lt 0 ] && d=$((0 - d))
-            if [ "$d" -le 20 ]; then ok=true; fi
-          done
-          echo "Hora de España: $now | dentro de la franja: $ok"
-          echo "run=$ok" >> "$GITHUB_OUTPUT"
-
       - name: Checkout
-        if: github.event_name != 'schedule' || steps.window.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           ref: main
 
       - name: Configurar Node.js
-        if: github.event_name != 'schedule' || steps.window.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Generar desde GameBeeper
-        if: github.event_name != 'schedule' || steps.window.outputs.run == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_AI_MODEL: ${{ vars.CF_AI_MODEL }}
           MAX_DRAFTS: ${{ github.event.inputs.count || '1' }}
-          PUBLISH: ${{ github.event_name == 'schedule' || github.event.inputs.publish == 'true' }}
+          PUBLISH: ${{ github.event.inputs.publish == 'true' }}
         run: node scripts/generate-news-drafts.mjs
 
       - name: Confirmar cambios
-        if: github.event_name != 'schedule' || steps.window.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
