@@ -46,16 +46,20 @@ const NON_NEWS_TITLE =
   /\b(tier list|best hero|best characters|guide|walkthrough|how to|codes|maintenance|when will|server status|wrap-?up|peanuts|comic|comics|box office|tv show|tv series|episode \d+|adapted (for|into)|for tv|save \d+%|\d+% off|deal of the day|discount|coupon|prime day)\b/i;
 
 const SYSTEM_PROMPT = `Eres redactor de NexoX, un medio digital en español sobre videojuegos.
-Recibes el titular, un extracto y, cuando está disponible, el texto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras.
+Recibes el titular, un extracto y, cuando está disponible, el texto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras y con el estilo de NexoX.
 
 Reglas estrictas:
-- Usa solo la información del material recibido. No inventes fechas, cifras, nombres, citas ni plataformas que no aparezcan.
-- Si el material es corto, escribe menos: es preferible un texto breve y correcto a uno largo con relleno.
-- Prohibido rellenar con frases genéricas como "ofrece una experiencia única", "agrega nuevas características y contenido", "ya está disponible" o "se espera su lanzamiento". Cada frase debe aportar un dato concreto.
+- Usa los datos concretos del material (fechas, cifras, nombres, plataformas, cambios) y no inventes otros que no aparezcan.
+- Sí puedes añadir contexto general y análisis (por qué importa, qué implica para los jugadores, antecedentes conocidos del juego o de la industria), siempre que no inventes hechos concretos, cifras ni citas.
+- Escribe un artículo completo de CUATRO párrafos separados por una línea en blanco, entre 1.100 y 1.500 caracteres en total. No lo acortes aunque el material de origen sea breve.
+  1. Entrada: la noticia principal en la primera frase (qué, quién, cuándo).
+  2. Detalles: lo que aporta el artículo (cambios, fechas, plataformas, cifras).
+  3. Contexto: antecedentes o implicaciones para el juego o la industria.
+  4. Cierre: qué significa para los jugadores, sin repetir lo ya dicho.
+- Prohibido rellenar con frases genéricas como "ofrece una experiencia única", "agrega nuevas características y contenido", "ya está disponible", "se espera su lanzamiento" o "estos cambios buscan mejorar la experiencia". Cada frase debe aportar información.
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
-- El titular debe estar en español, ser concreto y no superar los 100 caracteres. Debe incluir el sujeto y el hecho: qué ocurre y a qué juego afecta. Nunca devuelvas solo el nombre del juego ni una frase de dos palabras.
-- La descripción resume el hecho en una o dos frases y no supera los 220 caracteres. No repitas el titular.
-- El cuerpo tiene dos o tres párrafos separados por una línea en blanco, entre 400 y 900 caracteres en total. Aprovecha los datos concretos del texto: versión, fecha, cambios, cifras o plataformas.
+- El titular debe estar en español, ser concreto y no superar los 100 caracteres. Debe incluir el sujeto y el hecho: qué ocurre y a qué juego afecta. Nunca devuelvas solo el nombre del juego.
+- La descripción resume el hecho en una o dos frases, aporta un dato concreto y no supera los 220 caracteres. No repitas el titular.
 - No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
 - Devuelve SOLO un objeto JSON válido con las claves "title", "description" y "body". Sin markdown ni texto adicional.`;
 
@@ -212,7 +216,8 @@ async function requestArticle(item, articleText) {
       ].join('\n')
     }
   ];
-  const minBody = articleText ? 220 : 180;
+  const minBody = articleText ? 1000 : 800;
+  const minParagraphs = 3;
 
   let correction = '';
   let lastError;
@@ -228,8 +233,8 @@ async function requestArticle(item, articleText) {
         },
         body: JSON.stringify({
           model: AI_MODEL,
-          temperature: 0.3,
-          max_tokens: 1200,
+          temperature: 0.35,
+          max_tokens: 1600,
           messages
         })
       });
@@ -242,14 +247,15 @@ async function requestArticle(item, articleText) {
       const data = await response.json();
       const content = data?.choices?.[0]?.message?.content;
       if (!content) throw new Error('El modelo devolvió una respuesta vacía');
-      return validateArticle(extractJson(content), { minBody });
+      return validateArticle(extractJson(content), { minBody, minParagraphs });
     } catch (error) {
       lastError = error;
       correction =
         `El intento anterior no fue válido: ${error.message}. ` +
         'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, sin frases vagas como "agrega contenido". ' +
         'La descripción debe aportar un dato (fecha, plataforma o cambio), no solo "novedades". ' +
-        'El "body" debe tener al menos dos párrafos de datos concretos y 400 caracteres, sin frases de relleno.';
+        'El "body" debe tener exactamente cuatro párrafos separados por una línea en blanco y entre 1.100 y 1.500 caracteres en total. ' +
+        'Aprovecha todos los datos del artículo de origen y añade contexto o análisis sin inventar hechos. Prohibidas las frases de relleno.';
       if (attempt < 3) await sleep(1500 * attempt);
     }
   }

@@ -253,7 +253,7 @@ const FILLER_SENTENCE =
 
 const VAGUE_TITLE = /\b(agrega contenido|añade contenido|trae consigo|novedades|actualización disponible|mejoras para)\b/i;
 
-export function validateArticle(raw, { minBody = 180 } = {}) {
+export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) {
   let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');
   let description = String(raw?.description ?? '').trim().replace(/\s+/g, ' ');
   const body = String(raw?.body ?? '')
@@ -288,6 +288,10 @@ export function validateArticle(raw, { minBody = 180 } = {}) {
     .filter(Boolean)
     .join('\n\n');
 
+  const paragraphCount = cleanedBody.split(/\n{2,}/).filter(Boolean).length;
+  if (paragraphCount < minParagraphs) {
+    throw new Error(`Cuerpo con menos de ${minParagraphs} párrafos`);
+  }
   if (cleanedBody.length < minBody) {
     throw new Error('Cuerpo demasiado corto');
   }

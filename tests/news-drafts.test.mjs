@@ -114,10 +114,53 @@ test('validateArticle elimina frases de relleno', () => {
     description: 'La actualización incluye cuevas heladas y un nuevo zombi.',
     body: `La actualización añade un bioma de cuevas de hielo, un nuevo tipo de zombi congelado y varios bloques adicionales para construir. También incluye mejoras en el almacenamiento de mundos y soporte para el modo ratón del mando. ${'x'.repeat(
       120
-    )}\n\nEstos cambios buscan mejorar la experiencia de juego en la consola.`
+    )}\n\nEstos cambios buscan mejorar la experiencia de juego en la consola.\n\nLa actualización se distribuye de forma gratuita en todas las plataformas compatibles.`
   });
   assert.doesNotMatch(article.body, /Estos cambios/);
   assert.match(article.body, /cuevas de hielo/);
+});
+
+test('validateArticle exige varios párrafos aunque el texto sea largo', () => {
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Un titular correcto con sujeto y hecho concreto',
+        description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+        body: 'x'.repeat(500)
+      }),
+    /párrafos/
+  );
+});
+
+test('validateArticle respeta los mínimos de cuerpo y párrafos', () => {
+  const body = `Primer párrafo con datos concretos sobre el juego y su lanzamiento. ${'x'.repeat(
+    300
+  )}\n\nSegundo párrafo con más detalles sobre las plataformas. ${'y'.repeat(300)}\n\nTercer párrafo de cierre con lo que supone para los jugadores. ${'z'.repeat(
+    300
+  )}`;
+
+  assert.throws(
+    () =>
+      validateArticle(
+        {
+          title: 'Un titular correcto con sujeto y hecho concreto',
+          description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+          body
+        },
+        { minBody: 1500 }
+      ),
+    /demasiado corto/
+  );
+
+  const article = validateArticle(
+    {
+      title: 'Un titular correcto con sujeto y hecho concreto',
+      description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+      body
+    },
+    { minBody: 1000, minParagraphs: 3 }
+  );
+  assert.equal(article.body.split('\n\n').length, 3);
 });
 
 test('parseFrontmatter une los títulos partidos en varias líneas', () => {
