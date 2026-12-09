@@ -1,14 +1,14 @@
 ---
-title: "CD Projekt Red agradece a la comunidad de modders"
-description: "La actualización 2.51 de Cyberpunk 2077 incluye créditos para los modders"
-date: 2026-12-09T19:06:35.000Z
+title: CD Projekt Red agradecida con la comunidad de modders
+description: La actualización 2.51 de Cyberpunk 2077 incluye créditos para los modders
+date: 2026-12-09T22:13:00.000+01:00
 featured: false
-image: "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/games-like-witcher-3-cyberpunk-2077.jpg"
+image: https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/games-like-witcher-3-cyberpunk-2077.jpg
 imageAlt: ""
 platforms:
-  - "Nintendo Switch 2"
-sourceName: "Polygon"
-sourceUrl: "https://www.polygon.com/cyberpunk-2077-cd-projekt-red-adds-modders-to-credits/"
+  - Nintendo Switch 2
+sourceName: Polygon
+sourceUrl: https://www.polygon.com/cyberpunk-2077-cd-projekt-red-adds-modders-to-credits/
 youtube: ""
 draft: false
 ---
