@@ -46,10 +46,12 @@ Wrangler pedirá el token en el segundo comando.
 
 ## 3. Comprobar
 
-- Abre la URL del Worker: debe devolver la hora de Madrid y si está en franja.
-- Para lanzar una tanda a mano: `https://<worker>.workers.dev/?dispatch=1`.
+- Abre la URL del Worker: debe devolver la hora de Madrid, si está en franja y
+  la fecha de la última ejecución.
+- Para lanzar una tanda a mano, usa GitHub → Actions → **Generar noticias** →
+  Run workflow (marca Publicar). El Worker no expone ningún disparo por URL.
 - En GitHub → Actions debe aparecer una ejecución de **Generar noticias** con
-  evento `workflow_dispatch`.
+  evento `workflow_dispatch` en cada franja.
 
 ## Variables
 

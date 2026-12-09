@@ -84,10 +84,6 @@ export default {
   },
 
   async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.searchParams.get('dispatch') === '1') {
-      return Response.json(await dispatch(env));
-    }
     const now = new Date();
     const minutes = madridMinutes(now);
     return Response.json({
