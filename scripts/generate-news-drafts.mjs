@@ -58,6 +58,7 @@ Reglas estrictas:
   2. Detalles: lo que aporta el artículo (cambios, fechas, plataformas, cifras).
   3. Contexto: antecedentes o implicaciones para el juego o la industria.
   4. Cierre: qué significa para los jugadores, sin repetir lo ya dicho.
+- No repitas la misma idea, crítica o dato en dos párrafos: cada párrafo debe aportar información nueva.
 - Prohibido rellenar con frases genéricas como "ofrece una experiencia única", "agrega nuevas características y contenido", "ya está disponible", "se espera su lanzamiento" o "estos cambios buscan mejorar la experiencia". Cada frase debe aportar información.
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
 - El titular debe estar en español, ser concreto y no superar los 100 caracteres. Debe incluir el sujeto y el hecho: qué ocurre y a qué juego afecta. Nunca devuelvas solo el nombre del juego.
