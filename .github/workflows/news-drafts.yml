@@ -1,7 +1,17 @@
 name: Generar borradores de noticias
 
 on:
+  schedule:
+    # GitHub usa UTC. En invierno (CET) son las 07:00 y 19:00 en España;
+    # en verano (CEST) serán las 08:00 y 20:00. Para mantener 07:00/19:00
+    # en horario de verano, cambia a '0 5,17 * * *'.
+    - cron: '0 6,18 * * *'
   workflow_dispatch:
+    inputs:
+      count:
+        description: 'Número de borradores a generar'
+        required: false
+        default: '5'
 
 permissions:
   contents: write
@@ -13,10 +23,12 @@ concurrency:
 jobs:
   generate-drafts:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configurar Node.js
         uses: actions/setup-node@v4
@@ -24,6 +36,11 @@ jobs:
           node-version: '22'
 
       - name: Generar borradores desde GameBeeper
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_AI_MODEL: ${{ vars.CF_AI_MODEL }}
+          MAX_DRAFTS: ${{ github.event.inputs.count || '5' }}
         run: node scripts/generate-news-drafts.mjs
 
       - name: Confirmar cambios
@@ -33,7 +50,8 @@ jobs:
           git add src/content/news scripts/processed-news.json
           if git diff --cached --quiet; then
             echo "No hay borradores nuevos."
-          else
-            git commit -m "Añadir borradores de noticias desde GameBeeper"
-            git push
+            exit 0
           fi
+          git commit -m "Añadir borradores de noticias desde GameBeeper"
+          git pull --rebase origin main
+          git push origin HEAD:main

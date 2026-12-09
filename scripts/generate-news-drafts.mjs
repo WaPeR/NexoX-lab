@@ -1,127 +1,363 @@
-import { writeFile, readFile, mkdir } from 'node:fs/promises';
+import { writeFile, readFile, readdir, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import {
+  detectPlatforms,
+  extractJson,
+  isFresh,
+  isNearDuplicate,
+  parseFrontmatter,
+  renderDraft,
+  slugify,
+  titleTokens,
+  validateArticle
+} from './news-lib.mjs';
 
-const FEED_URL = 'https://gamebeeper.gg/feed.json';
+const FEED_URL = process.env.NEWS_FEED_URL || 'https://gamebeeper.gg/feed.json';
 const NEWS_DIR = path.resolve('src/content/news');
 const PROCESSED_FILE = path.resolve('scripts/processed-news.json');
-const MAX_DRAFTS = 10;
 
-function slugify(value) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80);
+const DRY_RUN = process.argv.includes('--dry-run');
+const MAX_DRAFTS = positiveInt(process.env.MAX_DRAFTS, 5);
+const MAX_AGE_DAYS = positiveInt(process.env.MAX_AGE_DAYS, 5);
+const MAX_PER_SOURCE = positiveInt(process.env.MAX_PER_SOURCE, 2);
+const MAX_PER_CATEGORY = positiveInt(process.env.MAX_PER_CATEGORY, 3);
+const MAX_STORED_TITLES = 1500;
+const AI_DELAY_MS = positiveInt(process.env.AI_DELAY_MS, 1200);
+const AI_MODEL = process.env.CF_AI_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const CF_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
+const CF_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
+
+// Feeds de devlogs: mucho volumen y poco valor informativo para portada.
+const BLOCKED_SOURCE_IDS = new Set(['itch-io-blog']);
+const BLOCKED_CATEGORIES = new Set(['Devlog']);
+
+// Titulares de relleno o sensacionalistas que no aportan información útil.
+const LOW_VALUE_TITLE = /\b(meltdown|goes viral|claps back|internet reacts|you won'?t believe|shocking)\b/i;
+
+const SYSTEM_PROMPT = `Eres redactor de NexoX, un medio digital en español sobre videojuegos.
+Recibes el titular y un extracto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras.
+
+Reglas estrictas:
+- Usa solo la información del titular y del extracto. No inventes fechas, cifras, nombres, citas ni plataformas que no aparezcan.
+- Si el extracto es corto, escribe menos: es preferible un texto breve y correcto a uno largo con relleno.
+- Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
+- El titular debe estar en español, ser concreto y no superar los 100 caracteres.
+- La descripción resume el hecho en una o dos frases y no supera los 220 caracteres.
+- El cuerpo tiene dos o tres párrafos separados por una línea en blanco, entre 350 y 800 caracteres en total.
+- No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
+- Devuelve SOLO un objeto JSON válido con las claves "title", "description" y "body". Sin markdown ni texto adicional.`;
+
+function positiveInt(value, fallback) {
+  const parsed = Number.parseInt(value ?? '', 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-function escapeYaml(value) {
-  return String(value ?? '')
-    .replace(/\\/g, '\\\\')
-    .replace(/"/g, '\\"')
-    .replace(/\r?\n/g, ' ');
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+const NAMED_ENTITIES = {
+  nbsp: ' ',
+  amp: '&',
+  quot: '"',
+  apos: "'",
+  lt: '<',
+  gt: '>',
+  hellip: '...',
+  mdash: '—',
+  ndash: '–',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”'
+};
+
+function decodeEntity(_, name, hex, dec) {
+  if (name) return NAMED_ENTITIES[name.toLowerCase()] ?? '';
+  const code = hex ? Number.parseInt(hex, 16) : Number.parseInt(dec, 10);
+  if (!Number.isFinite(code) || code < 32 || code > 0x10ffff) return '';
+  try {
+    return String.fromCodePoint(code);
+  } catch {
+    return '';
+  }
 }
 
 function cleanText(value) {
   return String(value ?? '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&([a-z]+);|&#x([0-9a-f]+);|&#(\d+);/gi, decodeEntity)
     .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function buildDescription(item) {
-  const text = cleanText(item.summary || item.description || item.content || item.title);
-  return text.length > 220 ? `${text.slice(0, 217)}...` : text;
-}
+async function loadProcessedState() {
+  const state = {
+    version: 2,
+    processedUrls: new Set(),
+    processedTitles: []
+  };
 
-function buildBody(item) {
-  const summary = buildDescription(item);
-  return `${summary}\n\n**Fuente original:** [${escapeYaml(item.sourceName || 'GameBeeper')}](${item.url})\n`;
-}
-
-function toIsoDate(value) {
-  const date = value ? new Date(value) : new Date();
-  return Number.isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString();
-}
-
-async function loadProcessedUrls() {
-  if (!existsSync(PROCESSED_FILE)) {
-    return new Set();
+  if (existsSync(PROCESSED_FILE)) {
+    try {
+      const data = JSON.parse(await readFile(PROCESSED_FILE, 'utf8'));
+      for (const url of data.processedUrls ?? []) state.processedUrls.add(url);
+      state.processedTitles = Array.isArray(data.processedTitles) ? [...data.processedTitles] : [];
+    } catch (error) {
+      console.warn(`No se pudo leer ${PROCESSED_FILE}: ${error.message}`);
+    }
   }
-  const data = JSON.parse(await readFile(PROCESSED_FILE, 'utf8'));
-  return new Set(data.processedUrls || []);
+
+  // Siembra el estado con las noticias que ya existen en el repositorio,
+  // para no volver a crear borradores de historias ya tratadas.
+  const existingSlugs = new Set();
+  if (existsSync(NEWS_DIR)) {
+    const entries = await readdir(NEWS_DIR, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+      existingSlugs.add(entry.name.replace(/\.md$/i, ''));
+      const content = await readFile(path.join(NEWS_DIR, entry.name), 'utf8');
+      const { title, sourceUrl } = parseFrontmatter(content);
+      if (sourceUrl) state.processedUrls.add(sourceUrl);
+      if (title && !state.processedTitles.includes(title)) state.processedTitles.push(title);
+    }
+  }
+
+  return { ...state, existingSlugs };
 }
 
-async function saveProcessedUrls(urls) {
+async function saveProcessedState(state) {
+  const urls = [...state.processedUrls].sort().slice(-3000);
+  const titles = state.processedTitles.slice(-MAX_STORED_TITLES);
   await writeFile(
     PROCESSED_FILE,
-    `${JSON.stringify({ processedUrls: [...urls].sort() }, null, 2)}\n`,
+    `${JSON.stringify(
+      {
+        version: 2,
+        updatedAt: new Date().toISOString(),
+        processedUrls: urls,
+        processedTitles: titles
+      },
+      null,
+      2
+    )}\n`,
     'utf8'
   );
 }
 
-async function main() {
-  const response = await fetch(FEED_URL, {
-    headers: { 'User-Agent': 'NexoX-news-drafts/1.0' }
-  });
+function rankCandidates(articles, state, now) {
+  const mapped = articles
+    .map((item) => ({ item, published: Date.parse(item.publishedAt ?? '') }))
+    .filter(({ item, published }) => {
+      if (!item.link || !item.title || !Number.isFinite(published)) return false;
+      if (state.processedUrls.has(item.link)) return false;
+      if (BLOCKED_SOURCE_IDS.has(item.sourceId)) return false;
+      if (BLOCKED_CATEGORIES.has(item.category)) return false;
+      if (LOW_VALUE_TITLE.test(cleanText(item.title))) return false;
+      return cleanText(item.summary).length >= 40;
+    })
+    .sort((a, b) => b.published - a.published);
 
+  const fresh = mapped.filter(({ item }) => isFresh(item.publishedAt, now, MAX_AGE_DAYS));
+  const pool = fresh.length >= MAX_DRAFTS ? fresh : mapped;
+
+  const perSource = new Map();
+  const perCategory = new Map();
+  const selected = [];
+  const selectedTitles = [];
+  const selectedTokens = [];
+
+  for (const { item } of pool) {
+    const title = cleanText(item.title);
+    if (isNearDuplicate(title, state.processedTitles)) continue;
+    if (isNearDuplicate(title, selectedTokens)) continue;
+
+    const sourceKey = item.sourceId || item.source || 'desconocida';
+    const categoryKey = item.category || 'General';
+    if ((perSource.get(sourceKey) ?? 0) >= MAX_PER_SOURCE) continue;
+    if ((perCategory.get(categoryKey) ?? 0) >= MAX_PER_CATEGORY) continue;
+
+    perSource.set(sourceKey, (perSource.get(sourceKey) ?? 0) + 1);
+    perCategory.set(categoryKey, (perCategory.get(categoryKey) ?? 0) + 1);
+    selected.push(item);
+    selectedTitles.push(title);
+    selectedTokens.push(titleTokens(title));
+
+    // Pool amplio: si alguna generación falla, aún hay candidatas de reserva.
+    if (selected.length >= MAX_DRAFTS * 8) break;
+  }
+
+  return selected;
+}
+
+async function requestArticle(item) {
+  const endpoint = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/v1/chat/completions`;
+  const payload = {
+    model: AI_MODEL,
+    temperature: 0.3,
+    max_tokens: 900,
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      {
+        role: 'user',
+        content: [
+          `Titular original: ${cleanText(item.title)}`,
+          `Fuente: ${cleanText(item.source)}`,
+          `Categoría: ${cleanText(item.category)}`,
+          `Extracto: ${cleanText(item.summary)}`
+        ].join('\n')
+      }
+    ]
+  };
+
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${CF_API_TOKEN}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        const detail = (await response.text()).slice(0, 300);
+        throw new Error(`HTTP ${response.status}: ${detail}`);
+      }
+
+      const data = await response.json();
+      const content = data?.choices?.[0]?.message?.content;
+      if (!content) throw new Error('El modelo devolvió una respuesta vacía');
+      return validateArticle(extractJson(content));
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await sleep(1500 * attempt);
+    }
+  }
+
+  throw lastError;
+}
+
+function uniqueSlug(base, used) {
+  let slug = base || 'noticia';
+  let suffix = 2;
+  while (used.has(slug)) {
+    slug = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  return slug;
+}
+
+function pickImage(item) {
+  if (item.imageType === 'real' && /^https?:\/\//i.test(item.image ?? '')) {
+    return item.image;
+  }
+  return '';
+}
+
+async function main() {
+  const now = Date.now();
+  const state = await loadProcessedState();
+
+  console.log(`URLs ya procesadas: ${state.processedUrls.size}`);
+  console.log(`Títulos de referencia: ${state.processedTitles.length}`);
+
+  const response = await fetch(FEED_URL, {
+    headers: { 'User-Agent': 'NexoX-news-drafts/2.0 (+https://nexox.eu)' }
+  });
   if (!response.ok) {
     throw new Error(`No se pudo leer GameBeeper: HTTP ${response.status}`);
   }
 
   const feed = await response.json();
-  const items = Array.isArray(feed.items) ? feed.items : [];
-  const processedUrls = await loadProcessedUrls();
-  const newUrls = [];
-  let created = 0;
+  const articles = Array.isArray(feed.articles) ? feed.articles : Array.isArray(feed.items) ? feed.items : [];
+  console.log(`Artículos en el feed: ${articles.length}`);
+
+  const candidates = rankCandidates(articles, state, now);
+  console.log(`Candidatos seleccionados: ${candidates.length}`);
+
+  if (DRY_RUN) {
+    for (const item of candidates.slice(0, MAX_DRAFTS)) {
+      console.log(`- [${item.category}] ${cleanText(item.title)} (${item.source})`);
+    }
+    console.log('Modo --dry-run: no se ha llamado a la IA ni se ha escrito nada.');
+    return;
+  }
+
+  if (!CF_ACCOUNT_ID || !CF_API_TOKEN) {
+    throw new Error(
+      'Faltan CLOUDFLARE_ACCOUNT_ID y/o CLOUDFLARE_API_TOKEN. ' +
+        'Configúralos como secretos del repositorio en Settings → Secrets and variables → Actions.'
+    );
+  }
 
   await mkdir(NEWS_DIR, { recursive: true });
 
-  for (const item of items) {
-    if (created >= MAX_DRAFTS) break;
+  const created = [];
+  const failures = [];
 
-    const url = item.url || item.link || item.external_url;
-    if (!url || processedUrls.has(url) || newUrls.includes(url)) continue;
+  for (const item of candidates) {
+    if (created.length >= MAX_DRAFTS) break;
 
-    const title = cleanText(item.title);
-    if (!title) continue;
+    const sourceUrl = item.link;
+    const sourceName = cleanText(item.source) || 'GameBeeper';
+    const originalTitle = cleanText(item.title);
 
-    const slug = slugify(title);
-    if (!slug) continue;
+    try {
+      const article = await requestArticle(item);
+      if (isNearDuplicate(article.title, state.processedTitles)) {
+        throw new Error('Titular duplicado tras la traducción');
+      }
 
-    const date = toIsoDate(item.date_published || item.date_modified || item.published || item.updated);
-    const sourceName = cleanText(item.source || item.author?.name || 'GameBeeper');
-    const description = buildDescription(item);
-    const body = buildBody(item);
+      const slug = uniqueSlug(slugify(article.title), state.existingSlugs);
+      const platforms = detectPlatforms(
+        `${originalTitle} ${cleanText(item.summary)} ${cleanText(item.category)}`
+      );
+      const body = `${article.body}\n\n**Fuente original:** [${sourceName}](${sourceUrl})`;
+      const markdown = renderDraft({
+        title: article.title,
+        description: article.description,
+        date: new Date(item.publishedAt).toISOString(),
+        image: pickImage(item),
+        platforms,
+        sourceName,
+        sourceUrl,
+        body
+      });
 
-    const markdown = `---\ntitle: "${escapeYaml(title)}"\ndescription: "${escapeYaml(description)}"\ndate: ${date}\nfeatured: false\nimage: ""\nimageAlt: ""\nplatforms: []\nsourceName: "${escapeYaml(sourceName)}"\nsourceUrl: "${escapeYaml(url)}"\nyoutube: ""\ndraft: true\n---\n\n${body}`;
+      await writeFile(path.join(NEWS_DIR, `${slug}.md`), markdown, 'utf8');
 
-    const target = path.join(NEWS_DIR, `${slug}.md`);
-    if (existsSync(target)) {
-      newUrls.push(url);
-      continue;
+      state.existingSlugs.add(slug);
+      state.processedUrls.add(sourceUrl);
+      state.processedTitles.push(article.title);
+      created.push(slug);
+      console.log(`Creado: ${slug}`);
+
+      if (created.length < MAX_DRAFTS && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS);
+    } catch (error) {
+      failures.push({ url: sourceUrl, title: originalTitle, error: error.message });
+      console.warn(`Omitida «${originalTitle}»: ${error.message}`);
     }
-
-    await writeFile(target, markdown, 'utf8');
-    newUrls.push(url);
-    created += 1;
   }
 
-  if (newUrls.length > 0) {
-    for (const url of newUrls) processedUrls.add(url);
-    await saveProcessedUrls(processedUrls);
+  if (created.length > 0) {
+    await saveProcessedState(state);
   }
 
-  console.log(`Borradores creados: ${created}`);
+  console.log(`Borradores creados: ${created.length}`);
+  if (failures.length > 0) {
+    console.log(`Candidatas omitidas: ${failures.length}`);
+  }
+  if (created.length === 0 && failures.length === 0) {
+    console.log('No hay noticias nuevas que cumplan los criterios.');
+  }
 }
 
 main().catch((error) => {
-  console.error(error);
+  console.error(error.message || error);
   process.exit(1);
 });

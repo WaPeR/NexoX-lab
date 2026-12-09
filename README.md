@@ -29,6 +29,31 @@ Redirect URI de la aplicación OAuth: https://nexox-lab-oauth.nexox.workers.dev/
 
 GITHUB_OAUTH_ID y GITHUB_OAUTH_SECRET se configuran en Cloudflare; nunca en el repositorio. Comprobar el inicio de sesión desde el dominio nuevo después de desplegar.
 
+## Automatización de noticias
+
+El flujo Generar borradores de noticias lee el feed de GameBeeper, elige noticias nuevas y crea archivos en src/content/news con draft: true. Nunca publica: los borradores se revisan y se publican desde /admin/.
+
+- Horario: 07:00 y 19:00 (hora de España en invierno; en verano una hora más, porque GitHub usa UTC).
+- Cantidad: 5 borradores por tanda. Se puede lanzar a mano desde Actions con otro número.
+- Proveedor de IA: Cloudflare Workers AI, con el modelo @cf/meta/llama-3.3-70b-instruct-fp8-fast por defecto.
+- Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs y titulares sensacionalistas, y solo hechos presentes en el titular y el extracto.
+- Registro: scripts/processed-news.json guarda las URLs y los títulos ya tratados para no repetirlos.
+
+### Configuración
+
+En Settings > Secrets and variables > Actions hay que crear dos secretos:
+
+- CLOUDFLARE_ACCOUNT_ID
+- CLOUDFLARE_API_TOKEN, con permiso de Workers AI
+
+Opcionalmente, en la pestaña Variables, CF_AI_MODEL permite cambiar de modelo sin tocar el código.
+
+Para probar sin llamar a la IA ni escribir archivos:
+
+- node scripts/generate-news-drafts.mjs --dry-run
+
+Las noticias generadas usan una imagen del feed cuando es real. Antes de publicarlas conviene revisar el texto, las plataformas detectadas y sustituir la portada por una imagen propia o autorizada.
+
 ## Conservación del original
 
 WaPeR/NexoX y Netlify no se modifican ni se sincronizan con este repositorio. SOURCE.json y scripts/bootstrap.py se conservan como referencia histórica de la importación inicial; el flujo de producción ya no ejecuta el importador.
