@@ -1,17 +1,17 @@
 ---
-title: "Minecraft recibe 'Deep Freeze' en Switch 2"
-description: "Se suma un nuevo bioma y soporte para Joy-Con 2 Mouse Mode"
-date: 2026-12-09T06:55:00.000Z
+title: Minecraft recibe 'Deep Freeze' en Switch 2
+description: Se suma un nuevo bioma y soporte para Joy-Con 2 Mouse Mode
+date: 2026-12-09T14:47:00.000+01:00
 featured: false
-image: "https://images.nintendolife.com/a806a76cd33ee/large.jpg"
+image: https://images.nintendolife.com/a806a76cd33ee/large.jpg
 imageAlt: ""
 platforms:
-  - "Nintendo Switch 2"
-  - "PC"
-sourceName: "Nintendo Life"
-sourceUrl: "https://www.nintendolife.com/news/2026/12/minecrafts-deep-freeze-content-drop-adds-two-welcome-updates-on-switch-2"
+  - Nintendo Switch 2
+  - PC
+sourceName: Nintendo Life
+sourceUrl: https://www.nintendolife.com/news/2026/12/minecrafts-deep-freeze-content-drop-adds-two-welcome-updates-on-switch-2
 youtube: ""
-draft: true
+draft: false
 ---
 
 Minecraft ha recibido una actualización llamada 'Deep Freeze' que agrega un nuevo bioma llamado ice caves, un tipo de zombie congelado llamado frostbites, nuevos bloques como calcita, ladrillos de nieve y hielo, y un arma de proyectil llamada ice balls. Además, se incluyen efectos de congelación, nueva música y otros cambios.
