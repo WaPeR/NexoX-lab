@@ -1,17 +1,18 @@
 ---
-title: "Sony fija fecha límite para pedidos de discos de PS4 y PS5"
-description: "La fecha límite es el 1 de diciembre de 2027 para nuevos pedidos de discos de juegos"
-date: 2026-12-09T10:11:49.000Z
+title: Sony fija fecha límite para pedidos de discos de PS4 y PS5
+description: La fecha límite es el 1 de diciembre de 2027 para nuevos pedidos de
+  discos de juegos
+date: 2026-12-09T11:21:00.000+01:00
 featured: false
-image: "https://www.videogameschronicle.com/files/2026/07/does-disc-of-a-game-take-up-less-space-than-its-digital-v0-b1diq4na4spa1.webp"
+image: https://www.videogameschronicle.com/files/2026/07/does-disc-of-a-game-take-up-less-space-than-its-digital-v0-b1diq4na4spa1.webp
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-  - "PlayStation 4"
-sourceName: "VGC"
-sourceUrl: "https://www.videogameschronicle.com/news/sony-gives-game-publishers-their-final-deadline-date-for-ordering-new-playstation-game-discs/"
+  - PlayStation 5
+  - PlayStation 4
+sourceName: VGC
+sourceUrl: https://www.videogameschronicle.com/news/sony-gives-game-publishers-their-final-deadline-date-for-ordering-new-playstation-game-discs/
 youtube: ""
-draft: true
+draft: false
 ---
 
 Sony ha establecido una fecha límite para que los editores de juegos ordenen discos de PlayStation 4 y 5. Según un correo electrónico enviado a los editores, la fecha límite para enviar pedidos es el 1 de diciembre de 2027.
