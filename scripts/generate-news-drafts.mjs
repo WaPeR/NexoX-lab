@@ -18,6 +18,7 @@ import {
 const FEED_URL = process.env.NEWS_FEED_URL || 'https://gamebeeper.gg/feed.json';
 const NEWS_DIR = path.resolve('src/content/news');
 const PROCESSED_FILE = path.resolve('scripts/processed-news.json');
+const LAST_RUN_FILE = path.resolve('scripts/last-run.json');
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const MAX_DRAFTS = positiveInt(process.env.MAX_DRAFTS, 5);
@@ -369,6 +370,16 @@ async function main() {
       console.warn(`Omitida «${originalTitle}»: ${error.message}`);
     }
   }
+
+  const summary = {
+    at: new Date().toISOString(),
+    requested: MAX_DRAFTS,
+    feedArticles: articles.length,
+    candidates: candidates.length,
+    created,
+    failures: failures.map((failure) => ({ title: failure.title, error: failure.error }))
+  };
+  await writeFile(LAST_RUN_FILE, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
 
   if (created.length > 0) {
     await saveProcessedState(state);
