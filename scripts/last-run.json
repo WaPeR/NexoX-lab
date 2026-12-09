@@ -1,27 +1,11 @@
 {
-  "at": "2026-12-09T10:42:12.497Z",
-  "requested": 5,
-  "feedArticles": 387,
-  "candidates": 27,
+  "at": "2026-12-09T14:58:54.529Z",
+  "requested": 1,
+  "published": true,
+  "feedArticles": 372,
+  "candidates": 8,
   "created": [
-    "nvidia-demandada-por-accionistas",
-    "minecraft-recibe-deep-freeze-en-switch-2",
-    "power-rangers-battle-for-the-grid-se-retira-de-la-eshop",
-    "frank-miller-creador-de-batman-the-dark-knight-returns-fallece",
-    "xplorite-llega-a-nintendo-switch"
+    "sonic-4-trailer-con-viajes-en-el-tiempo"
   ],
-  "failures": [
-    {
-      "title": "Best Meltagun build in Warhammer 40,000: Darktide",
-      "error": "Unexpected token 'W', ...\"\n\"body\": \nWarhammer \"... is not valid JSON"
-    },
-    {
-      "title": "Sony's cut-off point for new PlayStation games ordering discs is reportedly less than a year away",
-      "error": "Titular duplicado tras la traducción"
-    },
-    {
-      "title": "Xipto Esports come from a map down to beat Oasis Gaming in SEA Kickoff qualifier",
-      "error": "Unexpected token 'X', ...\" \"body\": \nXipto Espo\"... is not valid JSON"
-    }
-  ]
+  "failures": []
 }
