@@ -12,6 +12,7 @@ import {
   renderDraft,
   slugify,
   titleTokens,
+  recoverArticle,
   validateArticle
 } from './news-lib.mjs';
 
@@ -246,7 +247,17 @@ async function requestArticle(item, articleText) {
       const data = await response.json();
       const content = data?.choices?.[0]?.message?.content;
       if (!content) throw new Error('El modelo devolvió una respuesta vacía');
-      return validateArticle(extractJson(content), { minBody, minParagraphs });
+
+      let parsed;
+      try {
+        parsed = extractJson(content);
+      } catch (error) {
+        parsed = recoverArticle(content);
+        if (!parsed) throw error;
+        console.warn('Aviso: se ha reparado un JSON mal formado del modelo.');
+      }
+
+      return validateArticle(parsed, { minBody, minParagraphs });
     } catch (error) {
       lastError = error;
       correction =
@@ -344,7 +355,7 @@ async function main() {
       const platforms = detectPlatforms(
         `${originalTitle} ${cleanText(item.summary)} ${cleanText(item.category)} ${articleText}`
       );
-      const body = `${article.body}\n\n**Fuente original:** [${sourceName}](${sourceUrl})`;
+      const body = article.body;
       const markdown = renderDraft({
         title: article.title,
         description: article.description,

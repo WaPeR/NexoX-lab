@@ -248,6 +248,36 @@ export function extractJson(text) {
   }
 }
 
+// Algunos modelos omiten las comillas del valor de "body" y lo escriben
+// directamente con saltos de línea reales. Este lector tolerante recupera
+// el artículo en lugar de descartar la candidata.
+export function recoverArticle(text) {
+  const raw = String(text ?? '');
+  const titleMatch = raw.match(/"title"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+  const descriptionMatch = raw.match(/"description"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+  const bodyMatch = raw.match(/"body"\s*:\s*([\s\S]*)$/);
+  if (!titleMatch || !descriptionMatch || !bodyMatch) return null;
+
+  const unescape = (value) =>
+    value
+      .replace(/\\(["\\/bfnrt])/g, (match, code) => {
+        const map = { '"': '"', '\\': '\\', '/': '/', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t' };
+        return map[code] ?? match;
+      })
+      .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(Number.parseInt(hex, 16)));
+
+  let body = bodyMatch[1].trim();
+  if (body.endsWith('}')) body = body.slice(0, -1).trim();
+  if (body.endsWith('"')) body = body.slice(0, -1);
+  if (body.startsWith('"')) body = body.slice(1);
+
+  return {
+    title: unescape(titleMatch[1]),
+    description: unescape(descriptionMatch[1]),
+    body: unescape(body)
+  };
+}
+
 const FILLER_SENTENCE =
   /(estos cambios (buscan|pretenden)|mejorar la experiencia|experiencia (de juego )?única|nuevas características|ya está disponible|se espera su lanzamiento|sin duda|sin lugar a dudas|en resumen|como era de esperar|una experiencia única)/i;
 

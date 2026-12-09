@@ -7,6 +7,7 @@ import {
   isFresh,
   isNearDuplicate,
   parseFrontmatter,
+  recoverArticle,
   renderDraft,
   slugify,
   validateArticle
@@ -70,6 +71,21 @@ test('extractJson repara saltos de línea reales dentro de las cadenas', () => {
   const raw = '{"title":"Título","description":"Descripción","body":"Primer párrafo.\n\nSegundo párrafo."}';
   const parsed = extractJson(raw);
   assert.equal(parsed.body, 'Primer párrafo.\n\nSegundo párrafo.');
+});
+
+test('recoverArticle recupera un "body" sin comillas y con saltos reales', () => {
+  const raw =
+    '{"title":"Warhammer: nueva clase","description":"Llega un parche con cambios.","body": \nPrimer párrafo del artículo con datos concretos.\n\nSegundo párrafo con más detalles.\n}';
+  const parsed = recoverArticle(raw);
+  assert.equal(parsed.title, 'Warhammer: nueva clase');
+  assert.equal(parsed.description, 'Llega un parche con cambios.');
+  assert.match(parsed.body, /Primer párrafo/);
+  assert.match(parsed.body, /Segundo párrafo/);
+  assert.equal(parsed.body.endsWith('}'), false);
+});
+
+test('recoverArticle devuelve null si falta algún campo', () => {
+  assert.equal(recoverArticle('texto suelto sin JSON'), null);
 });
 
 test('validateArticle recorta campos largos y rechaza cuerpos vacíos', () => {
