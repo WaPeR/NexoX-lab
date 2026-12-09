@@ -31,10 +31,10 @@ GITHUB_OAUTH_ID y GITHUB_OAUTH_SECRET se configuran en Cloudflare; nunca en el r
 
 ## Automatización de noticias
 
-El flujo Generar borradores de noticias lee el feed de GameBeeper, elige noticias nuevas y crea archivos en src/content/news con draft: true. Nunca publica: los borradores se revisan y se publican desde /admin/.
+El flujo Generar noticias lee el feed de GameBeeper, elige noticias nuevas y crea archivos en src/content/news. Las tandas programadas se publican directamente (draft: false); las ejecuciones manuales crean borradores (draft: true) salvo que marques la casilla Publicar.
 
-- Horario: 07:05 y 19:05 (hora de España en invierno; en verano una hora más, porque GitHub usa UTC). Los 5 minutos de margen evitan la hora punta de GitHub.
-- Cantidad: 5 borradores por tanda. Se puede lanzar a mano desde Actions con otro número.
+- Horario: una noticia cada 1,5 h, de 07:00 a 13:00 y de 15:00 a 21:00 (hora de España), 10 al día. El workflow declara los horarios de invierno y verano y comprueba la hora local, así que no hay que tocar nada al cambiar la hora.
+- Cantidad: 1 noticia por tanda programada. Se puede lanzar a mano desde Actions indicando cuántas y si publicar.
 - Proveedor de IA: Cloudflare Workers AI, con el modelo @cf/meta/llama-3.3-70b-instruct-fp8-fast por defecto.
 - Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs, guías, ofertas, eSports y contenido no gaming (bolsa, demandas, cómics o adaptaciones), y solo hechos presentes en el artículo original o en el extracto.
 - Calidad: descarga el artículo original para extraer datos concretos; si la web no lo permite, usa el extracto. Exige cuatro párrafos y entre 1.100 y 1.500 caracteres, rechaza titulares genéricos y elimina frases de relleno.

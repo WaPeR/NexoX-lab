@@ -230,6 +230,22 @@ test('renderDraft genera un frontmatter legible por el CMS', () => {
   assert.match(markdown, /\nPrimer párrafo\.\n\nSegundo párrafo\.\n$/);
 });
 
+test('renderDraft puede publicar directamente', () => {
+  const markdown = renderDraft({
+    title: 'Un titular con sujeto y hecho',
+    description: 'Una descripción con un dato concreto.',
+    date: '2026-12-09T00:00:00.000Z',
+    image: '',
+    platforms: [],
+    sourceName: 'Gematsu',
+    sourceUrl: 'https://example.com/noticia',
+    body: 'Primer párrafo.\n\nSegundo párrafo.',
+    draft: false
+  });
+  assert.match(markdown, /\ndraft: false\n/);
+  assert.doesNotMatch(markdown, /\ndraft: true\n/);
+});
+
 test('el frontmatter generado se puede volver a leer', () => {
   const markdown = renderDraft({
     title: 'Título "especial" con ñ',

@@ -22,6 +22,7 @@ const PROCESSED_FILE = path.resolve('scripts/processed-news.json');
 const LAST_RUN_FILE = path.resolve('scripts/last-run.json');
 
 const DRY_RUN = process.argv.includes('--dry-run');
+const PUBLISH = ['1', 'true', 'yes'].includes(String(process.env.PUBLISH ?? '').toLowerCase());
 const MAX_DRAFTS = positiveInt(process.env.MAX_DRAFTS, 5);
 const MAX_AGE_DAYS = positiveInt(process.env.MAX_AGE_DAYS, 5);
 const MAX_PER_SOURCE = positiveInt(process.env.MAX_PER_SOURCE, 2);
@@ -375,7 +376,8 @@ async function main() {
         platforms,
         sourceName,
         sourceUrl,
-        body
+        body,
+        draft: !PUBLISH
       });
 
       await writeFile(path.join(NEWS_DIR, `${slug}.md`), markdown, 'utf8');
@@ -384,7 +386,7 @@ async function main() {
       state.processedUrls.add(sourceUrl);
       state.processedTitles.push(article.title);
       created.push(slug);
-      console.log(`Creado: ${slug}`);
+      console.log(`${PUBLISH ? 'Publicada' : 'Creado'}: ${slug}`);
 
       if (created.length < MAX_DRAFTS && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS);
     } catch (error) {
@@ -396,6 +398,7 @@ async function main() {
   const summary = {
     at: new Date().toISOString(),
     requested: MAX_DRAFTS,
+    published: PUBLISH,
     feedArticles: articles.length,
     candidates: candidates.length,
     created,
