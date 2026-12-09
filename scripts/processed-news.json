@@ -1,3 +1,40 @@
 {
-  "processedUrls": []
+  "version": 2,
+  "updatedAt": "2026-12-09T01:26:13.420Z",
+  "processedUrls": [
+    "https://news.xbox.com/en-us/2026/12/07/xbox-sign-in-faster-simpler-apple-google/",
+    "https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-black-flag-resynced-is-getting-one-last-update-and-its-full-of-bug-fixes/",
+    "https://www.gamesradar.com/games/grand-theft-auto/gta-6-boss-denies-rockstar-had-unlimited-money-to-burn-agrees-with-the-odyssey-director-christopher-nolan-on-budgets-very-few-people-have-access-to/",
+    "https://www.gamesradar.com/games/platformer/valve-disables-portal-2-co-op-matchmaking-amid-source-engine-hacking-scare/",
+    "https://www.gematsu.com/2026/12/gunny-ascend-launches-february-11-2027-for-xbox-series-switch-and-pc",
+    "https://www.nintendolife.com/news/2026/12/cyberpunk-2077-update-improves-switch-2-performance-here-are-the-full-patch-notes",
+    "https://www.nintendolife.com/news/2026/12/duskfade-the-beautiful-kingdom-hearts-esque-3d-platformer-is-getting-free-dlc",
+    "https://www.pcgamer.com/games/action/onimusha-way-of-the-sword-has-sold-2-million-copies-within-just-3-months-and-the-devs-are-astounded-that-so-many-of-you-are-still-playing/",
+    "https://www.pcgamer.com/software/ai/ea-says-its-iron-man-game-may-have-used-generative-ai-and-im-pretty-sure-that-means-it-did/",
+    "https://www.polygon.com/blizzcon-2028-dates-blizzard-entertainment/",
+    "https://www.purexbox.com/news/2026/12/bethesda-grants-ill-fan-an-early-playtest-of-the-elder-scrolls-6",
+    "https://www.purexbox.com/news/2026/12/ps5-console-exclusive-cairn-is-making-its-xbox-debut-in-spring-2027",
+    "https://www.pushsquare.com/news/2026/12/ananta-will-be-a-ps5-console-exclusive-for-at-least-6-months",
+    "https://www.pushsquare.com/news/2026/12/rockstar-dominates-ps5-ps4-download-charts-with-gta-6-and-red-dead-redemption-2",
+    "https://www.pushsquare.com/news/2026/12/stranger-than-heaven-ps5-demo-seemingly-incoming-major-announcement-planned-for-17th-december",
+    "https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead"
+  ],
+  "processedTitles": [
+    "Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante",
+    "Assassin's Creed Black Flag Resynced recibe su última actualización",
+    "Bethesda invita a un fan con cáncer a probar The Elder Scrolls VI: Sentinel",
+    "BlizzCon volverá en 2028 y Blizzard recupera los Showcase en 2027",
+    "Cairn llegará a Xbox Series en primavera de 2027",
+    "Cyberpunk 2077 mejora su rendimiento en Switch 2 con el parche 2.51",
+    "Duskfade recibe Coliseum, un DLC gratuito lleno de desafíos",
+    "EA retira el aviso de IA generativa de la ficha de Iron Man en Steam",
+    "GTA 6 y Red Dead Redemption 2 dominan las descargas de PlayStation en noviembre",
+    "Onimusha: Way of the Sword supera los 2 millones de copias en tres meses",
+    "Rockstar niega haber tenido dinero ilimitado para GTA 6",
+    "Stranger Than Heaven tendrá demo y un anuncio especial el 17 de diciembre",
+    "Valve desactiva el emparejamiento online de Portal 2 en PC por seguridad",
+    "War Thunder cerrará sus foros tras años de filtraciones de documentos militares",
+    "Xbox permite crear una cuenta con Google o Apple",
+    "Gunny Ascend"
+  ]
 }
