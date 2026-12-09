@@ -34,7 +34,7 @@ const CF_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 
 // Feeds de devlogs: mucho volumen y poco valor informativo para portada.
 const BLOCKED_SOURCE_IDS = new Set(['itch-io-blog']);
-const BLOCKED_CATEGORIES = new Set(['Devlog']);
+const BLOCKED_CATEGORIES = new Set(['Devlog', 'Esports', 'eSports']);
 
 // Titulares de relleno o sensacionalistas que no aportan información útil.
 const LOW_VALUE_TITLE = /\b(meltdown|goes viral|claps back|internet reacts|you won'?t believe|shocking)\b/i;
@@ -43,9 +43,17 @@ const LOW_VALUE_TITLE = /\b(meltdown|goes viral|claps back|internet reacts|you w
 const GAMING_SIGNAL =
   /\b(videojuego|videojuegos|game|games|gaming|steam|playstation|ps5|ps4|xbox|nintendo|switch|pc|dlc|patch|update|rpg|shooter|roguelite|roguelike|indie|esports|console|joy-?con|controller|gpu|nvidia|amd|intel|unity|unreal|mod|speedrun|multiplayer|co-?op|fps|mmo|moba|battle royale|early access|remake|remaster|port|launch|release date)\b/i;
 
+// Deportes electrónicos: se excluyen para centrarse en videojuegos.
+const ESPORTS_TITLE =
+  /\b(esports?|e-?sports|valorant|league of legends|dota|counter-?strike|cs2|overwatch league|rocket league|cod league|call of duty league|roster|qualifiers?|scrim|grand finals?|playoffs?|kickoff|lineup|free agent|transfer window|worlds|the international|blast premier|iem|esl|faceit)\b/i;
+
+// Temas ajenos al videojuego: bolsa, demandas y adaptaciones a otros medios.
+const OFF_TOPIC =
+  /\b(accionistas?|shareholders?|demandad[oa]|lawsuit|sues|sued|stock price|shares? (fall|rise|drop|jump)|quarterly (results|earnings)|box office|comic|comics|manga|anime series|tv show|tv series|film adaptation|movie adaptation)\b/i;
+
 // Guías, mantenimientos y adaptaciones que no son noticia de videojuegos.
 const NON_NEWS_TITLE =
-  /\b(tier list|best hero|best characters|guide|walkthrough|how to|codes|maintenance|when will|server status|wrap-?up|peanuts|comic|comics|box office|tv show|tv series|episode \d+|adapted (for|into)|for tv|save \d+%|\d+% off|deal of the day|discount|coupon|prime day)\b/i;
+  /\b(tier list|best hero|best characters|best .{0,30}build|loadout|guide|walkthrough|how to|codes|maintenance|when will|server status|wrap-?up|peanuts|comic|comics|box office|tv show|tv series|episode \d+|adapted (for|into)|for tv|on sale|save \d+%|\d+% off|deal of the day|discount|coupon|prime day)\b/i;
 
 const SYSTEM_PROMPT = `Eres redactor de NexoX, un medio digital en español sobre videojuegos.
 Recibes el titular, un extracto y, cuando está disponible, el texto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras y con el estilo de NexoX.
@@ -163,6 +171,8 @@ function rankCandidates(articles, state, now) {
       if (BLOCKED_CATEGORIES.has(item.category)) return false;
       if (LOW_VALUE_TITLE.test(cleanText(item.title))) return false;
       if (NON_NEWS_TITLE.test(cleanText(item.title))) return false;
+      if (ESPORTS_TITLE.test(`${cleanText(item.title)} ${cleanText(item.category)}`)) return false;
+      if (OFF_TOPIC.test(`${cleanText(item.title)} ${cleanText(item.summary)}`)) return false;
       if (!GAMING_SIGNAL.test(`${item.title} ${item.summary} ${item.category}`)) return false;
       return cleanText(item.summary).length >= 40;
     })
