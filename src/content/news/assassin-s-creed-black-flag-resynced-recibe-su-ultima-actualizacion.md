@@ -2,7 +2,7 @@
 title: Assassin's Creed Black Flag Resynced recibe su última actualización
 description: Ubisoft publica el parche 1.0.9, centrado en corregir errores y
   disponible el 8 de diciembre en todas las plataformas.
-date: 2026-12-08T15:10:00.000+01:00
+date: 2026-12-09T18:32:00.000+01:00
 featured: false
 image: https://cdn.mos.cms.futurecdn.net/vRavbZZwn4ZDyQAShun7NS-1920-80.jpg
 imageAlt: ""
