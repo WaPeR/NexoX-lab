@@ -2,7 +2,9 @@ import { writeFile, readFile, readdir, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {
+  decodeHtmlEntities,
   detectPlatforms,
+  extractArticleText,
   extractJson,
   isFresh,
   isNearDuplicate,
@@ -35,18 +37,29 @@ const BLOCKED_CATEGORIES = new Set(['Devlog']);
 // Titulares de relleno o sensacionalistas que no aportan información útil.
 const LOW_VALUE_TITLE = /\b(meltdown|goes viral|claps back|internet reacts|you won'?t believe|shocking)\b/i;
 
+// El feed agrega medios generalistas: exige una señal clara de videojuegos.
+const GAMING_SIGNAL =
+  /\b(videojuego|videojuegos|game|games|gaming|steam|playstation|ps5|ps4|xbox|nintendo|switch|pc|dlc|patch|update|rpg|shooter|roguelite|roguelike|indie|esports|console|joy-?con|controller|gpu|nvidia|amd|intel|unity|unreal|mod|speedrun|multiplayer|co-?op|fps|mmo|moba|battle royale|early access|remake|remaster|port|launch|release date)\b/i;
+
+// Guías, mantenimientos y adaptaciones que no son noticia de videojuegos.
+const NON_NEWS_TITLE =
+  /\b(tier list|best hero|best characters|guide|walkthrough|how to|codes|maintenance|when will|server status|wrap-?up|peanuts|comic|comics|box office|tv show|tv series|episode \d+|adapted (for|into)|for tv|save \d+%|\d+% off|deal of the day|discount|coupon|prime day)\b/i;
+
 const SYSTEM_PROMPT = `Eres redactor de NexoX, un medio digital en español sobre videojuegos.
-Recibes el titular y un extracto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras.
+Recibes el titular, un extracto y, cuando está disponible, el texto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras.
 
 Reglas estrictas:
-- Usa solo la información del titular y del extracto. No inventes fechas, cifras, nombres, citas ni plataformas que no aparezcan.
-- Si el extracto es corto, escribe menos: es preferible un texto breve y correcto a uno largo con relleno.
+- Usa solo la información del material recibido. No inventes fechas, cifras, nombres, citas ni plataformas que no aparezcan.
+- Si el material es corto, escribe menos: es preferible un texto breve y correcto a uno largo con relleno.
+- Prohibido rellenar con frases genéricas como "ofrece una experiencia única", "agrega nuevas características y contenido", "ya está disponible" o "se espera su lanzamiento". Cada frase debe aportar un dato concreto.
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
-- El titular debe estar en español, ser concreto y no superar los 100 caracteres.
-- La descripción resume el hecho en una o dos frases y no supera los 220 caracteres.
-- El cuerpo tiene dos o tres párrafos separados por una línea en blanco, entre 350 y 800 caracteres en total.
+- El titular debe estar en español, ser concreto y no superar los 100 caracteres. Debe incluir el sujeto y el hecho: qué ocurre y a qué juego afecta. Nunca devuelvas solo el nombre del juego ni una frase de dos palabras.
+- La descripción resume el hecho en una o dos frases y no supera los 220 caracteres. No repitas el titular.
+- El cuerpo tiene dos o tres párrafos separados por una línea en blanco, entre 400 y 900 caracteres en total. Aprovecha los datos concretos del texto: versión, fecha, cambios, cifras o plataformas.
 - No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
 - Devuelve SOLO un objeto JSON válido con las claves "title", "description" y "body". Sin markdown ni texto adicional.`;
+
+const ARTICLE_MAX_CHARS = 6000;
 
 function positiveInt(value, fallback) {
   const parsed = Number.parseInt(value ?? '', 10);
@@ -57,40 +70,28 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-const NAMED_ENTITIES = {
-  nbsp: ' ',
-  amp: '&',
-  quot: '"',
-  apos: "'",
-  lt: '<',
-  gt: '>',
-  hellip: '...',
-  mdash: '—',
-  ndash: '–',
-  lsquo: '‘',
-  rsquo: '’',
-  ldquo: '“',
-  rdquo: '”'
-};
+function cleanText(value) {
+  return decodeHtmlEntities(String(value ?? '').replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-function decodeEntity(_, name, hex, dec) {
-  if (name) return NAMED_ENTITIES[name.toLowerCase()] ?? '';
-  const code = hex ? Number.parseInt(hex, 16) : Number.parseInt(dec, 10);
-  if (!Number.isFinite(code) || code < 32 || code > 0x10ffff) return '';
+async function fetchArticleText(url) {
   try {
-    return String.fromCodePoint(code);
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; NexoXBot/2.0; +https://nexox.eu)',
+        Accept: 'text/html,application/xhtml+xml'
+      },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) return '';
+    const type = response.headers.get('content-type') || '';
+    if (!type.includes('html')) return '';
+    return extractArticleText(await response.text());
   } catch {
     return '';
   }
-}
-
-function cleanText(value) {
-  return String(value ?? '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&([a-z]+);|&#x([0-9a-f]+);|&#(\d+);/gi, decodeEntity)
-    .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
 }
 
 async function loadProcessedState() {
@@ -156,6 +157,8 @@ function rankCandidates(articles, state, now) {
       if (BLOCKED_SOURCE_IDS.has(item.sourceId)) return false;
       if (BLOCKED_CATEGORIES.has(item.category)) return false;
       if (LOW_VALUE_TITLE.test(cleanText(item.title))) return false;
+      if (NON_NEWS_TITLE.test(cleanText(item.title))) return false;
+      if (!GAMING_SIGNAL.test(`${item.title} ${item.summary} ${item.category}`)) return false;
       return cleanText(item.summary).length >= 40;
     })
     .sort((a, b) => b.published - a.published);
@@ -192,8 +195,11 @@ function rankCandidates(articles, state, now) {
   return selected;
 }
 
-async function requestArticle(item) {
+async function requestArticle(item, articleText) {
   const endpoint = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/v1/chat/completions`;
+  const sourceMaterial = articleText
+    ? `Texto del artículo:\n${articleText}`
+    : `Extracto: ${cleanText(item.summary)}`;
   const baseMessages = [
     { role: 'system', content: SYSTEM_PROMPT },
     {
@@ -202,10 +208,11 @@ async function requestArticle(item) {
         `Titular original: ${cleanText(item.title)}`,
         `Fuente: ${cleanText(item.source)}`,
         `Categoría: ${cleanText(item.category)}`,
-        `Extracto: ${cleanText(item.summary)}`
+        sourceMaterial
       ].join('\n')
     }
   ];
+  const minBody = articleText ? 300 : 180;
 
   let correction = '';
   let lastError;
@@ -235,12 +242,13 @@ async function requestArticle(item) {
       const data = await response.json();
       const content = data?.choices?.[0]?.message?.content;
       if (!content) throw new Error('El modelo devolvió una respuesta vacía');
-      return validateArticle(extractJson(content));
+      return validateArticle(extractJson(content), { minBody });
     } catch (error) {
       lastError = error;
       correction =
         `El intento anterior no fue válido: ${error.message}. ` +
-        'Devuelve solo JSON válido, con "body" de al menos 400 caracteres repartidos en dos o tres párrafos y sin inventar datos.';
+        'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, no solo el nombre del juego. ' +
+        'El "body" debe tener al menos dos párrafos y 400 caracteres, sin inventar datos ni usar frases de relleno.';
       if (attempt < 3) await sleep(1500 * attempt);
     }
   }
@@ -314,14 +322,21 @@ async function main() {
     const originalTitle = cleanText(item.title);
 
     try {
-      const article = await requestArticle(item);
+      const articleText = await fetchArticleText(sourceUrl);
+      console.log(
+        `Texto original de «${originalTitle}»: ${
+          articleText ? `${articleText.length} caracteres` : 'no disponible, se usa el extracto'
+        }`
+      );
+
+      const article = await requestArticle(item, articleText);
       if (isNearDuplicate(article.title, state.processedTitles)) {
         throw new Error('Titular duplicado tras la traducción');
       }
 
       const slug = uniqueSlug(slugify(article.title), state.existingSlugs);
       const platforms = detectPlatforms(
-        `${originalTitle} ${cleanText(item.summary)} ${cleanText(item.category)}`
+        `${originalTitle} ${cleanText(item.summary)} ${cleanText(item.category)} ${articleText}`
       );
       const body = `${article.body}\n\n**Fuente original:** [${sourceName}](${sourceUrl})`;
       const markdown = renderDraft({

@@ -31,6 +31,73 @@ const PLATFORM_RULES = [
   [/\bios\b|\biphone\b|\bipad\b/i, 'iOS']
 ];
 
+const NAMED_ENTITIES = {
+  nbsp: ' ',
+  amp: '&',
+  quot: '"',
+  apos: "'",
+  lt: '<',
+  gt: '>',
+  hellip: '...',
+  mdash: '—',
+  ndash: '–',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  laquo: '«',
+  raquo: '»',
+  euro: '€',
+  pound: '£'
+};
+
+export function decodeHtmlEntities(value) {
+  return String(value ?? '')
+    .replace(/&([a-z]+);|&#x([0-9a-f]+);|&#(\d+);/gi, (_, name, hex, dec) => {
+      if (name) return NAMED_ENTITIES[name.toLowerCase()] ?? '';
+      const code = hex ? Number.parseInt(hex, 16) : Number.parseInt(dec, 10);
+      if (!Number.isFinite(code) || code < 32 || code > 0x10ffff) return '';
+      try {
+        return String.fromCodePoint(code);
+      } catch {
+        return '';
+      }
+    })
+    .replace(/&amp;/g, '&');
+}
+
+export function extractArticleText(html, maxChars = 6000) {
+  const cleaned = String(html ?? '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+
+  const paragraphs = [...cleaned.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((match) => decodeHtmlEntities(match[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim())
+    .filter((text) => text.length >= 60)
+    .filter(
+      (text) =>
+        !/cookie|newsletter|subscribe|sign up|advertisement|all rights reserved|privacy policy|terms of service|accept all/i.test(
+          text
+        )
+    );
+
+  const unique = [];
+  const seen = new Set();
+  let total = 0;
+  for (const text of paragraphs) {
+    const key = text.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(text);
+    total += text.length;
+    if (total >= maxChars) break;
+  }
+  return unique.join('\n\n').slice(0, maxChars);
+}
+
 export function slugify(value) {
   return String(value ?? '')
     .normalize('NFD')
@@ -52,11 +119,17 @@ export function normalizeTitle(value) {
     .replace(/\s+/g, ' ');
 }
 
+function stemToken(token) {
+  if (token.length <= 5) return token;
+  return token.replace(/(ing|ed|es|s)$/, '');
+}
+
 export function titleTokens(value) {
   return new Set(
     normalizeTitle(value)
       .split(' ')
       .filter((token) => token.length >= 3 && !STOPWORDS.has(token))
+      .map(stemToken)
   );
 }
 
@@ -175,7 +248,7 @@ export function extractJson(text) {
   }
 }
 
-export function validateArticle(raw) {
+export function validateArticle(raw, { minBody = 180 } = {}) {
   let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');
   let description = String(raw?.description ?? '').trim().replace(/\s+/g, ' ');
   const body = String(raw?.body ?? '')
@@ -184,14 +257,18 @@ export function validateArticle(raw) {
     .filter(Boolean)
     .join('\n\n');
 
-  if (title.length < 8) {
-    throw new Error('Titular demasiado corto');
+  const words = title.split(/\s+/).filter(Boolean);
+  if (title.length < 25 || words.length < 4) {
+    throw new Error('Titular demasiado genérico');
   }
   if (description.length < 20) {
     throw new Error('Descripción demasiado corta');
   }
-  if (body.length < 180) {
+  if (body.length < minBody) {
     throw new Error('Cuerpo demasiado corto');
+  }
+  if (title.toLowerCase() === description.toLowerCase()) {
+    throw new Error('Titular y descripción idénticos');
   }
 
   if (title.length > 140) title = `${title.slice(0, 137).trimEnd()}...`;
@@ -233,11 +310,28 @@ export function renderDraft({ title, description, date, image, platforms, source
 export function parseFrontmatter(content) {
   const match = String(content ?? '').match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return {};
-  const block = match[1];
-  const read = (key) => {
-    const found = block.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
-    if (!found) return null;
-    const value = found[1].trim();
+
+  const fields = {};
+  let currentKey = null;
+  for (const line of match[1].split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const start = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (start) {
+      currentKey = start[1];
+      fields[currentKey] = start[2];
+      continue;
+    }
+    // YAML pliega los escalares largos en líneas indentadas.
+    if (currentKey && /^\s+/.test(line)) {
+      const continuation = line.trim();
+      if (continuation.startsWith('- ')) continue;
+      fields[currentKey] = `${fields[currentKey]} ${continuation}`.trim();
+    }
+  }
+
+  const parseScalar = (raw) => {
+    const value = String(raw ?? '').trim();
+    if (!value) return '';
     if (value.startsWith('"')) {
       try {
         return JSON.parse(value);
@@ -245,8 +339,9 @@ export function parseFrontmatter(content) {
         return value.replace(/^"|"$/g, '');
       }
     }
-    if (value.startsWith("'")) return value.slice(1, -1);
+    if (value.startsWith("'")) return value.slice(1, -1).replace(/''/g, "'");
     return value;
   };
-  return { title: read('title'), sourceUrl: read('sourceUrl') };
+
+  return { title: parseScalar(fields.title), sourceUrl: parseScalar(fields.sourceUrl) };
 }

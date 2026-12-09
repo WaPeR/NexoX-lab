@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   detectPlatforms,
+  extractArticleText,
   extractJson,
   isFresh,
   isNearDuplicate,
@@ -45,6 +46,14 @@ test('isNearDuplicate detecta el mismo titular reescrito', () => {
   assert.equal(isNearDuplicate('Blizzard anuncia la BlizzCon 2028', previous), false);
 });
 
+test('isNearDuplicate detecta la misma noticia con otra redacción', () => {
+  const previous = ['Power Rangers: Battle For The Grid Is Getting Delisted From The eShop'];
+  assert.equal(
+    isNearDuplicate('Power Rangers: Battle for the Grid Delisting Delayed a Few Days', previous),
+    true
+  );
+});
+
 test('isFresh descarta fechas antiguas o inválidas', () => {
   const now = Date.parse('2026-12-09T12:00:00.000Z');
   assert.equal(isFresh('2026-12-08T12:00:00.000Z', now, 5), true);
@@ -64,7 +73,7 @@ test('extractJson repara saltos de línea reales dentro de las cadenas', () => {
 });
 
 test('validateArticle recorta campos largos y rechaza cuerpos vacíos', () => {
-  const longTitle = 'a'.repeat(200);
+  const longTitle = 'Título de prueba muy largo con varias palabras para recortar '.repeat(4);
   const longDescription = 'b'.repeat(300);
   const body = `Primer párrafo con suficiente contenido para pasar la validación. ${'x'.repeat(200)}\n\nSegundo párrafo.`;
   const article = validateArticle({ title: longTitle, description: longDescription, body });
@@ -73,6 +82,50 @@ test('validateArticle recorta campos largos y rechaza cuerpos vacíos', () => {
   assert.equal(article.body.includes('\n\n'), true);
 
   assert.throws(() => validateArticle({ title: 'Corto', description: 'x', body: 'y' }));
+});
+
+test('validateArticle rechaza titulares genéricos de solo dos palabras', () => {
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Pokémon Pokopia',
+        description: 'Descripción suficientemente larga para pasar la validación.',
+        body: 'x'.repeat(300)
+      }),
+    /genérico/
+  );
+});
+
+test('parseFrontmatter une los títulos partidos en varias líneas', () => {
+  const content = `---
+title: Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante
+  seis meses
+description: Algo.
+sourceUrl: https://example.com/a
+platforms:
+  - PlayStation 5
+---
+
+Texto.`;
+  const parsed = parseFrontmatter(content);
+  assert.equal(
+    parsed.title,
+    'Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante seis meses'
+  );
+  assert.equal(parsed.sourceUrl, 'https://example.com/a');
+});
+
+test('extractArticleText extrae párrafos útiles y descarta ruido', () => {
+  const html = `<html><body><script>var x = 1;</script>
+    <p>Este es el primer párrafo de la noticia con datos concretos y longitud suficiente.</p>
+    <p>Suscríbete a nuestra newsletter para recibir las mejores ofertas cada semana.</p>
+    <p>Este es el segundo párrafo con más información relevante sobre el juego.</p>
+  </body></html>`;
+  const text = extractArticleText(html);
+  assert.match(text, /primer párrafo/);
+  assert.match(text, /segundo párrafo/);
+  assert.doesNotMatch(text, /newsletter/);
+  assert.doesNotMatch(text, /var x/);
 });
 
 test('renderDraft genera un frontmatter legible por el CMS', () => {
