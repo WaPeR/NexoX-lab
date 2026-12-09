@@ -2,10 +2,11 @@ name: Generar borradores de noticias
 
 on:
   schedule:
-    # GitHub usa UTC. En invierno (CET) son las 07:00 y 19:00 en España;
-    # en verano (CEST) serán las 08:00 y 20:00. Para mantener 07:00/19:00
-    # en horario de verano, cambia a '0 5,17 * * *'.
-    - cron: '0 6,18 * * *'
+    # GitHub usa UTC. En invierno (CET) son las 07:05 y 19:05 en España;
+    # en verano (CEST) serán las 08:05 y 20:05. Para mantener 07:00/19:00
+    # en horario de verano, cambia a '5 5,17 * * *'. Los 5 minutos de margen
+    # evitan la hora punta de GitHub, que a veces descarta ejecuciones.
+    - cron: '5 6,18 * * *'
   workflow_dispatch:
     inputs:
       count:
