@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T13:56:30.336Z",
+  "updatedAt": "2026-12-10T15:26:13.900Z",
   "processedUrls": [
     "https://kotaku.com/nvidia-shareholders-jensen-huang-stock-price-lawsuit-affair-collapse-2001006596",
     "https://kotaku.com/sonic-the-hedgehog-4-movie-trailer-amy-shadow-eggman-2001006625",
@@ -30,6 +30,7 @@
     "https://www.pushsquare.com/news/2026/12/star-wars-knights-of-the-old-republic-remake-trailer-leaks-multiplatform-launch",
     "https://www.pushsquare.com/news/2026/12/stranger-than-heaven-ps5-demo-seemingly-incoming-major-announcement-planned-for-17th-december",
     "https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead",
+    "https://www.tomshardware.com/pc-components/cpus/hp-confirms-next-gen-amd-zen-6-mobile-processors-will-arrive-by-summer-next-year-elitebook-x-g3-launches-with-amd-and-intel-nova-lake-in-2027",
     "https://www.videogameschronicle.com/news/sony-gives-game-publishers-their-final-deadline-date-for-ordering-new-playstation-game-discs/"
   ],
   "processedTitles": [
@@ -64,6 +65,8 @@
     "Los Vales de juego de Switch caducarán próximamente ",
     "Nvidia lanza Reflex 2 en The Finals",
     "PlayStation Portal con 128GB",
-    "KOTOR Remake se lanza en varias plataformas"
+    "KOTOR Remake se lanza en varias plataformas",
+    "Se anuncia una PlayStation Portal con 128GB",
+    "HP confirma procesadores móviles AMD Zen 6"
   ]
 }
