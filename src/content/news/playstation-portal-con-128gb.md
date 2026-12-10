@@ -1,15 +1,15 @@
 ---
-title: "PlayStation Portal con 128GB"
-description: "Lanzamiento en Japón el 10 de diciembre con mayor almacenamiento interno"
+title: Se anuncia una PlayStation Portal con 128GB
+description: Lanzamiento en Japón el 10 de diciembre con mayor almacenamiento interno
 date: 2026-12-10T11:02:00.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/26RikP8G2A7ZRLLwfQHT6U-1920-80.jpg"
+image: https://cdn.mos.cms.futurecdn.net/26RikP8G2A7ZRLLwfQHT6U-1920-80.jpg
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-  - "Nintendo Switch"
-sourceName: "GamesRadar"
-sourceUrl: "https://www.gamesradar.com/hardware/handhelds/sonys-new-playstation-portal-has-128gb-of-internal-storage-these-are-the-top-theories-as-to-why/"
+  - PlayStation 5
+  - Nintendo Switch
+sourceName: GamesRadar
+sourceUrl: https://www.gamesradar.com/hardware/handhelds/sonys-new-playstation-portal-has-128gb-of-internal-storage-these-are-the-top-theories-as-to-why/
 youtube: ""
 draft: false
 ---
