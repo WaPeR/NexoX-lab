@@ -1,11 +1,20 @@
 {
-  "at": "2026-12-10T07:26:17.741Z",
+  "at": "2026-12-10T08:56:14.319Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 375,
+  "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "kotor-remake-en-microsoft-store"
+    "velan-studios-trabaja-en-tres-juegos-no-anunciados"
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "Multiple Disney-owned IP game trailers registered in EIDR ahead of The Game Awards 2026",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Looks like Injustice 3 has leaked right before The Game Awards",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    }
+  ]
 }
