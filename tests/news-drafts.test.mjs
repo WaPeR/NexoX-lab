@@ -90,11 +90,12 @@ test('recoverArticle devuelve null si falta algún campo', () => {
 
 test('validateArticle rechaza titulares y descripciones demasiado largos', () => {
   const body = `Primer párrafo con suficiente contenido para pasar la validación. ${'x'.repeat(200)}\n\nSegundo párrafo.`;
+  const description = 'Una descripción con un dato concreto sobre el lanzamiento del juego en PlayStation 5 y PC el próximo mes de enero.';
   assert.throws(
     () =>
       validateArticle({
-        title: 'Titular de prueba muy largo con muchas palabras para superar el límite permitido en las tarjetas',
-        description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+        title: 'Titular de prueba muy largo con muchas palabras para superar con claridad el límite máximo permitido en las tarjetas',
+        description,
         body
       }),
     /demasiado largo/
@@ -102,8 +103,8 @@ test('validateArticle rechaza titulares y descripciones demasiado largos', () =>
   assert.throws(
     () =>
       validateArticle({
-        title: 'Un titular correcto con sujeto y hecho concreto',
-        description: `Descripción con un dato concreto. ${'d'.repeat(100)}`,
+        title: 'Un titular correcto con sujeto y hecho concreto para la noticia',
+        description: `Descripción con un dato concreto. ${'d'.repeat(230)}`,
         body
       }),
     /demasiado larga/
@@ -112,13 +113,35 @@ test('validateArticle rechaza titulares y descripciones demasiado largos', () =>
   assert.throws(() => validateArticle({ title: 'Corto', description: 'x', body: 'y' }));
 });
 
+test('validateArticle rechaza titulares y descripciones demasiado cortos', () => {
+  const body = `Primer párrafo con suficiente contenido para pasar la validación. ${'x'.repeat(200)}\n\nSegundo párrafo.`;
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Nvidia lanza Reflex 2 en The Finals',
+        description: 'Reduce la latencia hasta un 74% en las GPU RTX y prepara un SDK para más juegos.',
+        body
+      }),
+    /genérico/
+  );
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Nvidia estrena Reflex 2 en The Finals con hasta un 74% menos de latencia',
+        description: 'Reduce la latencia en los juegos compatibles con las GPU RTX.',
+        body
+      }),
+    /corta/
+  );
+});
+
 test('validateArticle rechaza frases cortadas a mitad', () => {
   const body = `Primer párrafo con suficiente contenido para pasar la validación. ${'x'.repeat(200)}\n\nSegundo párrafo.`;
   assert.throws(
     () =>
       validateArticle({
         title: 'Ananta llegará a PS5 el 15 de enero y será exclusivo de',
-        description: 'Sony confirma la fecha del RPG de mundo abierto de NetEase.',
+        description: 'Sony confirma la fecha del RPG de mundo abierto de NetEase para PS5, Xbox Series y PC.',
         body
       }),
     /cortado/
@@ -127,7 +150,7 @@ test('validateArticle rechaza frases cortadas a mitad', () => {
     () =>
       validateArticle({
         title: 'Ananta llegará a PS5 el 15 de enero con exclusividad temporal',
-        description: 'Sony confirma la fecha del RPG de mundo abierto de NetEase, que',
+        description: 'Sony confirma la fecha del RPG de mundo abierto de NetEase para PS5, Xbox Series y PC, y asegura que',
         body
       }),
     /cortada/
@@ -150,7 +173,7 @@ test('validateArticle rechaza titulares vagos', () => {
   assert.throws(
     () =>
       validateArticle({
-        title: 'Minecraft Deep Freeze agrega contenido',
+        title: 'Minecraft Deep Freeze agrega contenido nuevo a la versión de Switch 2',
         description: 'La actualización incluye un bioma de hielo y un zombi nuevo.',
         body: 'x'.repeat(300)
       }),
@@ -162,8 +185,8 @@ test('validateArticle rechaza "fecha de lanzamiento" sin la fecha concreta', () 
   assert.throws(
     () =>
       validateArticle({
-        title: 'Rizz Dungeon anuncia fecha de lanzamiento',
-        description: 'El juego de dungeon crawler llegará el 9 de febrero.',
+        title: 'Rizz Dungeon anuncia fecha de lanzamiento para su versión de PC',
+        description: 'El juego de dungeon crawler llegará el 9 de febrero a Steam.',
         body: `${'x'.repeat(200)}\n\n${'y'.repeat(50)}`
       }),
     /vago/
@@ -172,8 +195,8 @@ test('validateArticle rechaza "fecha de lanzamiento" sin la fecha concreta', () 
 
 test('validateArticle elimina frases de relleno', () => {
   const article = validateArticle({
-    title: 'Minecraft Deep Freeze añade un bioma de hielo',
-    description: 'La actualización incluye cuevas heladas y un nuevo zombi.',
+    title: 'Minecraft Deep Freeze añade un bioma de hielo y un zombi congelado',
+    description: 'La actualización gratuita incluye cuevas heladas, un nuevo tipo de zombi congelado y bloques de hielo para construir.',
     body: `La actualización añade un bioma de cuevas de hielo, un nuevo tipo de zombi congelado y varios bloques adicionales para construir. También incluye mejoras en el almacenamiento de mundos y soporte para el modo ratón del mando. ${'x'.repeat(
       120
     )}\n\nEstos cambios buscan mejorar la experiencia de juego en la consola.\n\nLa actualización se distribuye de forma gratuita en todas las plataformas compatibles.`
@@ -186,8 +209,8 @@ test('validateArticle exige varios párrafos aunque el texto sea largo', () => {
   assert.throws(
     () =>
       validateArticle({
-        title: 'Un titular correcto con sujeto y hecho concreto',
-        description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+        title: 'Un titular correcto con sujeto y hecho concreto para la noticia',
+        description: 'Una descripción con un dato concreto sobre el lanzamiento del juego en PlayStation 5 y PC el próximo mes de enero.',
         body: 'x'.repeat(500)
       }),
     /párrafos/
@@ -205,8 +228,8 @@ test('validateArticle respeta los mínimos de cuerpo y párrafos', () => {
     () =>
       validateArticle(
         {
-          title: 'Un titular correcto con sujeto y hecho concreto',
-          description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+          title: 'Un titular correcto con sujeto y hecho concreto para la noticia',
+          description: 'Una descripción con un dato concreto sobre el lanzamiento del juego en PlayStation 5 y PC el próximo mes de enero.',
           body
         },
         { minBody: 1500 }
@@ -216,8 +239,8 @@ test('validateArticle respeta los mínimos de cuerpo y párrafos', () => {
 
   const article = validateArticle(
     {
-      title: 'Un titular correcto con sujeto y hecho concreto',
-      description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+      title: 'Un titular correcto con sujeto y hecho concreto para la noticia',
+      description: 'Una descripción con un dato concreto sobre el lanzamiento del juego en PlayStation 5 y PC el próximo mes de enero.',
       body
     },
     { minBody: 1000, minParagraphs: 3 }

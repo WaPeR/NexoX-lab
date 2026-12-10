@@ -1,6 +1,6 @@
 ---
-title: Aparece KOTOR Remake en la Microsoft Store
-description: Página en Microsoft Store con tráiler y capturas de pantalla
+title: Aparece la página de KOTOR Remake en Microsoft Store antes de The Game Awards
+description: La ficha incluye tráiler y capturas del remake de Saber Interactive, que podría reaparecer en The Game Awards tras años sin novedades.
 date: 2026-12-10T06:08:16.000Z
 featured: false
 image: https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_002.jpg

@@ -1,6 +1,6 @@
 ---
-title: "Rizz Dungeon anuncia fecha de lanzamiento"
-description: "El juego de dungeon crawler llegará el 9 de febrero"
+title: "Rizz Dungeon: Skeleton Key to My Heart llegará el 9 de febrero a Steam"
+description: "El dungeon crawler de Snoozy Kazoo, creador de Turnip Boy, se estrena en PC con Taffy reclutando chicas monstruo para su grupo."
 date: 2026-12-10T18:08:40.000Z
 featured: false
 image: "https://assetsio.gnwcdn.com/rizz-dungeon-release-date.jpg?width=690&quality=85&format=jpg&auto=webp"

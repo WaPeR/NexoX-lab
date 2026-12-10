@@ -1,6 +1,6 @@
 ---
-title: "Nvidia lanza Reflex 2 en The Finals"
-description: "Reduce la latencia hasta un 74% en RTX GPUs y RTX Spark"
+title: "Nvidia estrena Reflex 2 en The Finals con hasta un 74% menos de latencia"
+description: "La tecnología Frame Warp ajusta la cámara y el cursor en tiempo real, y Nvidia prepara un SDK para que más estudios la integren en sus juegos."
 date: 2026-12-10T10:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/p9g4j3vAuo4CkpWLUeSgKV-1920-80.jpg"

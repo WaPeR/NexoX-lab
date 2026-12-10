@@ -1,6 +1,6 @@
 ---
-title: Se anuncia una PlayStation Portal con 128GB
-description: Lanzamiento en Japón el 10 de diciembre con mayor almacenamiento interno
+title: Sony anuncia una PlayStation Portal con 128GB de almacenamiento para Japón
+description: La nueva versión llegará el 10 de diciembre y solo estará disponible para cuentas japonesas, sin explicar todavía qué uso dará al espacio extra.
 date: 2026-12-10T11:02:00.000Z
 featured: false
 image: https://cdn.mos.cms.futurecdn.net/26RikP8G2A7ZRLLwfQHT6U-1920-80.jpg

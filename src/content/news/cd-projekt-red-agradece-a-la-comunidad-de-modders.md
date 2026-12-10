@@ -1,6 +1,6 @@
 ---
-title: CD Projekt Red agradecida con la comunidad de modders
-description: La actualización 2.51 de Cyberpunk 2077 incluye créditos para los modders
+title: CD Projekt Red incluye a 18 modders en los créditos de Cyberpunk 2077
+description: La actualización 2.51 reconoce a quienes crearon herramientas y documentación, y Pawel Sasko destaca que la mitad del equipo de misiones de Cyberpunk 2 viene de la comunidad.
 date: 2026-12-09T22:13:00.000+01:00
 featured: false
 image: https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/09/games-like-witcher-3-cyberpunk-2077.jpg

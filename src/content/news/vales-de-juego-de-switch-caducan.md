@@ -1,6 +1,6 @@
 ---
-title: "Los Vales de juego de Switch caducarán próximamente "
-description: Los vales de juego de Switch dejarán de ser válidos el 30 de enero de 2027
+title: "Los Vales de juego de Switch dejarán de ser válidos el 30 de enero de 2027"
+description: "Nintendo recuerda que los cupones comprados hace un año deben canjearse por títulos seleccionados de la eShop antes de esa fecha."
 date: 2026-12-10T03:05:00.000Z
 featured: false
 image: https://images.nintendolife.com/9d7c0a039d86f/large.jpg

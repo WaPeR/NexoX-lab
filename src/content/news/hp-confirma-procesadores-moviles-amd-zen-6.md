@@ -1,6 +1,6 @@
 ---
-title: "HP confirma procesadores móviles AMD Zen 6"
-description: "Llegarán en verano de 2027, según HP, en su EliteBook X G3a"
+title: "HP confirma que los procesadores móviles AMD Zen 6 llegarán en verano de 2027"
+description: "El EliteBook X G3a será uno de los primeros portátiles con la arquitectura Medusa Point, que AMD presentará entre Computex e IFA."
 date: 2026-12-10T15:02:43.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/UEy49gQg6DwjVvfz44jXAT-1920-80.jpg"

@@ -287,10 +287,10 @@ const VAGUE_TITLE = /\b(agrega contenido|añade contenido|trae consigo|novedades
 // suele ser señal de que el modelo se ha cortado a mitad de frase.
 const TRUNCATED_END = /\b(de|del|la|el|los|las|un|una|y|o|en|con|para|por|que)$/i;
 
-const TITLE_MIN = 35;
-const TITLE_MAX = 70;
-const DESCRIPTION_MIN = 45;
-const DESCRIPTION_MAX = 110;
+const TITLE_MIN = 50;
+const TITLE_MAX = 100;
+const DESCRIPTION_MIN = 100;
+const DESCRIPTION_MAX = 220;
 
 export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) {
   let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');

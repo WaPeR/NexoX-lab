@@ -1,6 +1,6 @@
 ---
-title: "Forza Horizon 6 llega a PS5"
-description: "El juego de carreras llegará a la consola el 26 de enero"
+title: "Forza Horizon 6 llegará a PS5 el 26 de enero tras su nominación en The Game Awards"
+description: "Playground lleva su carrera de mundo abierto ambientada en Tokio a la consola de Sony, donde Forza Horizon 5 superó los cinco millones de copias."
 date: 2026-12-10T16:00:00.000Z
 featured: false
 image: "https://images.pushsquare.com/f295e4465b498/large.jpg"

@@ -1,6 +1,6 @@
 ---
-title: Minecraft recibe 'Deep Freeze' en Switch 2
-description: Se suma un nuevo bioma y soporte para Joy-Con 2 Mouse Mode
+title: Minecraft estrena Deep Freeze con cuevas de hielo y soporte para el ratón de Switch 2
+description: La actualización añade el bioma de cuevas heladas, los zombis frostbites y bloques de nieve, además de más espacio para los mundos en la consola.
 date: 2026-12-09T14:47:00.000+01:00
 featured: false
 image: https://images.nintendolife.com/a806a76cd33ee/large.jpg

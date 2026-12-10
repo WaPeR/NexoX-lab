@@ -70,8 +70,8 @@ Reglas estrictas:
 - No repitas la misma idea, crítica o dato en dos párrafos: cada párrafo debe aportar información nueva.
 - Prohibido rellenar con frases genéricas como "ofrece una experiencia única", "agrega nuevas características y contenido", "ya está disponible", "se espera su lanzamiento" o "estos cambios buscan mejorar la experiencia". Cada frase debe aportar información.
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
-- El titular debe estar en español, ser natural y tener entre 45 y 65 caracteres (nunca más de 70). Incluye sujeto, verbo conjugado y un dato concreto: qué ocurre y a qué juego afecta. Evita titulares telegráficos del tipo "Juego en Plataforma" o "Juego llega a Plataforma" sin más información, y no devuelvas solo el nombre del juego.
-- La descripción es un resumen de una sola frase, entre 60 y 100 caracteres (nunca más de 110). Aporta un dato concreto distinto del titular (fecha, plataforma, cifra o cambio). No repitas el titular ni empieces con "El juego".
+- El titular debe estar en español, ser natural y descriptivo, con entre 60 y 85 caracteres (nunca menos de 50 ni más de 100). Incluye sujeto, verbo conjugado y un dato concreto: qué ocurre y a qué juego afecta, con el contexto necesario para entender la noticia sin abrirla. Evita titulares telegráficos del tipo "Juego en Plataforma" o "Juego llega a Plataforma" sin más información, y no devuelvas solo el nombre del juego.
+- La descripción debe ser un resumen de una o dos frases, entre 120 y 170 caracteres (nunca menos de 100 ni más de 220). Aporta datos concretos distintos del titular (fecha, plataforma, cifra, estudio o cambio) y explica por qué importa. No repitas el titular ni empieces con "El juego".
 - No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
 - Devuelve SOLO un objeto JSON válido con las claves "title", "description" y "body". Sin markdown ni texto adicional.`;
 
@@ -274,8 +274,8 @@ async function requestArticle(item, articleText) {
       lastError = error;
       correction =
         `El intento anterior no fue válido: ${error.message}. ` +
-        'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, con un verbo conjugado, entre 45 y 65 caracteres (máximo 70), sin frases vagas como "agrega contenido" ni titulares telegráficos como "Juego en Plataforma". ' +
-        'La descripción debe ser una sola frase de 60 a 100 caracteres (máximo 110) con un dato concreto (fecha, plataforma o cambio), no solo "novedades". ' +
+        'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, con un verbo conjugado, entre 60 y 85 caracteres (mínimo 50, máximo 100), sin frases vagas como "agrega contenido" ni titulares telegráficos como "Juego en Plataforma". ' +
+        'La descripción debe tener una o dos frases y entre 120 y 170 caracteres (mínimo 100, máximo 220) con datos concretos (fecha, plataforma, cifra o estudio), no solo "novedades". ' +
         'El "body" debe tener exactamente cuatro párrafos separados por una línea en blanco y entre 1.100 y 1.500 caracteres en total. ' +
         'Aprovecha todos los datos del artículo de origen y añade contexto o análisis sin inventar hechos. Prohibidas las frases de relleno.';
       if (attempt < 3) await sleep(1500 * attempt);

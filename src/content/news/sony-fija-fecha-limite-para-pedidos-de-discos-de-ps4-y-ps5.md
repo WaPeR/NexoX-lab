@@ -1,7 +1,6 @@
 ---
-title: Sony fija fecha límite para pedidos de discos de PS4 y PS5
-description: La fecha límite es el 1 de diciembre de 2027 para nuevos pedidos de
-  discos de juegos
+title: Sony fija el 1 de diciembre de 2027 como límite para pedir discos de PS4 y PS5
+description: Los editores deberán aprobar el código y el arte antes del 22 de noviembre, aunque Sony seguirá aceptando pedidos de reemplazo.
 date: 2026-12-09T11:21:00.000+01:00
 featured: false
 image: https://www.videogameschronicle.com/files/2026/07/does-disc-of-a-game-take-up-less-space-than-its-digital-v0-b1diq4na4spa1.webp
