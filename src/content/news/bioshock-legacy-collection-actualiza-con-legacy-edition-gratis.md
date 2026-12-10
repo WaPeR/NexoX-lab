@@ -1,5 +1,5 @@
 ---
-title: "BioShock: Legacy Collection actualiza con 'Legacy Edition' gratis"
+title: "BioShock: The Collection pasa a ser Legacy Collection con una actualización gratis"
 description: "2K ofrece actualizaciones técnicas y nuevo contenido para BioShock, BioShock 2 y BioShock Infinite en PS4, Xbox One, Switch y PC"
 date: 2026-12-10T19:09:48.000Z
 featured: false
@@ -22,5 +22,4 @@ Cada juego de la colección, que incluye BioShock Remastered, BioShock 2 Remaste
 
 La serie BioShock es conocida por sus mundos visuales y su narrativa premiada, y esta actualización ofrece una oportunidad para que los jugadores experimenten la colección completa con mejoras técnicas y nuevo contenido. La serie lleva a los jugadores a través de entornos distópicos, desde la metrópolis submarina de Rapture hasta la ciudad voladora de Columbia.
 
-Con la disponibilidad de BioShock: Legacy Collection en PlayStation 4, Xbox One, Switch y PC a través de Steam y Epic Games Store, los jugadores pueden disfrutar de la serie completa con las mejoras y el nuevo contenido de la actualización "Legacy Edition", lo que supone una excelente noticia para los fanáticos de la serie y los nuevos jugadores que desean sumergirse en estos mundos visuales y emocionantes. }
-```
+Con la disponibilidad de BioShock: Legacy Collection en PlayStation 4, Xbox One, Switch y PC a través de Steam y Epic Games Store, los jugadores pueden disfrutar de la serie completa con las mejoras y el nuevo contenido de la actualización "Legacy Edition", lo que supone una excelente noticia para los fanáticos de la serie y los nuevos jugadores que desean sumergirse en estos mundos visuales y emocionantes.
