@@ -19,5 +19,4 @@ El juego llegará a PlayStation 5 el 26 de enero, lo que generará interés en l
 
 La serie Forza Horizon ha sido conocida por su fórmula de juego de carreras de mundo abierto, que ha sido bien recibida por los fanáticos. Sin embargo, algunos jugadores han expresado su descontento con la falta de innovación en la serie, lo que podría ser un obstáculo para el éxito de Forza Horizon 6 en PS5. A pesar de esto, el juego ha recibido críticas positivas por su audiovisual y gameplay sólido.
 
-La llegada de Forza Horizon 6 a PS5 es un evento importante para los fanáticos de la serie y los jugadores de carreras en general. Con su lanzamiento próximo, los jugadores podrán experimentar la emoción de conducir en un entorno de mundo abierto en la consola de Sony. Aunque la serie ha sido criticada por su falta de innovación, Forza Horizon 6 sigue siendo un juego muy esperado y podría ser un éxito en PS5. }
-```
+La llegada de Forza Horizon 6 a PS5 es un evento importante para los fanáticos de la serie y los jugadores de carreras en general. Con su lanzamiento próximo, los jugadores podrán experimentar la emoción de conducir en un entorno de mundo abierto en la consola de Sony. Aunque la serie ha sido criticada por su falta de innovación, Forza Horizon 6 sigue siendo un juego muy esperado y podría ser un éxito en PS5.
