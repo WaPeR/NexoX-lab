@@ -88,16 +88,50 @@ test('recoverArticle devuelve null si falta algún campo', () => {
   assert.equal(recoverArticle('texto suelto sin JSON'), null);
 });
 
-test('validateArticle recorta campos largos y rechaza cuerpos vacíos', () => {
-  const longTitle = 'Título de prueba muy largo con varias palabras para recortar '.repeat(4);
-  const longDescription = 'b'.repeat(300);
+test('validateArticle rechaza titulares y descripciones demasiado largos', () => {
   const body = `Primer párrafo con suficiente contenido para pasar la validación. ${'x'.repeat(200)}\n\nSegundo párrafo.`;
-  const article = validateArticle({ title: longTitle, description: longDescription, body });
-  assert.ok(article.title.length <= 140);
-  assert.ok(article.description.length <= 240);
-  assert.equal(article.body.includes('\n\n'), true);
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Titular de prueba muy largo con muchas palabras para superar el límite permitido en las tarjetas',
+        description: 'Una descripción con un dato concreto sobre el lanzamiento.',
+        body
+      }),
+    /demasiado largo/
+  );
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Un titular correcto con sujeto y hecho concreto',
+        description: `Descripción con un dato concreto. ${'d'.repeat(100)}`,
+        body
+      }),
+    /demasiado larga/
+  );
 
   assert.throws(() => validateArticle({ title: 'Corto', description: 'x', body: 'y' }));
+});
+
+test('validateArticle rechaza frases cortadas a mitad', () => {
+  const body = `Primer párrafo con suficiente contenido para pasar la validación. ${'x'.repeat(200)}\n\nSegundo párrafo.`;
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Ananta llegará a PS5 el 15 de enero y será exclusivo de',
+        description: 'Sony confirma la fecha del RPG de mundo abierto de NetEase.',
+        body
+      }),
+    /cortado/
+  );
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Ananta llegará a PS5 el 15 de enero con exclusividad temporal',
+        description: 'Sony confirma la fecha del RPG de mundo abierto de NetEase, que',
+        body
+      }),
+    /cortada/
+  );
 });
 
 test('validateArticle rechaza titulares genéricos de solo dos palabras', () => {
@@ -119,6 +153,18 @@ test('validateArticle rechaza titulares vagos', () => {
         title: 'Minecraft Deep Freeze agrega contenido',
         description: 'La actualización incluye un bioma de hielo y un zombi nuevo.',
         body: 'x'.repeat(300)
+      }),
+    /vago/
+  );
+});
+
+test('validateArticle rechaza "fecha de lanzamiento" sin la fecha concreta', () => {
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Rizz Dungeon anuncia fecha de lanzamiento',
+        description: 'El juego de dungeon crawler llegará el 9 de febrero.',
+        body: `${'x'.repeat(200)}\n\n${'y'.repeat(50)}`
       }),
     /vago/
   );

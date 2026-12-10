@@ -283,6 +283,15 @@ const FILLER_SENTENCE =
 
 const VAGUE_TITLE = /\b(agrega contenido|añade contenido|trae consigo|novedades|actualización disponible|mejoras para)\b/i;
 
+// Un titular o una descripción no deben acabar en una palabra de enlace:
+// suele ser señal de que el modelo se ha cortado a mitad de frase.
+const TRUNCATED_END = /\b(de|del|la|el|los|las|un|una|y|o|en|con|para|por|que)$/i;
+
+const TITLE_MIN = 35;
+const TITLE_MAX = 70;
+const DESCRIPTION_MIN = 45;
+const DESCRIPTION_MAX = 110;
+
 export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) {
   let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');
   let description = String(raw?.description ?? '').trim().replace(/\s+/g, ' ');
@@ -293,14 +302,26 @@ export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) 
     .join('\n\n');
 
   const words = title.split(/\s+/).filter(Boolean);
-  if (title.length < 25 || words.length < 4) {
+  if (title.length < TITLE_MIN || words.length < 5) {
     throw new Error('Titular demasiado genérico');
   }
-  if (VAGUE_TITLE.test(title)) {
+  if (title.length > TITLE_MAX) {
+    throw new Error(`Titular demasiado largo (máximo ${TITLE_MAX} caracteres)`);
+  }
+  if (TRUNCATED_END.test(title)) {
+    throw new Error('Titular cortado a mitad de frase');
+  }
+  if (VAGUE_TITLE.test(title) || (/fecha de lanzamiento/i.test(title) && !/\d/.test(title))) {
     throw new Error('Titular vago o sin datos concretos');
   }
-  if (description.length < 32) {
+  if (description.length < DESCRIPTION_MIN) {
     throw new Error('Descripción demasiado corta o sin datos');
+  }
+  if (description.length > DESCRIPTION_MAX) {
+    throw new Error(`Descripción demasiado larga (máximo ${DESCRIPTION_MAX} caracteres)`);
+  }
+  if (TRUNCATED_END.test(description)) {
+    throw new Error('Descripción cortada a mitad de frase');
   }
   if (title.toLowerCase() === description.toLowerCase()) {
     throw new Error('Titular y descripción idénticos');
@@ -325,9 +346,6 @@ export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) 
   if (cleanedBody.length < minBody) {
     throw new Error('Cuerpo demasiado corto');
   }
-
-  if (title.length > 140) title = `${title.slice(0, 137).trimEnd()}...`;
-  if (description.length > 240) description = `${description.slice(0, 237).trimEnd()}...`;
 
   return { title, description, body: cleanedBody };
 }
