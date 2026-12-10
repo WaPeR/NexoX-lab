@@ -1,18 +1,18 @@
 ---
-title: "KOTOR Remake se lanza en varias plataformas"
-description: "Desarrollado por Saber Interactive, llegará a PS5, Xbox Series X|S y PC"
+title: KOTOR Remake se lanza en varias plataformas
+description: Desarrollado por Saber Interactive, llegará a PS5, Xbox Series X|S y PC
 date: 2026-12-10T13:15:00.000Z
 featured: false
-image: "https://images.pushsquare.com/7871b4f868138/large.jpg"
+image: https://images.pushsquare.com/7871b4f868138/large.jpg
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-  - "Xbox Series X|S"
-  - "PC"
-sourceName: "Push Square"
-sourceUrl: "https://www.pushsquare.com/news/2026/12/star-wars-knights-of-the-old-republic-remake-trailer-leaks-multiplatform-launch"
+  - PlayStation 5
+  - Xbox Series X|S
+  - PC
+sourceName: Push Square
+sourceUrl: https://www.pushsquare.com/news/2026/12/star-wars-knights-of-the-old-republic-remake-trailer-leaks-multiplatform-launch
 youtube: ""
-draft: false
+draft: true
 ---
 
 El remake de Star Wars: Knights of the Old Republic ha resurgido con un nuevo tráiler que se filtró antes de su debut en The Game Awards. El tráiler confirma que el proyecto ahora será lanzado en varias plataformas, incluyendo PS5, Xbox Series X|S y PC. Esto supone un cambio con respecto a su anuncio original como exclusiva de PS5, lo que ocurrió antes de que Aspyr fuera reemplazado por Saber Interactive como desarrollador.
