@@ -1,11 +1,20 @@
 {
-  "at": "2026-12-09T19:56:20.584Z",
+  "at": "2026-12-10T05:56:15.485Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 388,
+  "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "cd-projekt-red-agradece-a-la-comunidad-de-modders"
+    "vales-de-juego-de-switch-caducan"
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "Multiple Disney-owned IP game trailers registered in EIDR ahead of The Game Awards 2026",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Looks like Injustice 3 has leaked right before The Game Awards",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    }
+  ]
 }
