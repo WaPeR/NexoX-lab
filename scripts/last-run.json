@@ -1,20 +1,11 @@
 {
-  "at": "2026-12-10T08:56:14.319Z",
+  "at": "2026-12-10T10:26:26.139Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 390,
+  "feedArticles": 388,
   "candidates": 8,
   "created": [
-    "velan-studios-trabaja-en-tres-juegos-no-anunciados"
+    "nvidia-lanza-reflex-2-en-the-finals"
   ],
-  "failures": [
-    {
-      "title": "Multiple Disney-owned IP game trailers registered in EIDR ahead of The Game Awards 2026",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Looks like Injustice 3 has leaked right before The Game Awards",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    }
-  ]
+  "failures": []
 }
