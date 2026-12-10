@@ -52,9 +52,12 @@ const ESPORTS_TITLE =
 const OFF_TOPIC =
   /\b(accionistas?|shareholders?|demandad[oa]|lawsuit|sues|sued|stock price|shares? (fall|rise|drop|jump)|quarterly (results|earnings)|box office|comic|comics|manga|anime series|tv show|tv series|movie|movies|film|films|cinema|live-action|paramount|netflix|hbo|theatrical|the big screen|in theatres|in theaters|cinematic universe)\b/i;
 
-// Guías, mantenimientos y adaptaciones que no son noticia de videojuegos.
+// Guías, mantenimientos, encuestas y adaptaciones que no son noticia de videojuegos.
 const NON_NEWS_TITLE =
-  /\b(tier list|best hero|best characters|best .{0,30}build|loadout|guide|walkthrough|how to|codes|maintenance|when will|server status|wrap-?up|peanuts|comic|comics|box office|tv show|tv series|episode \d+|adapted (for|into)|for tv|on sale|save \d+%|\d+% off|deal of the day|discount|coupon|prime day)\b/i;
+  /\b(tier list|best hero|best characters|best .{0,30}build|loadout|guide|walkthrough|how to|codes|maintenance|when will|server status|wrap-?up|poll|peanuts|comic|comics|box office|tv show|tv series|episode \d+|adapted (for|into)|for tv|on sale|save \d+%|\d+% off|deal of the day|discount|coupon|prime day)\b/i;
+
+// Portátiles de oficina o empresariales: hardware que no es noticia de videojuegos.
+const NON_GAMING_HARDWARE = /\b(elitebook|probook|thinkpad|chromebook|business laptop|office laptop)\b/i;
 
 const SYSTEM_PROMPT = `Eres redactor de NexoX, un medio digital en español sobre videojuegos.
 Recibes el titular, un extracto y, cuando está disponible, el texto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras y con el estilo de NexoX.
@@ -172,6 +175,7 @@ function rankCandidates(articles, state, now) {
       if (BLOCKED_CATEGORIES.has(item.category)) return false;
       if (LOW_VALUE_TITLE.test(cleanText(item.title))) return false;
       if (NON_NEWS_TITLE.test(cleanText(item.title))) return false;
+      if (NON_GAMING_HARDWARE.test(`${cleanText(item.title)} ${cleanText(item.summary)}`)) return false;
       if (ESPORTS_TITLE.test(`${cleanText(item.title)} ${cleanText(item.category)}`)) return false;
       if (OFF_TOPIC.test(`${cleanText(item.title)} ${cleanText(item.summary)} ${item.link}`)) return false;
       if (!GAMING_SIGNAL.test(`${item.title} ${item.summary} ${item.category}`)) return false;
