@@ -1,15 +1,15 @@
 ---
-title: "Vales de juego de Switch caducan"
-description: "Los vales de juego de Switch dejarán de ser válidos el 30 de enero de 2027"
+title: "Los Vales de juego de Switch caducarán próximamente "
+description: Los vales de juego de Switch dejarán de ser válidos el 30 de enero de 2027
 date: 2026-12-10T03:05:00.000Z
 featured: false
-image: "https://images.nintendolife.com/9d7c0a039d86f/large.jpg"
+image: https://images.nintendolife.com/9d7c0a039d86f/large.jpg
 imageAlt: ""
 platforms:
-  - "Nintendo Switch 2"
-  - "PC"
-sourceName: "Nintendo Life"
-sourceUrl: "https://www.nintendolife.com/news/2026/12/psa-switch-game-vouchers-expire-at-the-end-of-january-2027"
+  - Nintendo Switch 2
+  - PC
+sourceName: Nintendo Life
+sourceUrl: https://www.nintendolife.com/news/2026/12/psa-switch-game-vouchers-expire-at-the-end-of-january-2027
 youtube: ""
 draft: false
 ---
