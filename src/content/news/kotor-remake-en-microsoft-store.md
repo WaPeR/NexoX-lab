@@ -1,15 +1,15 @@
 ---
-title: "KOTOR Remake en Microsoft Store"
-description: "Página en Microsoft Store con tráiler y capturas de pantalla"
+title: Aparece KOTOR Remake en la Microsoft Store
+description: Página en Microsoft Store con tráiler y capturas de pantalla
 date: 2026-12-10T06:08:16.000Z
 featured: false
-image: "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_002.jpg"
+image: https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_002.jpg
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-  - "PC"
-sourceName: "Gematsu"
-sourceUrl: "https://www.gematsu.com/2026/12/star-wars-knights-of-the-old-republic-remake-microsoft-store-page-appears-with-trailer-screenshots"
+  - PlayStation 5
+  - PC
+sourceName: Gematsu
+sourceUrl: https://www.gematsu.com/2026/12/star-wars-knights-of-the-old-republic-remake-microsoft-store-page-appears-with-trailer-screenshots
 youtube: ""
 draft: false
 ---
