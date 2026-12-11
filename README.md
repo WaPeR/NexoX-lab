@@ -37,7 +37,8 @@ El flujo Generar noticias lee el feed de GameBeeper, elige noticias nuevas y cre
 - Cantidad: 1 noticia por tanda automática. Se puede lanzar a mano desde Actions indicando cuántas y si publicar.
 - Despliegue: los commits que crea el workflow usan `GITHUB_TOKEN`, y GitHub no lanza `on: push` para ellos. Por eso `Publicar NexoX` también escucha `workflow_run` de Generar noticias y despliega al terminar.
 - Proveedor de IA: Cloudflare Workers AI, con el modelo @cf/meta/llama-3.3-70b-instruct-fp8-fast por defecto.
-- Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs, guías, ofertas, eSports y contenido no gaming (bolsa, demandas, cómics o adaptaciones), y solo hechos presentes en el artículo original o en el extracto.
+- Idioma: todo se redacta en español de España, incluidos titular y resumen. Solo se mantienen en su idioma original los nombres propios de juegos, empresas, plataformas y productos.
+- Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs, guías, ofertas, regalos, encuestas, cotilleos, eSports y contenido no gaming (bolsa, demandas, cómics o adaptaciones), y solo hechos presentes en el artículo original o en el extracto.
 - Calidad: descarga el artículo original para extraer datos concretos; si la web no lo permite, usa el extracto. Exige cuatro párrafos y entre 1.100 y 1.500 caracteres, titulares de 60 a 85 caracteres (mínimo 50, máximo 100) y resúmenes de 120 a 170 (mínimo 100, máximo 220), rechaza titulares genéricos, frases cortadas y elimina frases de relleno.
 - Atribución: la caja de fuente de la ficha se rellena con sourceName y sourceUrl; el cuerpo no repite el enlace.
 - Registro: scripts/processed-news.json guarda las URLs y los títulos ya tratados para no repetirlos. scripts/last-run.json resume la última ejecución (creados y candidatas omitidas con su motivo).

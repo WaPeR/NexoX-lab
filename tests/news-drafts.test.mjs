@@ -215,10 +215,11 @@ test('validateArticle limpia restos de JSON y vallas de código al final del cue
   const article = validateArticle({
     title: 'BioShock: The Collection pasa a ser Legacy Collection con una actualización gratis',
     description: '2K ofrece mejoras técnicas y contenido nuevo para los tres juegos de la colección en PS4, Xbox One, Switch y PC.',
-    body: `${paragraphs.join('\n\n')} }\n` + '```'
+    body: `${paragraphs.join('\n\n')}" }\n` + '```'
   });
   assert.doesNotMatch(article.body, /```/);
   assert.equal(article.body.trim().endsWith('}'), false);
+  assert.equal(article.body.trim().endsWith('"'), false);
   assert.match(article.body, /termina bien\.$/);
 });
 

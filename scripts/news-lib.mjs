@@ -295,10 +295,17 @@ const DESCRIPTION_MAX = 220;
 export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) {
   let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');
   let description = String(raw?.description ?? '').trim().replace(/\s+/g, ' ');
-  const body = String(raw?.body ?? '')
+  const rawBody = String(raw?.body ?? '')
     .replace(/\r\n?/g, '\n')
     .replace(/```[a-z]*/gi, '')
     .replace(/\s*\}\s*$/, '')
+    .trimEnd();
+  // El modelo a veces cierra el cuerpo con una comilla suelta del JSON.
+  const bodyWithoutQuote =
+    (rawBody.match(/"/g) ?? []).length % 2 === 1 && rawBody.endsWith('"')
+      ? rawBody.slice(0, -1).trimEnd()
+      : rawBody;
+  const body = bodyWithoutQuote
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.replace(/[ \t]+/g, ' ').trim())
     .filter(Boolean)

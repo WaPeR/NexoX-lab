@@ -59,6 +59,14 @@ const NON_NEWS_TITLE =
 // Portátiles de oficina o empresariales: hardware que no es noticia de videojuegos.
 const NON_GAMING_HARDWARE = /\b(elitebook|probook|thinkpad|chromebook|business laptop|office laptop)\b/i;
 
+// Ofertas, rebajas y guías de regalos: no son noticia.
+const DEALS_AND_GIFTS =
+  /\b(ofertas?|descuentos?|rebajas?|chollos?|gangas?|regalos?|deals?|discounts?|gift(s| guide)?|buying guide|black friday|cyber monday)\b/i;
+
+// Cotilleos sobre actores o famosos: no son información de videojuegos.
+const CELEBRITY_GOSSIP =
+  /\b(dating|romance rumors?|relationship rumors?|celebrity gossip|rumores? de romance|romance entre (actores|famosos)|relaci[oó]n (amorosa|sentimental)|noviazgo|vida amorosa)\b/i;
+
 const SYSTEM_PROMPT = `Eres redactor de NexoX, un medio digital en español sobre videojuegos.
 Recibes el titular, un extracto y, cuando está disponible, el texto de una noticia publicada por otro medio. Debes reescribirla en español con tus propias palabras y con el estilo de NexoX.
 
@@ -73,6 +81,7 @@ Reglas estrictas:
 - No repitas la misma idea, crítica o dato en dos párrafos: cada párrafo debe aportar información nueva.
 - Prohibido rellenar con frases genéricas como "ofrece una experiencia única", "agrega nuevas características y contenido", "ya está disponible", "se espera su lanzamiento" o "estos cambios buscan mejorar la experiencia". Cada frase debe aportar información.
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
+- Escribe siempre en español de España, incluidos el titular y la descripción. No uses palabras ni frases en inglés salvo nombres propios de juegos, empresas, plataformas o productos; traduce el resto (por ejemplo, "oneself" → "uno mismo", "gamer" → "jugador").
 - El titular debe estar en español, ser natural y descriptivo, con entre 60 y 85 caracteres (nunca menos de 50 ni más de 100). Incluye sujeto, verbo conjugado y un dato concreto: qué ocurre y a qué juego afecta, con el contexto necesario para entender la noticia sin abrirla. Evita titulares telegráficos del tipo "Juego en Plataforma" o "Juego llega a Plataforma" sin más información, y no devuelvas solo el nombre del juego.
 - La descripción debe ser un resumen de una o dos frases, entre 120 y 170 caracteres (nunca menos de 100 ni más de 220). Aporta datos concretos distintos del titular (fecha, plataforma, cifra, estudio o cambio) y explica por qué importa. No repitas el titular ni empieces con "El juego".
 - No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
@@ -176,6 +185,8 @@ function rankCandidates(articles, state, now) {
       if (LOW_VALUE_TITLE.test(cleanText(item.title))) return false;
       if (NON_NEWS_TITLE.test(cleanText(item.title))) return false;
       if (NON_GAMING_HARDWARE.test(`${cleanText(item.title)} ${cleanText(item.summary)}`)) return false;
+      if (DEALS_AND_GIFTS.test(`${cleanText(item.title)} ${item.link}`)) return false;
+      if (CELEBRITY_GOSSIP.test(`${cleanText(item.title)} ${item.link}`)) return false;
       if (ESPORTS_TITLE.test(`${cleanText(item.title)} ${cleanText(item.category)}`)) return false;
       if (OFF_TOPIC.test(`${cleanText(item.title)} ${cleanText(item.summary)} ${item.link}`)) return false;
       if (!GAMING_SIGNAL.test(`${item.title} ${item.summary} ${item.category}`)) return false;
@@ -280,6 +291,7 @@ async function requestArticle(item, articleText) {
         `El intento anterior no fue válido: ${error.message}. ` +
         'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, con un verbo conjugado, entre 60 y 85 caracteres (mínimo 50, máximo 100), sin frases vagas como "agrega contenido" ni titulares telegráficos como "Juego en Plataforma". ' +
         'La descripción debe tener una o dos frases y entre 120 y 170 caracteres (mínimo 100, máximo 220) con datos concretos (fecha, plataforma, cifra o estudio), no solo "novedades". ' +
+        'Todo el texto debe estar en español de España, sin palabras ni frases en inglés salvo nombres propios. ' +
         'El "body" debe tener exactamente cuatro párrafos separados por una línea en blanco y entre 1.100 y 1.500 caracteres en total. ' +
         'Aprovecha todos los datos del artículo de origen y añade contexto o análisis sin inventar hechos. Prohibidas las frases de relleno.';
       if (attempt < 3) await sleep(1500 * attempt);
