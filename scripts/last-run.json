@@ -1,16 +1,11 @@
 {
-  "at": "2026-12-11T13:56:15.044Z",
+  "at": "2026-12-11T15:26:15.950Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 390,
+  "feedArticles": 375,
   "candidates": 8,
   "created": [
-    "mas-de-20-juegos-de-ps5-en-oferta-en-la-tienda-en-linea"
+    "gta-6-se-corona-como-el-gran-ganador-de-the-game-awards"
   ],
-  "failures": [
-    {
-      "title": "'GTA 6' Fans Should Check Out Florida’s Funniest Crime Thrillers",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    }
-  ]
+  "failures": []
 }
