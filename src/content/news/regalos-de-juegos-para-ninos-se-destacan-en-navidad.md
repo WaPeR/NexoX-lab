@@ -1,21 +1,23 @@
 ---
-title: "Regalos de juegos para niños se destacan en Navidad"
-description: "Encontrar regalos para niños aficionados a los videojuegos puede ser un desafío, especialmente con opciones como Minecraft, Pokémon y Fortnite, con precios desde $19.99"
+title: Regalos de juegos para niños se destacan en Navidad
+description: Encontrar regalos para niños aficionados a los videojuegos puede
+  ser un desafío, especialmente con opciones como Minecraft, Pokémon y Fortnite,
+  con precios desde $19.99
 date: 2026-12-11T10:00:00.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/pjKo4HgYKkJcduswexTVLk-1920-80.jpg"
+image: https://cdn.mos.cms.futurecdn.net/pjKo4HgYKkJcduswexTVLk-1920-80.jpg
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-  - "PlayStation 4"
-  - "Xbox Series X|S"
-  - "Xbox One"
-  - "Nintendo Switch"
-  - "PC"
-sourceName: "GamesRadar"
-sourceUrl: "https://www.gamesradar.com/games/grand-theft-auto/best-gaming-gifts-for-kids-clothing-toys-tech-and-more-for-younger-gamers/"
+  - PlayStation 5
+  - PlayStation 4
+  - Xbox Series X|S
+  - Xbox One
+  - Nintendo Switch
+  - PC
+sourceName: GamesRadar
+sourceUrl: https://www.gamesradar.com/games/grand-theft-auto/best-gaming-gifts-for-kids-clothing-toys-tech-and-more-for-younger-gamers/
 youtube: ""
-draft: false
+draft: true
 ---
 
 La búsqueda de regalos para niños que disfrutan de los videojuegos puede ser complicada, especialmente si no se es un gamer oneself. Sin embargo, hay algunas franquicias muy populares entre los jóvenes jugadores que pueden servir de guía para encontrar el regalo perfecto.
