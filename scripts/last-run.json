@@ -1,11 +1,24 @@
 {
-  "at": "2026-12-11T15:26:15.950Z",
+  "at": "2026-12-11T16:56:23.357Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 375,
+  "feedArticles": 392,
   "candidates": 8,
   "created": [
-    "gta-6-se-corona-como-el-gran-ganador-de-the-game-awards"
+    "nintendo-lanza-edicion-limitada-de-switch-2-para-the-duskbloods"
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "Sony Still Takes Two Game Awards in Softer Year for PS5 First-Party",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Review: Barbie Rewind (Switch 2) - Nostalgia Can't Fix Our Pinkwashed Past",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Mega Man: Dual Override Release Date Coming in Anniversary Special Stream",
+      "error": "Titular duplicado tras la traducción"
+    }
+  ]
 }
