@@ -1,17 +1,18 @@
 ---
-title: "Más de 20 juegos de PS5 en oferta en la tienda en línea"
-description: "La tienda en línea de PS5 ofrece una venta limitada hasta el 15 de diciembre con descuentos en juegos como 007 First Light y Astro Bot"
+title: Más de 20 juegos de PS5 en oferta en la tienda en línea
+description: La tienda en línea de PS5 ofrece una venta limitada hasta el 15 de
+  diciembre con descuentos en juegos como 007 First Light y Astro Bot
 date: 2026-12-11T13:00:00.000Z
 featured: false
-image: "https://images.pushsquare.com/c99d7483e54ee/large.jpg"
+image: https://images.pushsquare.com/c99d7483e54ee/large.jpg
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-  - "PlayStation 4"
-sourceName: "Push Square"
-sourceUrl: "https://www.pushsquare.com/features/20plus-ps5-games-to-buy-in-ps-stores-game-awards-sale"
+  - PlayStation 5
+  - PlayStation 4
+sourceName: Push Square
+sourceUrl: https://www.pushsquare.com/features/20plus-ps5-games-to-buy-in-ps-stores-game-awards-sale
 youtube: ""
-draft: false
+draft: true
 ---
 
 La tienda en línea de PS5 ha lanzado una venta limitada con motivo de los Game Awards, que incluye más de 20 juegos de PS5 a precios reducidos. Esta oferta estará disponible hasta el 15 de diciembre y ofrece la oportunidad de adquirir juegos como 007 First Light, Astro Bot y Armored Core a precios más asequibles.
