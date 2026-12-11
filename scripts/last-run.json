@@ -1,11 +1,16 @@
 {
-  "at": "2026-12-11T11:56:18.322Z",
+  "at": "2026-12-11T13:56:15.044Z",
   "requested": 1,
   "published": true,
   "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "descuento-de-1-500-en-pc-de-juegos-con-rtx-5090-y-ryzen-7-9800x3d"
+    "mas-de-20-juegos-de-ps5-en-oferta-en-la-tienda-en-linea"
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "'GTA 6' Fans Should Check Out Florida’s Funniest Crime Thrillers",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    }
+  ]
 }
