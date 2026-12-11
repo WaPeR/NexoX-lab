@@ -64,6 +64,7 @@ const DEALS_AND_GIFTS =
   /\b(ofertas?|descuentos?|rebajas?|chollos?|gangas?|regalos?|deals?|discounts?|gift(s| guide)?|buying guide|black friday|cyber monday)\b/i;
 
 // Cotilleos sobre actores o famosos: no son información de videojuegos.
+// Excepción manual: la noticia de GTA 6 del 11/12/2026 se conserva publicada.
 const CELEBRITY_GOSSIP =
   /\b(dating|romance rumors?|relationship rumors?|celebrity gossip|rumores? de romance|romance entre (actores|famosos)|relaci[oó]n (amorosa|sentimental)|noviazgo|vida amorosa)\b/i;
 
@@ -82,6 +83,7 @@ Reglas estrictas:
 - Prohibido rellenar con frases genéricas como "ofrece una experiencia única", "agrega nuevas características y contenido", "ya está disponible", "se espera su lanzamiento" o "estos cambios buscan mejorar la experiencia". Cada frase debe aportar información.
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
 - Escribe siempre en español de España, incluidos el titular y la descripción. No uses palabras ni frases en inglés salvo nombres propios de juegos, empresas, plataformas o productos; traduce el resto (por ejemplo, "oneself" → "uno mismo", "gamer" → "jugador").
+- Usa español de España natural. No emplees "llamado" como sustantivo: escribe "llamamiento" o "petición". Evita calcos como "devs" ("desarrolladores") o "gamers" ("jugadores").
 - El titular debe estar en español, ser natural y descriptivo, con entre 60 y 85 caracteres (nunca menos de 50 ni más de 100). Incluye sujeto, verbo conjugado y un dato concreto: qué ocurre y a qué juego afecta, con el contexto necesario para entender la noticia sin abrirla. Evita titulares telegráficos del tipo "Juego en Plataforma" o "Juego llega a Plataforma" sin más información, y no devuelvas solo el nombre del juego.
 - La descripción debe ser un resumen de una o dos frases, entre 120 y 170 caracteres (nunca menos de 100 ni más de 220). Aporta datos concretos distintos del titular (fecha, plataforma, cifra, estudio o cambio) y explica por qué importa. No repitas el titular ni empieces con "El juego".
 - No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
