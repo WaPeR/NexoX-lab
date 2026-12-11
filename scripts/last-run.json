@@ -1,24 +1,11 @@
 {
-  "at": "2026-12-11T16:56:23.357Z",
+  "at": "2026-12-11T18:26:13.966Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 392,
+  "feedArticles": 374,
   "candidates": 8,
   "created": [
-    "nintendo-lanza-edicion-limitada-de-switch-2-para-the-duskbloods"
+    "rumores-de-romance-entre-actores-de-gta-6-se-intensifican"
   ],
-  "failures": [
-    {
-      "title": "Sony Still Takes Two Game Awards in Softer Year for PS5 First-Party",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Review: Barbie Rewind (Switch 2) - Nostalgia Can't Fix Our Pinkwashed Past",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Mega Man: Dual Override Release Date Coming in Anniversary Special Stream",
-      "error": "Titular duplicado tras la traducción"
-    }
-  ]
+  "failures": []
 }
