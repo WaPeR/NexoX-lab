@@ -1,18 +1,20 @@
 ---
-title: "Descuento de $1,500 en PC de juegos con RTX 5090 y Ryzen 7 9800X3D"
-description: "Newegg ofrece un descuento de $1,500 en un PC de juegos Skytech Gaming Blaze 5 con Nvidia GeForce RTX 5090 y AMD Ryzen 7 9800X3D, ahora disponible por $8,099.99"
+title: Descuento de $1,500 en PC de juegos con RTX 5090 y Ryzen 7 9800X3D
+description: Newegg ofrece un descuento de $1,500 en un PC de juegos Skytech
+  Gaming Blaze 5 con Nvidia GeForce RTX 5090 y AMD Ryzen 7 9800X3D, ahora
+  disponible por $8,099.99
 date: 2026-12-11T11:04:16.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/a25y7uYpwTqfarEesSkd2S-1920-80.jpg"
+image: https://cdn.mos.cms.futurecdn.net/a25y7uYpwTqfarEesSkd2S-1920-80.jpg
 imageAlt: ""
 platforms:
-  - "PC"
-  - "Android"
-  - "iOS"
-sourceName: "Tom's Hardware"
-sourceUrl: "https://www.tomshardware.com/desktops/gaming-pcs/save-usd1-500-on-this-rtx-5090-gaming-pc-with-a-9800x3d-just-14-percent-more-than-the-gpus-standalone-cost-liquid-cooled-skytech-machine-ships-with-32gb-ddr5-and-a-2tb-ssd"
+  - PC
+  - Android
+  - iOS
+sourceName: Tom's Hardware
+sourceUrl: https://www.tomshardware.com/desktops/gaming-pcs/save-usd1-500-on-this-rtx-5090-gaming-pc-with-a-9800x3d-just-14-percent-more-than-the-gpus-standalone-cost-liquid-cooled-skytech-machine-ships-with-32gb-ddr5-and-a-2tb-ssd
 youtube: ""
-draft: false
+draft: true
 ---
 
 Newegg ha lanzado una oferta especial para los amantes de los juegos, con un descuento de $1,500 en un PC de juegos Skytech Gaming Blaze 5 que cuenta con una Nvidia GeForce RTX 5090 y un procesador AMD Ryzen 7 9800X3D. Este paquete de alta gama se puede adquirir ahora por $8,099.99, lo que supone un ahorro significativo en comparación con el precio original.
