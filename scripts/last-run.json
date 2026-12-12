@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-12T08:56:52.145Z",
+  "at": "2026-12-12T10:26:15.465Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 376,
+  "feedArticles": 391,
   "candidates": 8,
   "created": [
-    "el-equipo-de-rock-paper-shotgun-juega-gta-6-y-otros-juegos"
+    "path-of-exile-2-desafios-y-recompensas-de-conquerors-of-wraeclast"
   ],
   "failures": [
     {
-      "title": "What we've been playing - \"If there's not a big update coming to them after launch, that'll be a real bummer\"",
-      "error": "Titular demasiado genérico"
+      "title": "Talking Point: What Are You Playing This Weekend? (12th December)",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     }
   ]
 }
