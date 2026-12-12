@@ -1,11 +1,16 @@
 {
-  "at": "2026-12-12T07:26:14.610Z",
+  "at": "2026-12-12T08:56:52.145Z",
   "requested": 1,
   "published": true,
   "feedArticles": 376,
   "candidates": 8,
   "created": [
-    "bioshock-legacy-collection-asciende-en-las-listas-de-nintendo-switch-eshop"
+    "el-equipo-de-rock-paper-shotgun-juega-gta-6-y-otros-juegos"
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "What we've been playing - \"If there's not a big update coming to them after launch, that'll be a real bummer\"",
+      "error": "Titular demasiado genérico"
+    }
+  ]
 }
