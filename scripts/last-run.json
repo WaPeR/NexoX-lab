@@ -1,16 +1,11 @@
 {
-  "at": "2026-12-12T13:56:24.564Z",
+  "at": "2026-12-12T15:26:38.088Z",
   "requested": 1,
   "published": true,
   "feedArticles": 391,
   "candidates": 8,
   "created": [
-    "epic-games-retira-un-video-de-ali-a-por-ser-enganoso"
+    "failbetter-games-desarrolla-mandrake-con-un-enfoque-en-la-armonia-con-la-natural"
   ],
-  "failures": [
-    {
-      "title": "These 20+ Games Are Coming To Xbox Next Week (December 14-18)",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    }
-  ]
+  "failures": []
 }
