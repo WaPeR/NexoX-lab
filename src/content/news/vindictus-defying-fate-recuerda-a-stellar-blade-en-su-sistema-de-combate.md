@@ -1,16 +1,17 @@
 ---
 title: "Vindictus: Defying Fate recuerda a Stellar Blade en su sistema de combate"
-description: "La beta de Vindictus: Defying Fate se llevará a cabo del 6 al 13 de enero y permitirá probar su sistema de combate, similar a Stellar Blade"
-date: 2026-12-13T14:30:00.000Z
+description: "La beta de Vindictus: Defying Fate se llevará a cabo del 6 al 13
+  de enero y permitirá probar su sistema de combate, similar a Stellar Blade"
+date: 2026-12-13T23:58:00.000+01:00
 featured: false
-image: "https://images.pushsquare.com/4f5a072647299/large.jpg"
+image: https://images.pushsquare.com/4f5a072647299/large.jpg
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-sourceName: "Push Square"
-sourceUrl: "https://www.pushsquare.com/news/2026/12/stellar-blade-fans-will-want-to-keep-a-close-eye-on-vindictus-defying-fate"
+  - PlayStation 5
+sourceName: Push Square
+sourceUrl: https://www.pushsquare.com/news/2026/12/stellar-blade-fans-will-want-to-keep-a-close-eye-on-vindictus-defying-fate
 youtube: ""
-draft: true
+draft: false
 ---
 
 Vindictus: Defying Fate, el nuevo juego de Nexon, recuerda a Stellar Blade en su sistema de combate, que se sitúa entre un juego de acción como Souls y un juego de acción tradicional.
