@@ -1,19 +1,32 @@
 {
-  "at": "2026-12-13T20:38:44.618Z",
-  "requested": 5,
+  "at": "2026-12-13T20:42:23.602Z",
+  "requested": 2,
   "published": false,
   "feedArticles": 390,
-  "candidates": 26,
+  "candidates": 16,
   "created": [
-    "fire-emblem-fortune-s-weave-pierde-premio-pero-fans-pueden-disfrutar-de-suikoden",
-    "justice-crea-mas-musica-para-gta-vi-que-en-toda-su-discografia",
-    "lanzamientos-japoneses-de-la-semana-silver-palace-y-sunsoft-is-back",
-    "thief-remastered-cuenta-con-un-mod-de-brujula-para-mejorar-la-experiencia",
-    "nintendo-actualiza-lanzamientos-de-switch-en-japon-para-el-17-de-diciembre"
+    "witcher-4-geralt-no-seguira-el-tragico-destino-de-joel-en-the-last-of-us-2",
+    "vindictus-defying-fate-recuerda-a-stellar-blade-en-su-sistema-de-combate"
   ],
   "failures": [
     {
       "title": "Was Doom really 3D or was it '2.5D'? The creators of the most influential FPS ever discuss their bold promise to create 'the biggest PC breakthrough ever'",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Pragmata was so bad early that Capcom's own QA team said, \"Give back the development time you used\"",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "GTA 6's star-studded album has topped the charts, but its original score is just as deserving of praise",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "How Pragmata went from at risk of being canceled to one of Capcom's best games in years",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Tesla Cybercab rider ‘held hostage by a cat’ during $5-per-ride Miami launch",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     }
   ]
