@@ -1,11 +1,16 @@
 {
-  "at": "2026-12-12T19:56:22.839Z",
+  "at": "2026-12-13T05:56:19.932Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 391,
+  "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "desarrolladores-de-armed-fantasia-intentan-seguir-con-el-juego"
+    "stage-tour-decepciona-con-su-falta-de-personalizacion"
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "Sega wants you to vote on which games will be brought 'back into the spotlight' in the 'Sega Universe'",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    }
+  ]
 }
