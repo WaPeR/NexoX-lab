@@ -1,15 +1,17 @@
 ---
-title: "Justice crea más música para GTA VI que en toda su discografía"
-description: "El dúo francés Justice ha compuesto la banda sonora de Grand Theft Auto VI, con más de dos años de trabajo y colaboraciones con King Gizzard y Tame Impala"
-date: 2026-12-13T19:43:13.000Z
+title: Justice crea más música para GTA VI que en toda su discografía
+description: El dúo francés Justice ha compuesto la banda sonora de Grand Theft
+  Auto VI, con más de dos años de trabajo y colaboraciones con King Gizzard y
+  Tame Impala
+date: 2026-12-13T21:49:00.000+01:00
 featured: false
-image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Justice-X-Grand-Theft-Auto-6-art.jpg?quality=90&"
+image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Justice-X-Grand-Theft-Auto-6-art.jpg?quality=90&
 imageAlt: ""
 platforms: []
-sourceName: "The Verge"
-sourceUrl: "https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview"
+sourceName: The Verge
+sourceUrl: https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview
 youtube: ""
-draft: true
+draft: false
 ---
 
 El dúo francés Justice ha creado más música para Grand Theft Auto VI que en toda su discografía, según han declarado a la BBC. La banda sonora del juego ha sido un proyecto de dos años para Xavier de Rosnay y Gaspard Augé, y han colaborado con artistas como King Gizzard & the Lizard Wizard y Tame Impala.
