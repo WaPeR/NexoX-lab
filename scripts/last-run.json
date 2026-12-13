@@ -1,11 +1,24 @@
 {
-  "at": "2026-12-13T16:56:14.068Z",
+  "at": "2026-12-13T18:26:23.656Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 390,
+  "feedArticles": 364,
   "candidates": 8,
   "created": [
-    "ancestors-recibe-actualizacion-gratuita-en-xbox-series-x-s"
+    "post-malone-anuncia-sundown-un-juego-de-cartas-con-robots-vaqueros"
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "How Pragmata went from at risk of being canceled to one of Capcom's best games in years",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "The Making of Mixtape: “I knew the track, and I put it on. That first hit, my god\"",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "GTA 6's star-studded album has topped the charts, but its original score is just as deserving of praise",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    }
+  ]
 }
