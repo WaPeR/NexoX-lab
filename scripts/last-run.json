@@ -1,28 +1,11 @@
 {
-  "at": "2026-12-13T07:27:19.334Z",
+  "at": "2026-12-13T08:56:16.954Z",
   "requested": 1,
   "published": true,
   "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "nte-de-ps5-incorpora-travesia-de-spider-man-antes-que-ananta"
+    "koei-tecmo-anuncia-romance-of-the-three-kingdoms-xv"
   ],
-  "failures": [
-    {
-      "title": "Reviewing and rating Nintendo’s 2026 – every major game for Switch 2 and Switch 1, more",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Sega wants you to vote on which games will be brought 'back into the spotlight' in the 'Sega Universe'",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "[Let’s Talk] The Game Awards 2026 reactions",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "The Witcher 4's narrative director says, 'The books are our Bible'",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    }
-  ]
+  "failures": []
 }
