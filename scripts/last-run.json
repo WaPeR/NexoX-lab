@@ -1,16 +1,20 @@
 {
-  "at": "2026-12-13T19:56:38.060Z",
-  "requested": 1,
-  "published": true,
+  "at": "2026-12-13T20:38:44.618Z",
+  "requested": 5,
+  "published": false,
   "feedArticles": 390,
-  "candidates": 8,
+  "candidates": 26,
   "created": [
-    "lady-gaga-se-une-a-the-witcher-4-como-la-gobernadora-de-cintra"
+    "fire-emblem-fortune-s-weave-pierde-premio-pero-fans-pueden-disfrutar-de-suikoden",
+    "justice-crea-mas-musica-para-gta-vi-que-en-toda-su-discografia",
+    "lanzamientos-japoneses-de-la-semana-silver-palace-y-sunsoft-is-back",
+    "thief-remastered-cuenta-con-un-mod-de-brujula-para-mejorar-la-experiencia",
+    "nintendo-actualiza-lanzamientos-de-switch-en-japon-para-el-17-de-diciembre"
   ],
   "failures": [
     {
-      "title": "This Week’s Japanese Game Releases: Silver Palace, SUNSOFT is Back! Retro Game Selection 2, more",
-      "error": "Titular demasiado genérico"
+      "title": "Was Doom really 3D or was it '2.5D'? The creators of the most influential FPS ever discuss their bold promise to create 'the biggest PC breakthrough ever'",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     }
   ]
 }
