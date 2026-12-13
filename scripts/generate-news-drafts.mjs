@@ -67,6 +67,10 @@ const DEALS_AND_GIFTS =
 const GADGET_ROUNDUP =
   /\b(gadgets?|top picks?|best (gaming )?(gadgets?|accessories|headsets?|keyboards?|mice|mouse|controllers?|monitors?)|mejores (gadgets?|accesorios|auriculares|teclados|ratones|mandos|monitores)|round-?up|we only gave)\b/i;
 
+// Listas y calendarios de lanzamientos: son recopilaciones, no noticias.
+const RELEASE_ROUNDUP =
+  /\b(lanzamientos? .{0,40}(de la semana|jap[oó]n|semanales)|calendario de lanzamientos|japanese .{0,30}releases?|weekly .{0,30}releases?|this week'?s .{0,30}releases?|releases? (for|this week))\b/i;
+
 // Tecnología ajena al juego: memorias HBM, investigación con IA o aprendizaje automático.
 const NON_GAMING_TECH =
   /\b(hbm[234]?|high[- ]bandwidth memory|memoria hbm|isscc|agentes? de (ia|inteligencia artificial)|ai agents?|large language models?|llms?|machine learning|aprendizaje autom[aá]tico)\b/i;
@@ -198,6 +202,7 @@ function rankCandidates(articles, state, now) {
       if (NON_GAMING_HARDWARE.test(`${cleanText(item.title)} ${cleanText(item.summary)}`)) return false;
       if (DEALS_AND_GIFTS.test(`${cleanText(item.title)} ${item.link}`)) return false;
       if (GADGET_ROUNDUP.test(cleanText(item.title))) return false;
+      if (RELEASE_ROUNDUP.test(cleanText(item.title))) return false;
       if (NON_GAMING_TECH.test(cleanText(item.title))) return false;
       if (CELEBRITY_GOSSIP.test(`${cleanText(item.title)} ${item.link}`)) return false;
       if (ESPORTS_TITLE.test(`${cleanText(item.title)} ${cleanText(item.category)}`)) return false;
@@ -256,8 +261,10 @@ async function requestArticle(item, articleText) {
       ].join('\n')
     }
   ];
-  const minBody = articleText ? 1000 : 800;
-  const minParagraphs = 3;
+  const minBody = 1100;
+  const maxBody = 1500;
+  const minParagraphs = 4;
+  const maxParagraphs = 4;
 
   let correction = '';
   let lastError;
@@ -297,7 +304,7 @@ async function requestArticle(item, articleText) {
         console.warn('Aviso: se ha reparado un JSON mal formado del modelo.');
       }
 
-      return validateArticle(parsed, { minBody, minParagraphs });
+      return validateArticle(parsed, { minBody, maxBody, minParagraphs, maxParagraphs });
     } catch (error) {
       lastError = error;
       correction =

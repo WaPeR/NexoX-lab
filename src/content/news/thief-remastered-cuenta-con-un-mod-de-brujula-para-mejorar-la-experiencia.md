@@ -19,6 +19,4 @@ El juego original ya cuenta con una brújula en el inventario, pero requiere sel
 
 El mod de Athlon-x64 es particularmente interesante porque emula el lenguaje de diseño de la remasterización de Thief, en lugar de copiar directamente la implementación de Deadly Shadows. Esto muestra que el modder ha puesto atención en la estética y la sensación del juego original.
 
-El mod está disponible en Steam Workshop y en la página de GitHub del modder, aunque requiere algunos pasos adicionales para instalarlo. A pesar de esto, puede ser una excelente opción para aquellos jugadores que buscan mejorar su experiencia en Thief Remastered.
-
-En general, el mod de brújula de Athlon-x64 es un ejemplo de cómo la comunidad de modders puede mejorar y enriquecer la experiencia de juego de un título clásico como Thief Remastered. Con esta herramienta, los jugadores pueden explorar los niveles del juego de manera más eficiente y disfrutar de una experiencia más fluida y accesible.
+El mod está disponible en Steam Workshop y en la página de GitHub del modder, aunque requiere algunos pasos adicionales para instalarlo. A pesar de esto, puede ser una excelente opción para aquellos jugadores que buscan mejorar su experiencia en Thief Remastered. En general, el mod de brújula de Athlon-x64 es un ejemplo de cómo la comunidad de modders puede mejorar y enriquecer la experiencia de juego de un título clásico como Thief Remastered. Con esta herramienta, los jugadores pueden explorar los niveles del juego de manera más eficiente y disfrutar de una experiencia más fluida y accesible.

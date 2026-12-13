@@ -12,7 +12,7 @@ youtube: ""
 draft: true
 ---
 
-El dúo francés Justice ha creado más música para Grand Theft Auto VI que en toda su discografía combinada, según han declarado en una entrevista con la BBC. La banda sonora del juego ha sido un proyecto de dos años para Xavier de Rosnay y Gaspard Augé, y han colaborado con artistas como King Gizzard & the Lizard Wizard y Tame Impala.
+El dúo francés Justice ha creado más música para Grand Theft Auto VI que en toda su discografía, según han declarado a la BBC. La banda sonora del juego ha sido un proyecto de dos años para Xavier de Rosnay y Gaspard Augé, y han colaborado con artistas como King Gizzard & the Lizard Wizard y Tame Impala.
 
 La banda sonora de GTA VI es modular, lo que significa que se compone de loops y secuencias que se pueden reorganizar según lo demande el juego. Esto ha permitido a Justice crear una gran cantidad de música, aunque no saben exactamente cuánta. Además, han lanzado canciones como "Flower in a Hurricane", que se ha convertido en el mayor éxito de su carrera.
 

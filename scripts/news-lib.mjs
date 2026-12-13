@@ -292,7 +292,10 @@ const TITLE_MAX = 100;
 const DESCRIPTION_MIN = 100;
 const DESCRIPTION_MAX = 220;
 
-export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) {
+export function validateArticle(
+  raw,
+  { minBody = 180, maxBody = Infinity, minParagraphs = 2, maxParagraphs = Infinity } = {}
+) {
   let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');
   let description = String(raw?.description ?? '').trim().replace(/\s+/g, ' ');
   const rawBody = String(raw?.body ?? '')
@@ -353,8 +356,14 @@ export function validateArticle(raw, { minBody = 180, minParagraphs = 2 } = {}) 
   if (paragraphCount < minParagraphs) {
     throw new Error(`Cuerpo con menos de ${minParagraphs} párrafos`);
   }
+  if (paragraphCount > maxParagraphs) {
+    throw new Error(`Cuerpo con más de ${maxParagraphs} párrafos`);
+  }
   if (cleanedBody.length < minBody) {
     throw new Error('Cuerpo demasiado corto');
+  }
+  if (cleanedBody.length > maxBody) {
+    throw new Error(`Cuerpo demasiado largo (máximo ${maxBody} caracteres)`);
   }
 
   return { title, description, body: cleanedBody };

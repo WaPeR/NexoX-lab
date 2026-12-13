@@ -266,6 +266,41 @@ test('validateArticle respeta los mínimos de cuerpo y párrafos', () => {
   assert.equal(article.body.split('\n\n').length, 3);
 });
 
+test('validateArticle rechaza cuerpos por encima del máximo y párrafos de más', () => {
+  const paragraph = (text, fill) => `${text} ${fill.repeat(400)}`;
+  const fiveParagraphs = [
+    paragraph('Primer párrafo con datos concretos sobre el juego.', 'x'),
+    paragraph('Segundo párrafo con los cambios principales.', 'y'),
+    paragraph('Tercer párrafo con el contexto de la industria.', 'z'),
+    paragraph('Cuarto párrafo sobre lo que supone para los jugadores.', 'w'),
+    paragraph('Quinto párrafo que no debería existir.', 'v')
+  ].join('\n\n');
+  const base = {
+    title: 'Un titular correcto con sujeto y hecho concreto para la noticia',
+    description:
+      'Una descripción con un dato concreto sobre el lanzamiento del juego en PlayStation 5 y PC el próximo mes de enero.'
+  };
+
+  assert.throws(
+    () =>
+      validateArticle(
+        { ...base, body: fiveParagraphs },
+        { minBody: 1100, maxBody: 1500, minParagraphs: 4, maxParagraphs: 4 }
+      ),
+    /más de 4 párrafos/
+  );
+
+  const fourParagraphs = fiveParagraphs.split('\n\n').slice(0, 4).join('\n\n');
+  assert.throws(
+    () =>
+      validateArticle(
+        { ...base, body: fourParagraphs },
+        { minBody: 1100, maxBody: 1500, minParagraphs: 4, maxParagraphs: 4 }
+      ),
+    /demasiado largo/
+  );
+});
+
 test('parseFrontmatter une los títulos partidos en varias líneas', () => {
   const content = `---
 title: Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante
