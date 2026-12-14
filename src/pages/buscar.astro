@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { withBase } from '../lib/paths';
 import { contentPath } from '../lib/content-types.js';
-import { readingTimeLabel } from '../lib/reading-time.js';
 import { paginationTokens } from '../lib/pagination.js';
 const [reviews, news, previews] = await Promise.all([
   getCollection('reviews', ({ data }) => !data.draft),
@@ -25,7 +24,6 @@ const entries = [
   dateLabel: data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   image: data.image ? withBase(data.image) : '',
   imageAlt: data.imageAlt?.trim() || '',
-  readingTime: readingTimeLabel(entry.body),
   platforms: data.platforms
   };
 }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.href.localeCompare(b.href));
@@ -81,7 +79,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
         url.hash = 'search-results';
         return url;
       };
-      const createCard = (entry: { href: string; title: string; description: string; type: string; image: string; imageAlt: string; date: string; dateLabel: string; readingTime: string }) => {
+      const createCard = (entry: { href: string; title: string; description: string; type: string; image: string; imageAlt: string; date: string; dateLabel: string }) => {
         const link = document.createElement('a');
         link.className = `card card--${entry.type}`;
         link.href = entry.href;
@@ -97,7 +95,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
         const content = document.createElement('div'); content.className = 'card-content';
         const category = document.createElement('span'); category.className = 'eyebrow'; category.textContent = getContentType(entry.type).singular;
         const date = document.createElement('p'); date.className = 'meta';
-        const time = document.createElement('time'); time.dateTime = entry.date; time.textContent = entry.dateLabel; date.append(time, document.createTextNode(` · ${entry.readingTime}`));
+        const time = document.createElement('time'); time.dateTime = entry.date; time.textContent = entry.dateLabel; date.append(time);
         const title = document.createElement('h3'); title.textContent = entry.title;
         const description = document.createElement('p'); description.textContent = entry.description;
         const prompt = document.createElement('span'); prompt.className = 'eyebrow'; prompt.textContent = `${getContentType(entry.type).readLabel} →`;

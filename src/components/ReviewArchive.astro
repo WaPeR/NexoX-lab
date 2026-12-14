@@ -6,7 +6,6 @@ import { withBase } from '../lib/paths';
 import { getCollection } from 'astro:content';
 import { getHomeFeed, HOME_PAGE_SIZE } from '../lib/home-feed.js';
 import { contentPath, getContentType } from '../lib/content-types.js';
-import { readingTimeLabel } from '../lib/reading-time.js';
 import { getGameGroups, getPlatformGroups } from '../lib/taxonomy.js';
 import { buildWebsite, graph } from '../lib/jsonld.js';
 
@@ -29,7 +28,6 @@ const page = Math.min(feed.totalPages, Math.max(1, Math.floor(Number(pageNumber)
 const items = feed.items.slice((page - 1) * HOME_PAGE_SIZE, page * HOME_PAGE_SIZE);
 const featured = page === 1 ? feed.featured : undefined;
 const featuredType = featured ? getContentType(featured.type) : null;
-const featuredReading = featured ? readingTimeLabel(featured.entry.body) : '';
 const pagePath = (number: number) => (number <= 1 ? '/' : `/pagina/${number}/`);
 const title = page === 1 ? 'NexoX' : `Publicaciones — Página ${page}`;
 const games = getGameGroups(gameEntries).length;
@@ -96,7 +94,6 @@ const jsonld = graph(buildWebsite(Astro.site));
                 timeZone: 'UTC'
               })}
             </time>
-            <span aria-hidden="true"> · </span>{featuredReading}
           </p>
           <h3>{featured.entry.data.title}</h3>
           <p>{featured.entry.data.description}</p>

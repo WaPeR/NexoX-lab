@@ -3,7 +3,6 @@ import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/paths';
 import { contentPath, getContentType } from '../lib/content-types.js';
 import { platformPath } from '../lib/platforms.js';
-import { readingTimeLabel } from '../lib/reading-time.js';
 
 type ContentType = 'reviews' | 'noticias' | 'previews';
 type Entry = CollectionEntry<'reviews'> | CollectionEntry<'news'> | CollectionEntry<'previews'>;
@@ -28,7 +27,6 @@ const dateLabel = data.date.toLocaleDateString('es-ES', {
 });
 const source = 'sourceName' in data ? data.sourceName?.trim() : '';
 const platforms = (data.platforms ?? []).slice(0, 3);
-const reading = readingTimeLabel(entry.body);
 ---
 
 <article class={`card card--${type}${compact ? ' card--compact' : ''}`}>
@@ -51,7 +49,6 @@ const reading = readingTimeLabel(entry.body);
     <p class="meta">
       <time datetime={data.date.toISOString()}>{dateLabel}</time>
       {showSource && source ? ` · ${source}` : ''}
-      <span aria-hidden="true"> · </span>{reading}
     </p>
     <h3><a class="card-link" href={href}>{data.title}</a></h3>
     <p class="card-description">{data.description}</p>

@@ -29,8 +29,7 @@ const columns = [
     title: 'NexoX',
     links: [
       { label: 'Sobre NexoX', href: '/sobre-nexox/' },
-      { label: 'Privacidad', href: '/privacidad/' },
-      { label: 'Contacto', href: `mailto:${email}` }
+      { label: 'Privacidad', href: '/privacidad/' }
     ]
   }
 ];
@@ -59,10 +58,10 @@ const columns = [
 
     <div class="footer-follow">
       <h2>Sigue el nexo</h2>
-      <p>Solo lo importante, sin ruido ni spoilers. Pasa por Telegram o por YouTube.</p>
+      <p>Solo lo importante, sin ruido ni spoilers. Pasa por Telegram, YouTube o escríbenos.</p>
       <a class="footer-button footer-button--ghost" href={telegram} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
       <a class="footer-button footer-button--ghost" href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-      <a class="footer-mail" href={`mailto:${email}`}>{email}</a>
+      <a class="footer-button footer-button--ghost" href={`mailto:${email}`}>Email ↗</a>
     </div>
   </div>
 
@@ -140,14 +139,12 @@ const columns = [
     margin-top: 8px;
   }
 
-  .footer-column a,
-  .footer-mail {
+  .footer-column a {
     color: #a5abc1;
     font-size: 14px;
   }
 
   .footer-column a:hover,
-  .footer-mail:hover,
   .footer-bottom a:hover {
     color: #d4c8ff;
     text-decoration: underline;
@@ -181,13 +178,6 @@ const columns = [
 
   .footer-button--ghost {
     background: transparent;
-  }
-
-  .footer-mail {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 13px;
-    overflow-wrap: anywhere;
   }
 
   .footer-bottom {
