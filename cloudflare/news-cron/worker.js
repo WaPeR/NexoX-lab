@@ -1,19 +1,7 @@
-// Disparador fiable de la generación de noticias.
-//
-// GitHub no registra ejecuciones `schedule` en este repositorio, así que este
-// Worker (con Cron Trigger) llama a la API de GitHub para lanzar el workflow
-// "Generar noticias" en las franjas de España. El token va como secreto
-// (GITHUB_TOKEN) y solo necesita permiso de Actions: Read and write.
-//
-// Franjas (hora de España): 07:00, 08:30, 10:00, 11:30, 13:00, 15:00, 16:30,
-// 18:00, 19:30 y 21:00. El cron del Worker corre cada 5 minutos y aquí se
-// comprueba la hora local, de modo que el cambio horario no afecta.
-
 const OWNER = 'WaPeR';
 const REPO = 'NexoX-lab';
 const WORKFLOW = 'news-drafts.yml';
 
-// Minutos desde medianoche de cada franja.
 const SLOTS = [420, 510, 600, 690, 780, 900, 990, 1080, 1170, 1260];
 const TOLERANCE_MINUTES = 6;
 const DEDUPE_MINUTES = 20;
