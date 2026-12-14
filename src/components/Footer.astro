@@ -4,6 +4,7 @@ import { SITE_NAME } from '../lib/jsonld.js';
 
 const year = 2026;
 const telegram = 'https://t.me/NexoXbox';
+const youtube = 'https://www.youtube.com/@NexoX32';
 const email = 'nexoxblog@gmail.com';
 
 const columns = [
@@ -13,8 +14,7 @@ const columns = [
       { label: 'Inicio', href: '/' },
       { label: 'Reviews', href: '/reviews/' },
       { label: 'Previews', href: '/previews/' },
-      { label: 'Noticias', href: '/noticias/' },
-      { label: 'Buscar', href: '/buscar/' }
+      { label: 'Noticias', href: '/noticias/' }
     ]
   },
   {
@@ -59,8 +59,9 @@ const columns = [
 
     <div class="footer-follow">
       <h2>Sigue el nexo</h2>
-      <p>Una noticia al día, sin ruido. Pasa por Telegram.</p>
+      <p>Una noticia al día, sin ruido. Pasa por Telegram o por YouTube.</p>
       <a class="footer-button footer-button--ghost" href={telegram} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      <a class="footer-button footer-button--ghost" href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       <a class="footer-mail" href={`mailto:${email}`}>{email}</a>
     </div>
   </div>
