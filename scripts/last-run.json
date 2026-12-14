@@ -1,20 +1,11 @@
 {
-  "at": "2026-12-14T10:27:27.875Z",
+  "at": "2026-12-14T11:56:33.440Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 376,
+  "feedArticles": 377,
   "candidates": 8,
   "created": [
-    "xbox-corrige-suspension-de-cuentas-por-logro-de-gta-6"
+    "jugadores-de-magic-critican-el-nuevo-formato-de-torneo"
   ],
-  "failures": [
-    {
-      "title": "Escape from Tarkov will be back up \"ASAP,\" as Battlestate boss Nikita Buyanov promises \"everything is ok\" and that \"profiles are secured\"",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Open-source project splits one GeForce RTX 3090 between four virtual machines without Nvidia’s vGPU license",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    }
-  ]
+  "failures": []
 }
