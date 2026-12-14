@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase } from '../../lib/paths';
+import { getGameGroups } from '../../lib/taxonomy.js';
+import { buildCollection, buildBreadcrumb, graph } from '../../lib/jsonld.js';
+
+const [reviews, previews] = await Promise.all([
+  getCollection('reviews', ({ data }) => !data.draft),
+  getCollection('previews', ({ data }) => !data.draft)
+]);
+const entries = [
+  ...reviews.map((entry) => ({ entry, type: 'reviews' })),
+  ...previews.map((entry) => ({ entry, type: 'previews' }))
+];
+const games = getGameGroups(entries);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonld = graph(
+  buildCollection({
+    name: 'Juegos',
+    description: 'Todos los juegos con reviews o previews en NexoX.',
+    url,
+    site: Astro.site,
+    items: games.map((game) => ({ path: `/juegos/${game.slug}/`, name: game.name }))
+  }),
+  buildBreadcrumb(
+    [
+      { name: 'Inicio', path: '/' },
+      { name: 'Juegos', path: '/juegos/' }
+    ],
+    Astro.site
+  )
+);
+const typeLabel = (type: string) => (type === 'reviews' ? 'review' : 'preview');
+const summary = (game: any) =>
+  game.items.reduce((acc: Record<string, number>, item: any) => {
+    acc[item.type] = (acc[item.type] ?? 0) + 1;
+    return acc;
+  }, {});
+const latestLabel = (game: any) =>
+  new Date(game.latest).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Layout
+  title="Juegos"
+  description="Todos los juegos con reviews y previews en NexoX, agrupados para encontrar su ficha y todo lo publicado."
+  jsonld={jsonld}
+>
+  <a class="back" href={withBase('/')}>← Inicio</a>
+  <section class="section-intro" aria-labelledby="games-title">
+    <span class="eyebrow">NexoX · Archivo</span>
+    <h1 id="games-title">Juegos</h1>
+    <p class="lead">Cada juego reúne sus reviews, previews y datos. Entra para ver todo lo que hemos contado sobre él.</p>
+  </section>
+
+  {games.length === 0 ? (
+    <p>Todavía no hay juegos con reviews o previews publicadas.</p>
+  ) : (
+    <div class="taxonomy-grid">
+      {games.map((game) => (
+        <a class="taxonomy-card" href={withBase(`/juegos/${game.slug}/`)}>
+          <span class="taxonomy-count">
+            {Object.entries(summary(game)).map(([type, count]) => `${count} ${typeLabel(type)}${count === 1 ? '' : 's'}`).join(' · ')}
+          </span>
+          <h2>{game.name}</h2>
+          <p class="meta">Actualizado el {latestLabel(game)}</p>
+        </a>
+      ))}
+    </div>
+  )}
+</Layout>

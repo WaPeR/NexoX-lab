@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { withBase } from '../lib/paths';
 import { contentPath } from '../lib/content-types.js';
+import { readingTimeLabel } from '../lib/reading-time.js';
+import { paginationTokens } from '../lib/pagination.js';
 const [reviews, news, previews] = await Promise.all([
   getCollection('reviews', ({ data }) => !data.draft),
   getCollection('news', ({ data }) => !data.draft),
@@ -12,7 +14,9 @@ const entries = [
   ...reviews.map(entry => ({ entry, type: 'reviews' })),
   ...news.map(entry => ({ entry, type: 'noticias' })),
   ...previews.map(entry => ({ entry, type: 'previews' }))
-].map(({ entry: { id, data }, type }) => ({
+].map(({ entry, type }) => {
+  const { id, data } = entry;
+  return {
   title: data.title,
   description: data.description,
   type,
@@ -21,8 +25,10 @@ const entries = [
   dateLabel: data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   image: data.image ? withBase(data.image) : '',
   imageAlt: data.imageAlt?.trim() || '',
+  readingTime: readingTimeLabel(entry.body),
   platforms: data.platforms
-})).sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.href.localeCompare(b.href));
+  };
+}).sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.href.localeCompare(b.href));
 const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
 ---
 <Layout title="Buscar" description="Busca reviews, previews y noticias de NexoX por título, resumen, plataforma y tipo de contenido." noindex>
@@ -75,13 +81,13 @@ const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
         url.hash = 'search-results';
         return url;
       };
-      const createCard = (entry: { href: string; title: string; description: string; type: string; image: string; imageAlt: string; date: string; dateLabel: string }) => {
+      const createCard = (entry: { href: string; title: string; description: string; type: string; image: string; imageAlt: string; date: string; dateLabel: string; readingTime: string }) => {
         const link = document.createElement('a');
-        link.className = 'card';
+        link.className = `card card--${entry.type}`;
         link.href = entry.href;
         if (entry.image) {
           const image = document.createElement('img');
-          image.src = entry.image; image.alt = entry.imageAlt; image.loading = 'lazy';
+          image.src = entry.image; image.alt = entry.imageAlt; image.loading = 'lazy'; image.decoding = 'async'; image.width = 1600; image.height = 900;
           link.append(image);
         } else {
           const placeholder = document.createElement('div');
@@ -91,7 +97,7 @@ const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
         const content = document.createElement('div'); content.className = 'card-content';
         const category = document.createElement('span'); category.className = 'eyebrow'; category.textContent = getContentType(entry.type).singular;
         const date = document.createElement('p'); date.className = 'meta';
-        const time = document.createElement('time'); time.dateTime = entry.date; time.textContent = entry.dateLabel; date.append(time);
+        const time = document.createElement('time'); time.dateTime = entry.date; time.textContent = entry.dateLabel; date.append(time, document.createTextNode(` · ${entry.readingTime}`));
         const title = document.createElement('h3'); title.textContent = entry.title;
         const description = document.createElement('p'); description.textContent = entry.description;
         const prompt = document.createElement('span'); prompt.className = 'eyebrow'; prompt.textContent = `${getContentType(entry.type).readLabel} →`;
@@ -114,10 +120,12 @@ const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
         empty.hidden = state.total !== 0;
         pagination.replaceChildren();
         if (state.page > 1) pagination.append(pageLink('← Anterior', state.page - 1, 'prev'));
-        for (let number = 1; number <= state.totalPages; number++) {
-          if (number === state.page) {
-            const current = document.createElement('span'); current.textContent = String(number); current.setAttribute('aria-current', 'page'); pagination.append(current);
-          } else pagination.append(pageLink(String(number), number));
+        for (const token of paginationTokens(state.page, state.totalPages)) {
+          if (token === '…') {
+            const ellipsis = document.createElement('span'); ellipsis.className = 'pagination-ellipsis'; ellipsis.setAttribute('aria-hidden', 'true'); ellipsis.textContent = '…'; pagination.append(ellipsis);
+          } else if (token === state.page) {
+            const current = document.createElement('span'); current.textContent = String(token); current.setAttribute('aria-current', 'page'); pagination.append(current);
+          } else pagination.append(pageLink(String(token), Number(token)));
         }
         if (state.page < state.totalPages) pagination.append(pageLink('Siguiente →', state.page + 1, 'next'));
         pagination.hidden = state.totalPages <= 1;
@@ -149,5 +157,6 @@ const indexJson = JSON.stringify(entries).replace(/</g, '\\u003c');
   .search-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 32px; }
   .search-pagination :global(a), .search-pagination :global(span) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid #64518e; border-radius: 10px; color: #d4c8ff; background: #131722; }
   .search-pagination :global([aria-current]) { background: #302744; border-color: #b5a1ff; color: #fff; font-weight: 750; }
+  .search-pagination :global(.pagination-ellipsis) { border-color: transparent; background: transparent; min-width: 24px; color: #a5abc1; }
   [hidden] { display: none !important; }
 </style>

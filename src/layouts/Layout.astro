@@ -1,18 +1,49 @@
 ---
+import '@fontsource-variable/space-grotesk';
 import { withBase } from '../lib/paths';
 import HeaderSearch from '../components/HeaderSearch.astro';
-const { title = 'NexoX', description = 'Videojuegos, historias y mundos por descubrir.', image, imageAlt, type = 'website', noindex = false } = Astro.props;
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: string;
+  noindex?: boolean;
+  jsonld?: Record<string, unknown>;
+  preloadImage?: string;
+  publishedTime?: string;
+}
+
+const {
+  title = 'NexoX',
+  description = 'Videojuegos, historias y mundos por descubrir.',
+  image,
+  imageAlt,
+  type = 'website',
+  noindex = false,
+  jsonld,
+  preloadImage,
+  publishedTime
+} = Astro.props;
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(withBase(image || '/og-default.jpg'), Astro.site);
+const preloadURL = preloadImage ? new URL(withBase(preloadImage), Astro.site) : null;
 const usesDefaultImage = !image;
 const imageDescription = imageAlt?.trim() || (image ? `Portada de ${title}` : 'NexoX — Reviews, previews y noticias de videojuegos');
 // Año de fundación del blog: se mantiene fijo por decisión editorial.
 const copyrightYear = 2026;
 const pageTitle = title === 'NexoX' ? 'NexoX — Reviews, previews y noticias de videojuegos' : `${title} | NexoX`;
 const socialTitle = title === 'NexoX' ? pageTitle : title;
-const isReviews = Astro.url.pathname.startsWith(withBase('/reviews/'));
-const isNews = Astro.url.pathname.startsWith(withBase('/noticias/'));
-const isPreviews = Astro.url.pathname.startsWith(withBase('/previews/'));
+const path = Astro.url.pathname;
+const isHome = path === withBase('/') || path.startsWith(withBase('/pagina/'));
+const isReviews = path.startsWith(withBase('/reviews/'));
+const isNews = path.startsWith(withBase('/noticias/'));
+const isPreviews = path.startsWith(withBase('/previews/'));
+const isGames = path.startsWith(withBase('/juegos/'));
+const jsonldText = jsonld ? JSON.stringify(jsonld).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
 <html lang="es">
@@ -21,8 +52,10 @@ const isPreviews = Astro.url.pathname.startsWith(withBase('/previews/'));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0d14" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalURL} />
+    {preloadURL && <link rel="preload" as="image" href={preloadURL.href} fetchpriority="high" />}
     <meta property="og:site_name" content="NexoX" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content={type} />
@@ -35,6 +68,7 @@ const isPreviews = Astro.url.pathname.startsWith(withBase('/previews/'));
       <meta property="og:image:height" content="630" />
     </>}
     <meta property="og:image:alt" content={imageDescription} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={description} />
@@ -43,31 +77,249 @@ const isPreviews = Astro.url.pathname.startsWith(withBase('/previews/'));
     <link rel="icon" type="image/png" sizes="64x64" href={withBase('/favicon.png')} />
     <link rel="alternate" type="application/rss+xml" title="NexoX — RSS" href={new URL(withBase('/rss.xml'), Astro.site)} />
     <title>{pageTitle}</title>
+    {jsonldText && <script type="application/ld+json" set:html={jsonldText} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
     <header class="site-header">
       <a class="logo" href={withBase('/')} aria-label="NexoX, inicio">Nexo<span>X</span></a>
       <nav class="primary-nav" aria-label="Navegación principal">
+        <a href={withBase('/')} aria-current={isHome ? 'page' : undefined}>Inicio</a>
         <a href={withBase('/reviews/')} aria-current={isReviews ? 'location' : undefined}>Reviews</a>
         <a href={withBase('/previews/')} aria-current={isPreviews ? 'location' : undefined}>Previews</a>
         <a href={withBase('/noticias/')} aria-current={isNews ? 'location' : undefined}>Noticias</a>
+        <a href={withBase('/juegos/')} aria-current={isGames ? 'location' : undefined}>Juegos</a>
       </nav>
       <HeaderSearch />
     </header>
     <main id="main" tabindex="-1"><slot /></main>
-    <footer>© {copyrightYear} NexoX · <a href={withBase('/sobre-nexox/')}>Sobre NexoX</a> · <a href={withBase('/privacidad/')}>Privacidad</a> · <a href={withBase('/rss.xml')}>RSS</a></footer>
+    <Footer />
     <!-- Cloudflare Web Analytics -->
     <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c79295e2de3f4786ae22d48c024effa9"}'></script>
     <!-- End Cloudflare Web Analytics -->
   </body>
 </html>
 <style is:global>
-  :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#edf0fa;background:#0b0d14;line-height:1.7;color-scheme:dark}
-  *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:#b5a1ff}a:focus-visible{outline:3px solid #b5a1ff;outline-offset:5px}
-  .skip-link{position:absolute;left:12px;top:-80px;z-index:100;padding:12px 18px;border-radius:10px;background:#b5a1ff;color:#0b0d14;font-weight:750;transition:top .15s}.skip-link:focus{top:12px;color:#0b0d14}main:focus{outline:none}
-  .site-header,main,footer{width:min(1100px,calc(100% - 40px));margin:auto}.site-header{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:25px 0;border-bottom:1px solid #262a3b}.logo{font-size:30px;font-weight:850;letter-spacing:-1.5px}.logo span{color:#a68aff}nav{font-size:14px;color:#bcc1d4}
-  .primary-nav{display:flex;flex-wrap:wrap;gap:16px;margin-left:auto;padding-right:64px}.primary-nav a{display:inline-flex;align-items:center;min-height:44px}.primary-nav [aria-current]{color:#d4c8ff;text-decoration:underline;text-underline-offset:6px}.site-header>.site-search:not([open]){position:absolute;right:0;top:25px}
-  main{min-height:70vh;padding:48px 0 64px}footer{padding:25px 0;border-top:1px solid #262a3b;color:#a5abc1;font-size:14px}h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(36px,7vw,68px);margin:12px 0 20px}h2{font-size:28px}p{margin:0 0 20px}.eyebrow{color:#b5a1ff;font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.lead{max-width:650px;font-size:19px;color:#b8bed1}.hero{padding:20px 0 45px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px}.card{border:1px solid #292d40;background:#131722;border-radius:18px;overflow:hidden;transition:border-color .2s}.card:hover{border-color:#a68aff}.card-content{padding:25px}.card h3{font-size:25px;margin:12px 0}.card p{color:#b8bed1}.card img,.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.placeholder{height:150px;background:linear-gradient(135deg,#30234e,#162e43);display:grid;place-items:center;font-size:45px;font-weight:900;letter-spacing:-3px;color:#c7b6ff}.meta{color:#a5abc1;font-size:14px}.article{max-width:780px;margin:auto}.article h1{font-size:clamp(34px,6vw,54px)}.cover{border-radius:16px;margin:25px 0}.prose{font-size:18px;overflow-wrap:anywhere}.prose a{color:#b5a1ff;text-decoration:underline}.prose img{max-width:100%;height:auto;border-radius:12px}.prose h2,.prose h3{margin-top:38px}.prose li{margin-bottom:8px}.back{display:inline-block;margin-bottom:25px;color:#b5a1ff}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tag{background:#232338;color:#d4c8ff;padding:4px 12px;border-radius:99px;font-size:13px}
-  @media(max-width:420px){.primary-nav{flex-basis:100%;margin-left:0;padding-right:0}.site-header{row-gap:8px}}
+  :root {
+    --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --bg: #0b0d14;
+    --bg-raised: #131722;
+    --bg-soft: #1b1f2e;
+    --border: #262a3b;
+    --border-strong: #64518e;
+    --text: #edf0fa;
+    --muted: #b8bed1;
+    --muted-soft: #a5abc1;
+    --accent: #b5a1ff;
+    --accent-strong: #a68aff;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; transition: color .16s ease; }
+  a:hover { color: var(--accent); }
+  button, input, select, textarea { font: inherit; }
+  ::selection { background: #4c3d7a; color: #fff; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -80px;
+    z-index: 100;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #0b0d14;
+    font-weight: 750;
+    transition: top .15s;
+  }
+  .skip-link:focus { top: 12px; color: #0b0d14; }
+  main:focus { outline: none; }
+
+  .site-header, main { width: min(1100px, calc(100% - 40px)); margin: auto; }
+  .site-header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+  }
+  .logo span { color: var(--accent-strong); }
+  nav { font-size: 14px; color: #bcc1d4; }
+  .primary-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: auto;
+    padding-right: 64px;
+  }
+  .primary-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 8px;
+  }
+  .primary-nav a:hover { background: #171b27; color: #e2dbff; }
+  .primary-nav [aria-current] {
+    color: #e2dbff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .site-header > .site-search:not([open]) { position: absolute; right: 0; top: 22px; }
+
+  main { min-height: 70vh; padding: 40px 0 20px; }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(34px, 6vw, 62px); margin: 12px 0 20px; }
+  h2 { font-size: clamp(25px, 3.4vw, 32px); }
+  h3 { text-wrap: pretty; }
+  p { margin: 0 0 20px; }
+  .eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .lead { max-width: 680px; font-size: 19px; color: var(--muted); }
+  .hero { padding: 12px 0 34px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 24px;
+  }
+  .meta { color: var(--muted-soft); font-size: 14px; }
+
+  .card--reviews { --accent: #b9a6ff; --accent-soft: #2a2340; }
+  .card--noticias { --accent: #ffb07a; --accent-soft: #3a2618; }
+  .card--previews { --accent: #7dd3fc; --accent-soft: #122c3a; }
+  .card--reviews .eyebrow { color: var(--accent); }
+  .card--noticias .eyebrow { color: var(--accent); }
+  .card--previews .eyebrow { color: var(--accent); }
+
+  .cover { display: block; width: 100%; border-radius: 16px; margin: 25px 0; background: #1b2030; }
+  .placeholder {
+    height: 150px;
+    background: linear-gradient(135deg, #30234e, #162e43);
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #c7b6ff;
+  }
+
+  .article { max-width: 780px; margin: auto; }
+  .article h1 { font-size: clamp(32px, 5.6vw, 52px); }
+  .prose { font-size: 18px; overflow-wrap: anywhere; }
+  .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .prose img { max-width: 100%; height: auto; border-radius: 12px; }
+  .prose h2, .prose h3 { margin-top: 38px; }
+  .prose li { margin-bottom: 8px; }
+  .back { display: inline-block; margin-bottom: 22px; color: var(--accent); }
+  .article-byline { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 18px; }
+  .byline-author { color: #e2dbff; text-decoration: underline; text-underline-offset: 3px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 3px 11px;
+    border: 1px solid transparent;
+    border-radius: 99px;
+    background: #232338;
+    color: #d4c8ff;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .tag:hover { border-color: var(--accent); background: #302744; color: #fff; }
+  .article-tags { margin-bottom: 22px; }
+
+  .taxonomy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .taxonomy-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    border: 1px solid #292d40;
+    border-radius: 14px;
+    background: var(--bg-raised);
+    transition: border-color .2s, transform .2s;
+  }
+  .taxonomy-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .taxonomy-card h2, .taxonomy-card h3 { margin: 0; font-size: 22px; }
+  .taxonomy-card p { margin: 0; }
+  .taxonomy-count {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .game-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 18px;
+    padding: 8px 14px;
+    border: 1px solid #3a3157;
+    border-radius: 99px;
+    background: #171b27;
+    color: #d4c8ff;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .game-link:hover { border-color: var(--accent); background: #232338; }
+  .section-intro { padding-bottom: 8px; }
+  .section-intro .lead { margin-bottom: 10px; }
+
+  @media (max-width: 700px) {
+    .primary-nav { gap: 0; }
+    .primary-nav a { padding: 0 8px; }
+  }
+
+  @media (max-width: 420px) {
+    .primary-nav { flex-basis: 100%; margin-left: 0; padding-right: 0; }
+    .site-header { row-gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
 </style>

@@ -1,4 +1,4 @@
-import { getPage } from './pagination.js';
+import { getPage, PAGE_SIZE } from './pagination.js';
 import { CONTENT_TYPES } from './content-types.js';
 
 export function normalizeSearch(value) {
@@ -18,5 +18,5 @@ export function filterSearchEntries(entries, query = '', platform = '', type = '
 }
 
 export function getSearchState(entries, page = 1, query = '', platform = '', type = '') {
-  return getPage(filterSearchEntries(entries, query, platform, type), page);
+  return getPage(filterSearchEntries(entries, query, platform, type), page, PAGE_SIZE);
 }

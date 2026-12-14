@@ -24,10 +24,10 @@ test('Todo incluye previews publicadas y conserva los otros tipos', () => {
   assert.equal(filterSearchEntries(entries, '', '', 'noticias')[0].id, 'news');
 });
 test('pagina previews sin mezclar otros tipos', () => {
-  const many = Array.from({ length: 7 }, (_, id) => ({ ...entries[1], id: String(id) }));
+  const many = Array.from({ length: 13 }, (_, id) => ({ ...entries[1], id: String(id) }));
   const state = getSearchState([...many, entries[0], entries[3]], 2, '', '', 'previews');
-  assert.equal(state.total, 7);
+  assert.equal(state.total, 13);
   assert.equal(state.totalPages, 2);
   assert.equal(state.items.length, 1);
-  assert.equal(state.items[0].id, '6');
+  assert.equal(state.items[0].id, '12');
 });

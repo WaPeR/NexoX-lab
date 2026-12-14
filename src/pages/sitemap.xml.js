@@ -3,6 +3,7 @@ import { getHomeFeed } from '../lib/home-feed.js';
 import { getPage } from '../lib/pagination.js';
 import { contentPath } from '../lib/content-types.js';
 import { sectionPagePath } from '../lib/section-archive.js';
+import { getGameGroups, getPlatformGroups } from '../lib/taxonomy.js';
 
 export const prerender = true;
 
@@ -52,6 +53,18 @@ export async function GET({ site }) {
     for (let page = 2; page <= totalPages; page += 1) add(sectionPagePath(type, page), sectionLatest);
     for (const { id, data } of entries) add(contentPath(type, id), data.date);
   }
+
+  const feedEntries = [
+    ...reviews.map((entry) => ({ entry, type: 'reviews' })),
+    ...news.map((entry) => ({ entry, type: 'noticias' })),
+    ...previews.map((entry) => ({ entry, type: 'previews' }))
+  ];
+  const games = getGameGroups(feedEntries.filter(({ type }) => type !== 'noticias'));
+  const platforms = getPlatformGroups(feedEntries);
+  add('/juegos/', games[0] ? new Date(games[0].latest) : undefined);
+  for (const game of games) add(`/juegos/${game.slug}/`, new Date(game.latest));
+  add('/plataformas/', platforms[0] ? new Date(platforms[0].latest) : undefined);
+  for (const platform of platforms) add(`/plataformas/${platform.slug}/`, new Date(platform.latest));
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',

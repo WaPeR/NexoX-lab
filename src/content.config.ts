@@ -43,6 +43,7 @@ const gameArticleSchema = z.object({
   releaseNote: z.string().nullish(),
   gameStatus: z.string().nullish(),
   languages: z.string().nullish(),
+  game: z.string().nullish(),
   youtube: z.string().nullish(),
   purchasePc: z.string().nullish(),
   purchaseXbox: z.string().nullish(),

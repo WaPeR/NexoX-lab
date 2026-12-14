@@ -1,0 +1,25 @@
+---
+import { withBase } from '../lib/paths';
+
+interface Props {
+  src?: string | null;
+  alt?: string | null;
+  title?: string;
+  eager?: boolean;
+}
+
+const { src, alt, title = '', eager = true } = Astro.props;
+---
+
+{src && (
+  <img
+    class="cover"
+    src={withBase(src)}
+    alt={alt?.trim() || (title ? `Portada de ${title}` : '')}
+    width="1600"
+    height="900"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+)}

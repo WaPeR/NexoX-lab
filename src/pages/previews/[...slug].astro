@@ -2,22 +2,39 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ArticleShare from '../../components/ArticleShare.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import TagList from '../../components/TagList.astro';
+import CoverImage from '../../components/CoverImage.astro';
 import GameFacts from '../../components/GameFacts.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
 import { withBase } from '../../lib/paths';
 import { getYouTubeId } from '../../lib/youtube';
 import { contentPath, getContentType } from '../../lib/content-types.js';
 import { safeHttpUrl } from '../../lib/urls.js';
+import { readingTimeLabel } from '../../lib/reading-time.js';
+import { getRelated } from '../../lib/related.js';
+import { buildPreview, buildBreadcrumb, graph } from '../../lib/jsonld.js';
+import { gameName, gamePath, isGameArticle } from '../../lib/taxonomy.js';
+
 export async function getStaticPaths() {
   const entries = await getCollection('previews', ({ data }) => !data.draft);
   return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
+
 function purchaseUrl(value: unknown) {
   return safeHttpUrl(value) ?? undefined;
 }
+
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
 const section = getContentType('previews');
+const [reviews, news, previews] = await Promise.all([
+  getCollection('reviews', ({ data }) => !data.draft),
+  getCollection('news', ({ data }) => !data.draft),
+  getCollection('previews', ({ data }) => !data.draft)
+]);
+const related = getRelated(entry, 'previews', { reviews, noticias: news, previews });
 const context = data.testContext?.trim();
 const youtubeId = getYouTubeId(data.youtube);
 const purchaseLinks = [
@@ -27,8 +44,32 @@ const purchaseLinks = [
   { label: 'Nintendo Switch', href: purchaseUrl(data.purchaseSwitch) }
 ].filter(link => Boolean(link.href));
 const shareUrl = new URL(withBase(contentPath('previews', entry.id)), Astro.site).href;
+const readingTime = readingTimeLabel(entry.body);
+const showGame = isGameArticle(entry);
+const game = gameName(entry);
+const jsonld = graph(
+  buildPreview({ entry, url: shareUrl, site: Astro.site }),
+  buildBreadcrumb(
+    [
+      { name: 'Inicio', path: '/' },
+      { name: 'Previews', path: '/previews/' },
+      { name: data.title, path: Astro.url.pathname }
+    ],
+    Astro.site
+  )
+);
 ---
-<Layout title={data.title} description={data.description} image={data.image} imageAlt={data.imageAlt} type="article">
+
+<Layout
+  title={data.title}
+  description={data.description}
+  image={data.image}
+  imageAlt={data.imageAlt}
+  type="article"
+  jsonld={jsonld}
+  preloadImage={data.image}
+  publishedTime={data.date.toISOString()}
+>
   <article class="article">
     <nav class="breadcrumbs" aria-label="Ruta de navegación">
       <ol>
@@ -37,11 +78,15 @@ const shareUrl = new URL(withBase(contentPath('previews', entry.id)), Astro.site
         <li><span aria-current="page">{data.title}</span></li>
       </ol>
     </nav>
-    <p class="eyebrow">{section.singular}{data.genre ? ` · ${data.genre}` : ''}</p>
-    <h1>{data.title}</h1><p class="lead">{data.description}</p>
-    <p class="meta"><span>Por José Ángel &quot;WaPeR&quot;</span> <span aria-hidden="true">·</span> <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
-    {data.platforms.length > 0 && <div class="tags">{data.platforms.map(platform => <a class="tag platform-link" href={`${withBase('/buscar/')}?${new URLSearchParams({ plataforma: platform }).toString()}#search-results`} aria-label={`Ver artículos de ${platform}`}>{platform}</a>)}</div>}
-    {data.image && <img class="cover" src={withBase(data.image)} alt={data.imageAlt?.trim() || `Portada de ${data.title}`} />}
+    <span class="eyebrow">{section.singular}{data.genre ? ` · ${data.genre}` : ''}</span>
+    <h1>{data.title}</h1>
+    <p class="lead">{data.description}</p>
+    <ArticleByline date={data.date} readingTime={readingTime} />
+    <TagList platforms={data.platforms} />
+    {showGame && (
+      <a class="game-link" href={withBase(gamePath(entry))}>Todo sobre {game} →</a>
+    )}
+    <CoverImage src={data.image} alt={data.imageAlt} title={data.title} />
     <GameFacts data={data} />
     {context && <section class="test-context" aria-labelledby="test-context-title">
       <h2 id="test-context-title">Contexto de la prueba</h2><p>{context}</p>
@@ -58,10 +103,10 @@ const shareUrl = new URL(withBase(contentPath('previews', entry.id)), Astro.site
     </section>}
     <ArticleShare title={data.title} url={shareUrl} />
   </article>
+  <RelatedArticles items={related} />
 </Layout>
+
 <style>
-  .platform-link:hover { background: #302744; color: #fff; text-decoration: underline; }
-  .platform-link:focus-visible { outline: 3px solid #b5a1ff; outline-offset: 3px; }
   .breadcrumbs { margin-bottom: 25px; font-size: 14px; overflow-wrap: anywhere; }
   .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0; margin: 0; list-style: none; }
   .breadcrumbs li + li::before { content: '›'; margin-right: 10px; color: #a5abc1; }

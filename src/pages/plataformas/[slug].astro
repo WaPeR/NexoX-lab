@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { withBase } from '../../lib/paths';
+import { getPlatformGroups } from '../../lib/taxonomy.js';
+import { buildCollection, buildBreadcrumb, graph } from '../../lib/jsonld.js';
+
+export async function getStaticPaths() {
+  const [reviews, news, previews] = await Promise.all([
+    getCollection('reviews', ({ data }) => !data.draft),
+    getCollection('news', ({ data }) => !data.draft),
+    getCollection('previews', ({ data }) => !data.draft)
+  ]);
+  const platforms = getPlatformGroups([
+    ...reviews.map((entry) => ({ entry, type: 'reviews' })),
+    ...news.map((entry) => ({ entry, type: 'noticias' })),
+    ...previews.map((entry) => ({ entry, type: 'previews' }))
+  ]);
+  return platforms.map((platform) => ({ params: { slug: platform.slug }, props: { name: platform.name } }));
+}
+
+const { name } = Astro.props;
+const [reviews, news, previews] = await Promise.all([
+  getCollection('reviews', ({ data }) => !data.draft),
+  getCollection('news', ({ data }) => !data.draft),
+  getCollection('previews', ({ data }) => !data.draft)
+]);
+const platforms = getPlatformGroups([
+  ...reviews.map((entry) => ({ entry, type: 'reviews' })),
+  ...news.map((entry) => ({ entry, type: 'noticias' })),
+  ...previews.map((entry) => ({ entry, type: 'previews' }))
+]);
+const slug = Astro.params.slug;
+const platform = platforms.find((candidate) => candidate.slug === slug);
+if (!platform) return Astro.redirect('/plataformas/');
+
+const searchHref = `${withBase('/buscar/')}?${new URLSearchParams({ plataforma: platform.name }).toString()}#search-results`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonld = graph(
+  buildCollection({
+    name: platform.name,
+    description: `Reviews, previews y noticias de ${platform.name} en NexoX.`,
+    url,
+    site: Astro.site,
+    items: platform.items.map(({ entry, type }) => ({ path: `/${type}/${entry.id}/`, name: entry.data.title }))
+  }),
+  buildBreadcrumb(
+    [
+      { name: 'Inicio', path: '/' },
+      { name: 'Plataformas', path: '/plataformas/' },
+      { name: platform.name, path: Astro.url.pathname }
+    ],
+    Astro.site
+  )
+);
+---
+
+<Layout
+  title={`${platform.name} — Reviews, previews y noticias`}
+  description={`Todo lo publicado en NexoX para ${platform.name}: ${platform.items.length} ${platform.items.length === 1 ? 'publicación' : 'publicaciones'}.`}
+  jsonld={jsonld}
+>
+  <a class="back" href={withBase('/plataformas/')}>← Todas las plataformas</a>
+  <section class="platform-hero" aria-labelledby="platform-title">
+    <span class="eyebrow">Plataforma</span>
+    <h1 id="platform-title">{platform.name}</h1>
+    <p class="lead">{platform.items.length} {platform.items.length === 1 ? 'publicación' : 'publicaciones'} en NexoX.</p>
+    <a class="game-link" href={searchHref}>Buscar en {platform.name} →</a>
+  </section>
+
+  <section aria-labelledby="platform-content">
+    <h2 id="platform-content">Lo último en {platform.name}</h2>
+    <div class="grid">
+      {platform.items.map(({ entry, type }) => (
+        <ArticleCard entry={entry} type={type} />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .platform-hero {
+    padding-bottom: 14px;
+  }
+
+  .platform-hero h1 {
+    margin-top: 8px;
+  }
+
+  .platform-hero .game-link {
+    margin-top: 8px;
+  }
+</style>

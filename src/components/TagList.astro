@@ -1,0 +1,18 @@
+---
+import { withBase } from '../lib/paths';
+import { platformPath } from '../lib/platforms.js';
+
+interface Props {
+  platforms?: string[];
+}
+
+const { platforms = [] } = Astro.props;
+---
+
+{platforms.length > 0 && (
+  <div class="tags article-tags" aria-label="Plataformas del artículo">
+    {platforms.map((platform) => (
+      <a class="tag" rel="tag" href={withBase(platformPath(platform))}>{platform}</a>
+    ))}
+  </div>
+)}

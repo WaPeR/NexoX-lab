@@ -1,0 +1,98 @@
+---
+import { paginationTokens } from '../lib/pagination.js';
+
+interface Props {
+  page: number;
+  totalPages: number;
+  href: (page: number) => string;
+  label?: string;
+}
+
+const { page, totalPages, href, label = 'Paginación' } = Astro.props;
+const tokens = paginationTokens(page, totalPages);
+---
+
+{totalPages > 1 && (
+  <nav class="archive-pagination" aria-label={label}>
+    {page > 1 && <a class="pagination-step" href={href(page - 1)} rel="prev">← Anterior</a>}
+    {tokens.map((token) =>
+      token === '…' ? (
+        <span class="pagination-ellipsis" aria-hidden="true">…</span>
+      ) : token === page ? (
+        <span aria-current="page">{token}</span>
+      ) : (
+        <a href={href(token)} aria-label={`Ir a la página ${token}`}>{token}</a>
+      )
+    )}
+    {page < totalPages && <a class="pagination-step" href={href(page + 1)} rel="next">Siguiente →</a>}
+  </nav>
+)}
+
+<style>
+  .archive-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 34px;
+  }
+
+  .archive-pagination a,
+  .archive-pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 1px solid #3a3157;
+    border-radius: 10px;
+    background: #131722;
+    color: #d4c8ff;
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  .archive-pagination a:hover {
+    border-color: #b5a1ff;
+    background: #1b1f2e;
+    color: #fff;
+  }
+
+  .archive-pagination [aria-current] {
+    border-color: #b5a1ff;
+    background: #302744;
+    color: #fff;
+    font-weight: 800;
+  }
+
+  .archive-pagination .pagination-step {
+    padding-inline: 16px;
+  }
+
+  .pagination-ellipsis {
+    border-color: transparent !important;
+    background: transparent !important;
+    min-width: 24px !important;
+    color: #a5abc1 !important;
+  }
+
+  @media (max-width: 520px) {
+    .archive-pagination {
+      gap: 6px;
+    }
+
+    .archive-pagination a,
+    .archive-pagination span {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 6px 9px;
+    }
+
+    .archive-pagination .pagination-step {
+      flex-basis: 100%;
+      order: 2;
+    }
+  }
+</style>

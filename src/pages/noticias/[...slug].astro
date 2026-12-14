@@ -2,22 +2,59 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ArticleShare from '../../components/ArticleShare.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import TagList from '../../components/TagList.astro';
+import CoverImage from '../../components/CoverImage.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
 import { withBase } from '../../lib/paths';
 import { getYouTubeId } from '../../lib/youtube';
 import { safeHttpUrl } from '../../lib/urls.js';
+import { readingTimeLabel } from '../../lib/reading-time.js';
+import { getRelated } from '../../lib/related.js';
+import { buildNewsArticle, buildBreadcrumb, graph } from '../../lib/jsonld.js';
+
 export async function getStaticPaths() {
   const entries = await getCollection('news', ({ data }) => !data.draft);
   return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
+
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
+const [reviews, news, previews] = await Promise.all([
+  getCollection('reviews', ({ data }) => !data.draft),
+  getCollection('news', ({ data }) => !data.draft),
+  getCollection('previews', ({ data }) => !data.draft)
+]);
+const related = getRelated(entry, 'noticias', { reviews, noticias: news, previews });
 const youtubeId = getYouTubeId(data.youtube);
 const sourceUrl = safeHttpUrl(data.sourceUrl);
 const sourceName = data.sourceName?.trim();
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
+const readingTime = readingTimeLabel(entry.body);
+const jsonld = graph(
+  buildNewsArticle({ entry, url: shareUrl, site: Astro.site }),
+  buildBreadcrumb(
+    [
+      { name: 'Inicio', path: '/' },
+      { name: 'Noticias', path: '/noticias/' },
+      { name: data.title, path: Astro.url.pathname }
+    ],
+    Astro.site
+  )
+);
 ---
-<Layout title={data.title} description={data.description} image={data.image} imageAlt={data.imageAlt} type="article">
+
+<Layout
+  title={data.title}
+  description={data.description}
+  image={data.image}
+  imageAlt={data.imageAlt}
+  type="article"
+  jsonld={jsonld}
+  preloadImage={data.image}
+  publishedTime={data.date.toISOString()}
+>
   <article class="article">
     <nav class="breadcrumbs" aria-label="Ruta de navegación">
       <ol>
@@ -26,12 +63,12 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
         <li><span aria-current="page">{data.title}</span></li>
       </ol>
     </nav>
-    <p class="eyebrow">Noticia</p>
+    <span class="eyebrow">Noticia</span>
     <h1>{data.title}</h1>
     <p class="lead">{data.description}</p>
-    <p class="meta"><span>Por José Ángel &quot;WaPeR&quot;</span> <span aria-hidden="true">·</span> <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
-    {data.platforms.length > 0 && <div class="tags">{data.platforms.map(platform => <span class="tag">{platform}</span>)}</div>}
-    {data.image && <img class="cover" src={withBase(data.image)} alt={data.imageAlt?.trim() || `Portada de ${data.title}`} />}
+    <ArticleByline date={data.date} readingTime={readingTime} />
+    <TagList platforms={data.platforms} />
+    <CoverImage src={data.image} alt={data.imageAlt} title={data.title} />
     <div class="prose"><Content /></div>
     {youtubeId && (
       <section class="news-video" aria-labelledby="news-video-title">
@@ -50,7 +87,9 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
     )}
     <ArticleShare title={data.title} url={shareUrl} />
   </article>
+  <RelatedArticles items={related} />
 </Layout>
+
 <style>
   .breadcrumbs { margin-bottom: 25px; font-size: 14px; overflow-wrap: anywhere; }
   .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0; margin: 0; list-style: none; }
@@ -61,4 +100,5 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
   .video-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #000; }
   .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
   .video-link { margin-top: 12px; }
+  .news-source a { font-weight: 650; }
 </style>

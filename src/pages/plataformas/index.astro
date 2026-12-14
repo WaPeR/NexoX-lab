@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { withBase } from '../../lib/paths';
+import { getPlatformGroups } from '../../lib/taxonomy.js';
+import { buildCollection, buildBreadcrumb, graph } from '../../lib/jsonld.js';
+
+const [reviews, news, previews] = await Promise.all([
+  getCollection('reviews', ({ data }) => !data.draft),
+  getCollection('news', ({ data }) => !data.draft),
+  getCollection('previews', ({ data }) => !data.draft)
+]);
+const entries = [
+  ...reviews.map((entry) => ({ entry, type: 'reviews' })),
+  ...news.map((entry) => ({ entry, type: 'noticias' })),
+  ...previews.map((entry) => ({ entry, type: 'previews' }))
+];
+const platforms = getPlatformGroups(entries);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonld = graph(
+  buildCollection({
+    name: 'Plataformas',
+    description: 'Reviews, previews y noticias de NexoX agrupadas por plataforma.',
+    url,
+    site: Astro.site,
+    items: platforms.map((platform) => ({ path: `/plataformas/${platform.slug}/`, name: platform.name }))
+  }),
+  buildBreadcrumb(
+    [
+      { name: 'Inicio', path: '/' },
+      { name: 'Plataformas', path: '/plataformas/' }
+    ],
+    Astro.site
+  )
+);
+---
+
+<Layout
+  title="Plataformas"
+  description="Reviews, previews y noticias de NexoX agrupadas por plataforma: PC, PlayStation, Xbox, Nintendo Switch y más."
+  jsonld={jsonld}
+>
+  <a class="back" href={withBase('/')}>← Inicio</a>
+  <section class="section-intro" aria-labelledby="platforms-title">
+    <span class="eyebrow">NexoX · Archivo</span>
+    <h1 id="platforms-title">Plataformas</h1>
+    <p class="lead">Explora todo lo publicado para cada plataforma y encuentra tu próxima aventura.</p>
+  </section>
+
+  {platforms.length === 0 ? (
+    <p>Todavía no hay plataformas asociadas a las publicaciones.</p>
+  ) : (
+    <div class="taxonomy-grid">
+      {platforms.map((platform) => (
+        <a class="taxonomy-card" href={withBase(`/plataformas/${platform.slug}/`)}>
+          <span class="taxonomy-count">{platform.items.length} {platform.items.length === 1 ? 'publicación' : 'publicaciones'}</span>
+          <h2>{platform.name}</h2>
+          <p class="meta">
+            {platform.types.includes('reviews') ? 'Reviews' : ''}
+            {platform.types.includes('previews') ? `${platform.types.includes('reviews') ? ' · ' : ''}Previews` : ''}
+            {platform.types.includes('noticias') ? `${platform.types.includes('reviews') || platform.types.includes('previews') ? ' · ' : ''}Noticias` : ''}
+          </p>
+        </a>
+      ))}
+    </div>
+  )}
+</Layout>

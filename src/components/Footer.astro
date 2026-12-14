@@ -1,0 +1,240 @@
+---
+import { withBase } from '../lib/paths';
+import { SITE_NAME } from '../lib/jsonld.js';
+
+const year = 2026;
+const telegram = 'https://t.me/NexoXbox';
+const email = 'nexoxblog@gmail.com';
+
+const columns = [
+  {
+    title: 'Explorar',
+    links: [
+      { label: 'Inicio', href: '/' },
+      { label: 'Reviews', href: '/reviews/' },
+      { label: 'Previews', href: '/previews/' },
+      { label: 'Noticias', href: '/noticias/' },
+      { label: 'Buscar', href: '/buscar/' }
+    ]
+  },
+  {
+    title: 'Descubre',
+    links: [
+      { label: 'Juegos', href: '/juegos/' },
+      { label: 'Plataformas', href: '/plataformas/' },
+      { label: 'RSS', href: '/rss.xml' }
+    ]
+  },
+  {
+    title: 'NexoX',
+    links: [
+      { label: 'Sobre NexoX', href: '/sobre-nexox/' },
+      { label: 'Privacidad', href: '/privacidad/' },
+      { label: 'Contacto', href: `mailto:${email}` }
+    ]
+  }
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="footer-logo" href={withBase('/')} aria-label={`${SITE_NAME}, inicio`}>Nexo<span>X</span></a>
+      <p>Tu punto de encuentro con los videojuegos. Reviews, previews y noticias contadas con calma y sin spoilers.</p>
+      <p class="footer-note">Solo videojuegos e industria. Hecho en España.</p>
+    </div>
+
+    <nav class="footer-columns" aria-label="Enlaces del pie de página">
+      {columns.map((column) => (
+        <div class="footer-column">
+          <h2>{column.title}</h2>
+          <ul>
+            {column.links.map((link) => (
+              <li><a href={withBase(link.href)}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="footer-follow">
+      <h2>Sigue el nexo</h2>
+      <p>Una noticia al día, sin ruido. Pasa por Telegram.</p>
+      <a class="footer-button footer-button--ghost" href={telegram} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      <a class="footer-mail" href={`mailto:${email}`}>{email}</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {year} {SITE_NAME}. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 72px;
+    border-top: 1px solid #262a3b;
+    background: linear-gradient(180deg, #0b0d14 0%, #0e1019 100%);
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 0.9fr);
+    gap: 36px 44px;
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 38px;
+  }
+
+  .footer-logo {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+  }
+
+  .footer-logo span {
+    color: #a68aff;
+  }
+
+  .footer-brand p {
+    margin: 0 0 12px;
+    max-width: 34ch;
+    color: #b8bed1;
+    font-size: 15px;
+  }
+
+  .footer-brand .footer-note {
+    color: #7f879e;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .footer-column h2,
+  .footer-follow h2 {
+    margin: 0 0 12px;
+    color: #edf0fa;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .footer-column ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-column li + li {
+    margin-top: 8px;
+  }
+
+  .footer-column a,
+  .footer-mail {
+    color: #a5abc1;
+    font-size: 14px;
+  }
+
+  .footer-column a:hover,
+  .footer-mail:hover,
+  .footer-bottom a:hover {
+    color: #d4c8ff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-follow p {
+    margin: 0 0 14px;
+    color: #b8bed1;
+    font-size: 14px;
+  }
+
+  .footer-button {
+    display: block;
+    margin-bottom: 8px;
+    padding: 11px 14px;
+    border: 1px solid #64518e;
+    border-radius: 10px;
+    background: #232338;
+    color: #e7e1ff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .footer-button:hover {
+    border-color: #b5a1ff;
+    background: #302744;
+    color: #fff;
+  }
+
+  .footer-button--ghost {
+    background: transparent;
+  }
+
+  .footer-mail {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 18px 0 26px;
+    border-top: 1px solid #1d2130;
+    color: #7f879e;
+    font-size: 13px;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom a {
+    color: #a5abc1;
+  }
+
+  @media (max-width: 860px) {
+    .footer-main {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .footer-follow {
+      grid-column: 1 / -1;
+    }
+
+    .footer-button {
+      display: inline-block;
+      min-width: 200px;
+      margin-right: 8px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-main {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 36px;
+    }
+
+    .footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

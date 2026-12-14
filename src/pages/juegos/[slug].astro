@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import GameFacts from '../../components/GameFacts.astro';
+import { withBase } from '../../lib/paths';
+import { getGameGroups } from '../../lib/taxonomy.js';
+import { platformPath } from '../../lib/platforms.js';
+import { buildCollection, buildBreadcrumb, graph } from '../../lib/jsonld.js';
+
+export async function getStaticPaths() {
+  const [reviews, previews] = await Promise.all([
+    getCollection('reviews', ({ data }) => !data.draft),
+    getCollection('previews', ({ data }) => !data.draft)
+  ]);
+  const games = getGameGroups([
+    ...reviews.map((entry) => ({ entry, type: 'reviews' })),
+    ...previews.map((entry) => ({ entry, type: 'previews' }))
+  ]);
+  return games.map((game) => ({ params: { slug: game.slug }, props: { name: game.name } }));
+}
+
+const { name } = Astro.props;
+const [reviews, previews] = await Promise.all([
+  getCollection('reviews', ({ data }) => !data.draft),
+  getCollection('previews', ({ data }) => !data.draft)
+]);
+const games = getGameGroups([
+  ...reviews.map((entry) => ({ entry, type: 'reviews' })),
+  ...previews.map((entry) => ({ entry, type: 'previews' }))
+]);
+const slug = Astro.params.slug;
+const game = games.find((candidate) => candidate.slug === slug);
+if (!game) return Astro.redirect('/juegos/');
+
+const platforms = [...new Set(game.items.flatMap(({ entry }) => entry.data.platforms ?? []))];
+const factsSource = game.items.find(({ type }) => type === 'reviews') ?? game.items[0];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonld = graph(
+  buildCollection({
+    name: game.name,
+    description: `Reviews y previews de ${game.name} en NexoX.`,
+    url,
+    site: Astro.site,
+    items: game.items.map(({ entry, type }) => ({ path: `/${type}/${entry.id}/`, name: entry.data.title }))
+  }),
+  buildBreadcrumb(
+    [
+      { name: 'Inicio', path: '/' },
+      { name: 'Juegos', path: '/juegos/' },
+      { name: game.name, path: Astro.url.pathname }
+    ],
+    Astro.site
+  )
+);
+const reviewsCount = game.items.filter(({ type }) => type === 'reviews').length;
+const previewsCount = game.items.filter(({ type }) => type === 'previews').length;
+---
+
+<Layout
+  title={`${game.name} — Reviews y previews`}
+  description={`Todo lo publicado sobre ${game.name} en NexoX: ${reviewsCount} ${reviewsCount === 1 ? 'review' : 'reviews'} y ${previewsCount} ${previewsCount === 1 ? 'preview' : 'previews'}.`}
+  jsonld={jsonld}
+  image={game.items[0]?.entry.data.image}
+  imageAlt={game.items[0]?.entry.data.imageAlt}
+>
+  <a class="back" href={withBase('/juegos/')}>← Todos los juegos</a>
+  <section class="game-hero" aria-labelledby="game-title">
+    <span class="eyebrow">Juego</span>
+    <h1 id="game-title">{game.name}</h1>
+    <p class="lead">
+      {reviewsCount} {reviewsCount === 1 ? 'review' : 'reviews'} · {previewsCount} {previewsCount === 1 ? 'preview' : 'previews'} publicadas.
+    </p>
+    {platforms.length > 0 && (
+      <div class="tags" aria-label="Plataformas">
+        {platforms.map((platform) => (
+          <a class="tag" rel="tag" href={withBase(platformPath(platform))}>{platform}</a>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <GameFacts data={factsSource.entry.data} />
+
+  <section aria-labelledby="game-content">
+    <h2 id="game-content">Todo sobre {game.name}</h2>
+    <div class="grid">
+      {game.items.map(({ entry, type }) => (
+        <ArticleCard entry={entry} type={type} />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .game-hero {
+    padding-bottom: 10px;
+  }
+
+  .game-hero h1 {
+    margin-top: 8px;
+  }
+</style>

@@ -22,7 +22,17 @@ collections:
     slug: '{{slug}}'
     fields:
       - &gameTitle { label: Título, name: title, widget: string }
-      - &gameDate { label: Fecha, name: date, widget: datetime }
+      - &gameName
+        label: Juego
+        name: game
+        widget: string
+        required: false
+        hint: 'Opcional. Nombre del juego para agrupar sus reviews y previews en la página de juego. Si lo dejas vacío se deduce del título: se toma lo anterior a los dos puntos.'
+      - &gameDate
+        label: Fecha y hora de publicación
+        name: date
+        widget: datetime
+        hint: 'Fecha y hora del artículo. Se usa en el listado, el RSS y los datos estructurados. Decap no publica por sí sola: el artículo aparece cuando está guardado sin borrador y la web se vuelve a generar.'
       - &gameFeatured
         label: Destacar en portada
         name: featured
@@ -142,6 +152,7 @@ collections:
     preview_path: 'previews/{{slug}}/'
     fields:
       - *gameTitle
+      - *gameName
       - *gameDate
       - *gameFeatured
       - *gameDescription
@@ -177,7 +188,7 @@ collections:
     fields:
       - { label: Título, name: title, widget: string }
       - { label: Resumen, name: description, widget: text }
-      - { label: Fecha de publicación, name: date, widget: datetime }
+      - { label: Fecha de publicación, name: date, widget: datetime, hint: 'Fecha y hora del artículo. Se usa en el listado, el RSS y los datos estructurados. Decap no publica por sí sola: la noticia aparece cuando está guardada sin borrador y la web se vuelve a generar.' }
       - *gameFeatured
       - { label: Imagen de portada, name: image, widget: image, required: false }
       - { label: Texto alternativo de la imagen, name: imageAlt, widget: string, required: false }

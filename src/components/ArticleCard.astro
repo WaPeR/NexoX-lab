@@ -1,0 +1,169 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../lib/paths';
+import { contentPath, getContentType } from '../lib/content-types.js';
+import { platformPath } from '../lib/platforms.js';
+import { readingTimeLabel } from '../lib/reading-time.js';
+
+type ContentType = 'reviews' | 'noticias' | 'previews';
+type Entry = CollectionEntry<'reviews'> | CollectionEntry<'news'> | CollectionEntry<'previews'>;
+
+interface Props {
+  entry: Entry;
+  type: ContentType;
+  eager?: boolean;
+  compact?: boolean;
+}
+
+const { entry, type, eager = false, compact = false } = Astro.props;
+const { id, data } = entry;
+const section = getContentType(type);
+const href = withBase(contentPath(type, id));
+const dateLabel = data.date.toLocaleDateString('es-ES', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+const source = 'sourceName' in data ? data.sourceName?.trim() : '';
+const platforms = (data.platforms ?? []).slice(0, 3);
+const reading = readingTimeLabel(entry.body);
+---
+
+<article class={`card card--${type}${compact ? ' card--compact' : ''}`}>
+  {data.image ? (
+    <img
+      class="card-image"
+      src={withBase(data.image)}
+      alt={data.imageAlt?.trim() || ''}
+      width="1600"
+      height="900"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding="async"
+    />
+  ) : (
+    <div class="placeholder" aria-hidden="true">NX</div>
+  )}
+  <div class="card-content">
+    <span class="eyebrow">{section.singular}</span>
+    <p class="meta">
+      <time datetime={data.date.toISOString()}>{dateLabel}</time>
+      {source ? ` · ${source}` : ''}
+      <span aria-hidden="true"> · </span>{reading}
+    </p>
+    <h3><a class="card-link" href={href}>{data.title}</a></h3>
+    <p class="card-description">{data.description}</p>
+    {platforms.length > 0 && (
+      <p class="card-platforms" aria-label="Plataformas">
+        {platforms.map((platform) => (
+          <a class="tag" rel="tag" href={withBase(platformPath(platform))}>{platform}</a>
+        ))}
+      </p>
+    )}
+    <span class="eyebrow card-read">{section.readLabel} →</span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #292d40;
+    background: #131722;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent, #a68aff);
+    transform: translateY(-2px);
+  }
+
+  .card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #1b2030;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+  }
+
+  .card-content .eyebrow {
+    color: var(--accent, #b5a1ff);
+  }
+
+  .card h3 {
+    margin: 10px 0 12px;
+    font-size: clamp(21px, 2.4vw, 25px);
+    line-height: 1.15;
+  }
+
+  .card-link {
+    color: inherit;
+  }
+
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .card-link:focus-visible {
+    outline: none;
+  }
+
+  .card-link:focus-visible::after {
+    outline: 3px solid var(--accent, #b5a1ff);
+    outline-offset: 2px;
+  }
+
+  .card-description {
+    margin: 0 0 14px;
+    color: #b8bed1;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .card-platforms {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 16px;
+  }
+
+  .card-read {
+    margin-top: auto;
+    padding-top: 4px;
+    color: var(--accent, #b5a1ff) !important;
+  }
+
+  .card--compact .card-content {
+    padding: 18px;
+  }
+
+  .card--compact h3 {
+    font-size: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>

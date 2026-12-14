@@ -30,10 +30,10 @@ test('Todo incluye ambos tipos pero nunca borradores', () => {
   assert.equal(filterSearchEntries(entries).length, 3);
   assert.equal(filterSearchEntries(entries, '', '', 'valor-no-valido').length, 3);
 });
-test('pagina a seis resultados y limita páginas inválidas', () => {
-  const many = Array.from({ length: 13 }, (_, id) => ({ ...entries[0], id }));
-  assert.equal(getSearchState(many, 1).items.length, 6);
-  assert.equal(getSearchState(many, 2).items[0].id, 6);
+test('pagina a doce resultados y limita páginas inválidas', () => {
+  const many = Array.from({ length: 25 }, (_, id) => ({ ...entries[0], id }));
+  assert.equal(getSearchState(many, 1).items.length, 12);
+  assert.equal(getSearchState(many, 2).items[0].id, 12);
   assert.equal(getSearchState(many, 99).page, 3);
   assert.equal(getSearchState(many, -1).page, 1);
   assert.equal(getSearchState(many, NaN).page, 1);

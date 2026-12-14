@@ -1,0 +1,26 @@
+---
+import { withBase } from '../lib/paths';
+import { AUTHOR_NAME, AUTHOR_URL } from '../lib/jsonld.js';
+
+interface Props {
+  date: Date;
+  readingTime: string;
+  author?: string;
+}
+
+const { date, readingTime, author = AUTHOR_NAME } = Astro.props;
+const dateLabel = date.toLocaleDateString('es-ES', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+---
+
+<p class="meta article-byline">
+  <span>Por <a class="byline-author" href={withBase(AUTHOR_URL)}>{author}</a></span>
+  <span aria-hidden="true">·</span>
+  <time datetime={date.toISOString()}>{dateLabel}</time>
+  <span aria-hidden="true">·</span>
+  <span>{readingTime}</span>
+</p>
