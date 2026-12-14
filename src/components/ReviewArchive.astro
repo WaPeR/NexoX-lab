@@ -115,7 +115,6 @@ const jsonld = graph(buildWebsite(Astro.site));
           {feed.total > 0 ? ` · Página ${page} de ${feed.totalPages}` : ''}
         </p>
       </div>
-      <a class="latest-search" href={withBase('/buscar/')}>Buscar en NexoX →</a>
     </header>
     <div class="grid">
       {items.map(({ entry, type }) => (
@@ -253,17 +252,6 @@ const jsonld = graph(buildWebsite(Astro.site));
 
   .latest-head .meta {
     margin: 0;
-  }
-
-  .latest-search {
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .latest-search:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
   }
 
   @media (max-width: 820px) {
