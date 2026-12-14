@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T08:56:14.252Z",
+  "updatedAt": "2026-12-14T10:27:27.876Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -74,7 +74,8 @@
     "https://www.tomshardware.com/pc-components/cpus/hp-confirms-next-gen-amd-zen-6-mobile-processors-will-arrive-by-summer-next-year-elitebook-x-g3-launches-with-amd-and-intel-nova-lake-in-2027",
     "https://www.tomshardware.com/pc-components/dram/huawei-to-detail-new-64-channel-4-096-bit-custom-hbm-at-trade-show-5-layer-hybrid-bonded-design-doubles-hbm4-width-to-bypass-chinas-process-limits",
     "https://www.tomshardware.com/tech-industry/cyber-security/ai-hacking-agents-burn-hours-playing-tetris-pong-and-frogger-traps-during-aws-cyberattacks-giving-defenders-time-to-respond-fake-admin-keys-slow-attacks-2-5x-and-cut-success-by-21-percent",
-    "https://www.videogameschronicle.com/news/sony-gives-game-publishers-their-final-deadline-date-for-ordering-new-playstation-game-discs/"
+    "https://www.videogameschronicle.com/news/sony-gives-game-publishers-their-final-deadline-date-for-ordering-new-playstation-game-discs/",
+    "https://www.videogameschronicle.com/news/xbox-says-players-are-being-incorrectly-suspended-after-earning-gta-6-achievement-with-swearing-in-its-title/"
   ],
   "processedTitles": [
     "Ananta llegará a PS5 el 15 de enero y será exclusivo de consola durante seis meses",
@@ -166,6 +167,7 @@
     "Vindictus: Defying Fate recuerda a Stellar Blade en su sistema de combate",
     "Paradox desarrolla Afterworld, un juego postapocalíptico sin juicios",
     "Metroid Ravenous entra en el top 5 de juegos más esperados",
-    "Microsoft rectifica tras errores en la moderación de Xbox"
+    "Microsoft rectifica tras errores en la moderación de Xbox",
+    "Xbox corrige suspensión de cuentas por logro de GTA 6"
   ]
 }
