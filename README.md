@@ -38,10 +38,11 @@ El flujo Generar noticias lee el feed de GameBeeper, elige noticias nuevas y cre
 - Despliegue: los commits que crea el workflow usan `GITHUB_TOKEN`, y GitHub no lanza `on: push` para ellos. Por eso `Publicar NexoX` también escucha `workflow_run` de Generar noticias y despliega al terminar.
 - Proveedor de IA: Cloudflare Workers AI, con el modelo @cf/meta/llama-3.3-70b-instruct-fp8-fast por defecto.
 - Idioma: todo se redacta en español de España, incluidos titular y resumen. Solo se mantienen en su idioma original los nombres propios de juegos, empresas, plataformas y productos.
-- Criterios: sin duplicados, variedad de fuentes y categorías, descarte de devlogs, guías, ofertas, regalos, encuestas, cotilleos, gadgets, memorias HBM, investigación sobre IA, ciberseguridad, eSports y contenido no gaming (bolsa, demandas, cómics o adaptaciones), y solo hechos presentes en el artículo original o en el extracto.
+- Criterios: descarta duplicados por URL y titulares casi idénticos, y exige variedad de fuentes y categorías. Quedan fuera devlogs, guías, ofertas, regalos, encuestas, cotilleos, gadgets, memorias HBM, investigación sobre IA, ciberseguridad, eSports y contenido no gaming (bolsa, demandas, cómics o adaptaciones). Solo se usan hechos presentes en el artículo original o en el extracto.
+- Duplicados del mismo suceso: si una pieza comparte suficientes términos de título y resumen con otra publicada en las últimas 48 horas, aunque venga de otro medio y con otro titular, se guarda como borrador y se registra un aviso en la ejecución.
 - Calidad: descarga el artículo original para extraer datos concretos; si la web no lo permite, usa el extracto. Exige cuatro párrafos y entre 1.100 y 1.500 caracteres, titulares de 60 a 85 caracteres (mínimo 50, máximo 100) y resúmenes de 120 a 170 (mínimo 100, máximo 220), rechaza titulares genéricos, frases cortadas y elimina frases de relleno.
 - Atribución: la caja de fuente de la ficha se rellena con sourceName y sourceUrl; el cuerpo no repite el enlace.
-- Registro: scripts/processed-news.json guarda las URLs y los títulos ya tratados para no repetirlos. scripts/last-run.json resume la última ejecución (creados y candidatas omitidas con su motivo).
+- Registro: scripts/processed-news.json guarda las URLs y los títulos ya tratados para no repetirlos. scripts/last-run.json resume la última ejecución (creados, duplicados y candidatas omitidas con su motivo).
 
 ### Configuración
 

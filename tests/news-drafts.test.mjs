@@ -4,8 +4,10 @@ import {
   detectPlatforms,
   extractArticleText,
   extractJson,
+  findSameStory,
   isFresh,
   isNearDuplicate,
+  isSameStory,
   parseFrontmatter,
   recoverArticle,
   renderDraft,
@@ -382,4 +384,56 @@ test('el frontmatter generado se puede volver a leer', () => {
   const parsed = parseFrontmatter(markdown);
   assert.equal(parsed.title, 'Título "especial" con ñ');
   assert.equal(parsed.sourceUrl, 'https://example.com/a?b=1');
+});
+
+test('parseFrontmatter devuelve descripción, fecha y estado', () => {
+  const markdown = [
+    '---',
+    'title: "Titulo de prueba"',
+    'description: "Una descripcion breve."',
+    'date: 2026-12-09T00:00:00.000Z',
+    'draft: true',
+    '---',
+    '',
+    'Cuerpo.'
+  ].join('\n');
+  const parsed = parseFrontmatter(markdown);
+  assert.equal(parsed.description, 'Una descripcion breve.');
+  assert.equal(parsed.date, '2026-12-09T00:00:00.000Z');
+  assert.equal(parsed.draft, true);
+});
+
+test('detecta la misma noticia contada por dos medios distintos', () => {
+  const first = {
+    title: 'Microsoft rectifica tras errores en la moderación de Xbox',
+    description:
+      'La empresa admitió que su herramienta de moderación automatizada erró al sancionar a jugadores de GTA 6 por un logro con lenguaje soez, tras ser reportados por trolls',
+    date: '2026-12-14T07:25:26.000Z'
+  };
+  const second = {
+    title: 'Xbox corrige suspensión de cuentas por logro de GTA 6',
+    description:
+      'Xbox ha reconocido que algunos jugadores han sido suspendidos injustamente por profanidad al desbloquear un logro en GTA 6, que ha sido reportado por otros jugadores',
+    date: '2026-12-14T10:02:14.000Z'
+  };
+  assert.equal(isSameStory(first, second), true);
+  assert.equal(findSameStory(second, [first])?.title, first.title);
+  assert.equal(findSameStory({ ...second, date: '2026-12-18T10:02:14.000Z' }, [first]), null);
+});
+
+test('no confunde dos noticias diferentes de GTA 6', () => {
+  const awards = {
+    title: 'GTA 6 se corona como el gran ganador de The Game Awards',
+    description:
+      'El juego de Rockstar ha ganado el premio a mejor juego del año y otros galardones en la gala.',
+    date: '2026-12-11T15:09:20.000Z'
+  };
+  const music = {
+    title: 'Justice crea más música para GTA VI que en toda su discografía',
+    description:
+      'El dúo francés ha compuesto la banda sonora del juego con más de dos años de trabajo.',
+    date: '2026-12-13T21:49:00.000+01:00'
+  };
+  assert.equal(isSameStory(awards, music), false);
+  assert.equal(findSameStory(music, [awards]), null);
 });

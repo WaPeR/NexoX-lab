@@ -158,6 +158,44 @@ export function isNearDuplicate(title, others, threshold = DUPLICATE_THRESHOLD) 
   return false;
 }
 
+// Misma historia contada por dos medios distintos: los titulares pueden no
+// parecerse, pero el título y el resumen comparten suficientes términos.
+const STORY_MIN_SHARED = 5;
+const STORY_THRESHOLD = 0.3;
+const STORY_MIN_LONG_TOKEN = 6;
+
+export function storyTokens(title, description = '') {
+  return titleTokens(`${title} ${description}`);
+}
+
+export function isSameStory(a, b) {
+  const left = storyTokens(a?.title ?? '', a?.description ?? '');
+  const right = storyTokens(b?.title ?? '', b?.description ?? '');
+  if (left.size === 0 || right.size === 0) return false;
+  const shared = [...left].filter((token) => right.has(token));
+  if (shared.length < STORY_MIN_SHARED) return false;
+  if (!shared.some((token) => token.length >= STORY_MIN_LONG_TOKEN)) return false;
+  return shared.length / Math.min(left.size, right.size) >= STORY_THRESHOLD;
+}
+
+/**
+ * Busca una noticia reciente sobre el mismo suceso. La ventana se mide contra
+ * la fecha de la candidata, no contra el momento de la ejecución.
+ */
+export function findSameStory(candidate, recent, windowHours = 48) {
+  const time = Date.parse(candidate?.date ?? '');
+  const maxDistance = windowHours * 60 * 60 * 1000;
+  for (const other of recent ?? []) {
+    if (candidate?.slug && other.slug === candidate.slug) continue;
+    const otherTime = Date.parse(other?.date ?? '');
+    if (Number.isFinite(time) && Number.isFinite(otherTime) && Math.abs(time - otherTime) > maxDistance) {
+      continue;
+    }
+    if (isSameStory(candidate, other)) return other;
+  }
+  return null;
+}
+
 export function detectPlatforms(text) {
   const haystack = String(text ?? '');
   const found = [];
@@ -435,5 +473,11 @@ export function parseFrontmatter(content) {
     return value;
   };
 
-  return { title: parseScalar(fields.title), sourceUrl: parseScalar(fields.sourceUrl) };
+  return {
+    title: parseScalar(fields.title),
+    description: parseScalar(fields.description),
+    date: parseScalar(fields.date),
+    draft: parseScalar(fields.draft) === 'true',
+    sourceUrl: parseScalar(fields.sourceUrl)
+  };
 }

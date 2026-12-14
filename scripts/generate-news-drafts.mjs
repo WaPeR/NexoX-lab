@@ -6,6 +6,7 @@ import {
   detectPlatforms,
   extractArticleText,
   extractJson,
+  findSameStory,
   isFresh,
   isNearDuplicate,
   parseFrontmatter,
@@ -139,7 +140,8 @@ async function loadProcessedState() {
   const state = {
     version: 2,
     processedUrls: new Set(),
-    processedTitles: []
+    processedTitles: [],
+    recentStories: []
   };
 
   if (existsSync(PROCESSED_FILE)) {
@@ -159,11 +161,15 @@ async function loadProcessedState() {
     const entries = await readdir(NEWS_DIR, { withFileTypes: true });
     for (const entry of entries) {
       if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
-      existingSlugs.add(entry.name.replace(/\.md$/i, ''));
+      const slug = entry.name.replace(/\.md$/i, '');
+      existingSlugs.add(slug);
       const content = await readFile(path.join(NEWS_DIR, entry.name), 'utf8');
-      const { title, sourceUrl } = parseFrontmatter(content);
+      const { title, description, date, draft, sourceUrl } = parseFrontmatter(content);
       if (sourceUrl) state.processedUrls.add(sourceUrl);
       if (title && !state.processedTitles.includes(title)) state.processedTitles.push(title);
+      if (title) {
+        state.recentStories.push({ slug, title, description, date, draft });
+      }
     }
   }
 
@@ -378,6 +384,7 @@ async function main() {
 
   const created = [];
   const failures = [];
+  const duplicates = [];
 
   for (const item of candidates) {
     if (created.length >= MAX_DRAFTS) break;
@@ -405,6 +412,13 @@ async function main() {
         throw new Error('Titular duplicado tras la traducción');
       }
 
+      const articleDate = new Date(item.publishedAt).toISOString();
+      const duplicate = findSameStory(
+        { title: article.title, description: article.description, date: articleDate },
+        state.recentStories
+      );
+      const draft = !PUBLISH || Boolean(duplicate);
+
       const slug = uniqueSlug(slugify(article.title), state.existingSlugs);
       const platforms = detectPlatforms(
         `${originalTitle} ${cleanText(item.summary)} ${cleanText(item.category)} ${articleText}`
@@ -413,13 +427,13 @@ async function main() {
       const markdown = renderDraft({
         title: article.title,
         description: article.description,
-        date: new Date(item.publishedAt).toISOString(),
+        date: articleDate,
         image: pickImage(item),
         platforms,
         sourceName,
         sourceUrl,
         body,
-        draft: !PUBLISH
+        draft
       });
 
       await writeFile(path.join(NEWS_DIR, `${slug}.md`), markdown, 'utf8');
@@ -427,8 +441,22 @@ async function main() {
       state.existingSlugs.add(slug);
       state.processedUrls.add(sourceUrl);
       state.processedTitles.push(article.title);
+      state.recentStories.push({ slug, title: article.title, description: article.description, date: articleDate, draft });
       created.push(slug);
-      console.log(`${PUBLISH ? 'Publicada' : 'Creado'}: ${slug}`);
+
+      if (duplicate) {
+        const warning = `Posible duplicado de «${duplicate.title}» (${duplicate.slug}). Se guarda como borrador.`;
+        console.warn(warning);
+        console.log(`::warning title=Noticia posiblemente duplicada::${warning}`);
+        duplicates.push({
+          slug,
+          title: article.title,
+          similarTo: duplicate.title,
+          similarToSlug: duplicate.slug
+        });
+      }
+
+      console.log(`${draft ? 'Creado (borrador)' : 'Publicada'}: ${slug}`);
 
       if (created.length < MAX_DRAFTS && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS);
     } catch (error) {
@@ -444,6 +472,7 @@ async function main() {
     feedArticles: articles.length,
     candidates: candidates.length,
     created,
+    duplicates,
     failures: failures.map((failure) => ({ title: failure.title, error: failure.error }))
   };
   await writeFile(LAST_RUN_FILE, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
@@ -455,6 +484,9 @@ async function main() {
   console.log(`Borradores creados: ${created.length}`);
   if (failures.length > 0) {
     console.log(`Candidatas omitidas: ${failures.length}`);
+  }
+  if (duplicates.length > 0) {
+    console.log(`Guardadas como borrador por posible duplicado: ${duplicates.length}`);
   }
   if (created.length === 0 && failures.length === 0) {
     console.log('No hay noticias nuevas que cumplan los criterios.');
