@@ -1,15 +1,17 @@
 ---
-title: "Microsoft rectifica tras errores en la moderación de Xbox"
-description: "La empresa admitió que su herramienta de moderación automatizada erró al sancionar a jugadores de GTA 6 por un logro con lenguaje soez, tras ser reportados por trolls"
+title: Microsoft rectifica tras errores en la moderación de Xbox
+description: La empresa admitió que su herramienta de moderación automatizada
+  erró al sancionar a jugadores de GTA 6 por un logro con lenguaje soez, tras
+  ser reportados por trolls
 date: 2026-12-14T07:25:26.000Z
 featured: false
-image: "https://assets-prd.ignimgs.com/2023/12/07/gta6-trailer-4k-00-00-38-29-still001-1701962524689.png"
+image: https://assets-prd.ignimgs.com/2023/12/07/gta6-trailer-4k-00-00-38-29-still001-1701962524689.png
 imageAlt: ""
 platforms: []
-sourceName: "IGN"
-sourceUrl: "https://www.ign.com/articles/microsoft-issues-statement-after-ai-moderation-incorrectly-banned-xbox-users-for-unlocking-profanity-riddled-gta-6-achievement"
+sourceName: IGN
+sourceUrl: https://www.ign.com/articles/microsoft-issues-statement-after-ai-moderation-incorrectly-banned-xbox-users-for-unlocking-profanity-riddled-gta-6-achievement
 youtube: ""
-draft: false
+draft: true
 ---
 
 Microsoft ha admitido que sus herramientas de moderación automatizadas cometieron un error al sancionar a jugadores de Xbox que desbloquearon un logro en GTA 6 que contenía lenguaje soez. Esto ocurrió después de que trolls buscaran perfiles públicos para reportar a los jugadores.
