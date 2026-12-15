@@ -8,6 +8,7 @@ import {
   hasSponsoredMarker,
   isBlockedCommercialTopic,
   isFresh,
+  isGameRequirements,
   isHardwareException,
   isNearDuplicate,
   isPromotionalContent,
@@ -503,6 +504,7 @@ test('bloquea hardware y periféricos de PC aunque no sean una oferta', () => {
   );
   assert.equal(commercialBlocked('Los mejores monitores 4K para jugar en PC'), true);
   assert.equal(commercialBlocked('Baseus Spacemate RD1 Plus 14-port USB-C dock review'), true);
+  assert.equal(commercialBlocked('This gaming PC requires a 1000W power supply'), true);
 });
 
 test('permite las dos excepciones de hardware relevante', () => {
@@ -547,4 +549,24 @@ test('no bloquea noticias de videojuegos que mencionan hardware de pasada', () =
     ),
     false
   );
+  assert.equal(
+    commercialBlocked(
+      'Final Fantasy VII: Revelation wants a whopping 250GB of SSD space',
+      'The game demands a fast SSD and plenty of memory when these companies are making RAM so expensive.'
+    ),
+    false
+  );
+  assert.equal(
+    commercialBlocked('El próximo RPG de Bethesda necesitará 32 GB de RAM y una RTX 4070'),
+    false
+  );
+  assert.equal(
+    commercialBlocked('System requirements for Monster Hunter Wilds: 32 GB de RAM y SSD'),
+    false
+  );
+});
+
+test('detecta los requisitos de un juego sin confundirlos con hardware', () => {
+  assert.equal(isGameRequirements('Requisitos de PC de GTA 6: 16 GB de RAM y 150 GB de SSD'), true);
+  assert.equal(isGameRequirements('Samsung 990 Pro SSD review'), false);
 });

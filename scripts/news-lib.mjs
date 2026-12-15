@@ -240,12 +240,23 @@ const PC_HARDWARE_TOPIC =
 const GPU_VENDOR = /\b(nvidia|amd|intel|geforce|radeon|arc)\b/i;
 const GPU_PRODUCT = /\b(gpus?|graphics cards?|tarjetas? gr[aá]ficas?|geforce|radeon|arc)\b/i;
 const GPU_ANNOUNCEMENT =
-  /\b(announc(e|es|ed|ing)|unveil(s|ed|ing)?|presenta(n|do)?|present[oó]|lanza(n|do)?|lanz[oó]|launch(es|ed|ing)?|reveal(s|ed|ing)?|introduc(e|es|ed|ing)|deb[uú]t(s|ed)?|anuncia(n|do)?|anunci[oó])\b/i;
+  /\b(announc(e|es|ed|ing)|unveil(s|ed|ing)?|presenta(n|do)?|present[oó]|lanza(n|do)?|lanz[oó]|launch(es|ed|ing)?|reveal(s|ed|ing)?|introduc(e|es|ed|ing)|deb[uú]t(s|ed)?|anuncia(n|do)?|anunci[oó])(?!\w)/i;
 
 const RAM_TERM = /\b(ram|memorias? (ram|ddr[45])|ddr[45]|memory)\b/i;
 const PRICE_TERM = /\b(precios?|price(s)?|coste(s)?|cost(s)?)\b/i;
 const PRICE_FALL =
   /\b(caen|caer|cae|bajan|baja|desploman|desploma|se hunden|drop(s|ped|ping)?|fall(s|ing)?|fell|plunge(s|d|ing)?|collapse(s|d|ing)?|slump(s|ed|ing)?|crash(es|ed|ing)?)\b/i;
+
+// Requisitos de un juego: aunque mencionen SSD, RAM o GPU, son noticia del
+// juego y no hardware de compra.
+const REQUIREMENTS_TERM =
+  /\b(system requirements?|pc requirements?|minimum requirements?|recommended requirements?|requisitos( de sistema)?|especificaciones( t[eé]cnicas)?|specs)\b/i;
+
+const REQUIREMENT_VERB =
+  /\b(requires?|required|needs?|demands?|wants?|asks? for|pide|piden|necesita|necesitan|necesitar[aá]n?|requiere|requieren|exige|exigen)(?!\w)/i;
+
+const REQUIREMENT_AMOUNT = /\b(\d+\s*(gb|tb)|ram|vram|memoria)\b/i;
+const REQUIREMENT_GPU = /\b(rtx|gtx|radeon|geforce)\s*\d{3,4}\b/i;
 
 export function hasSponsoredMarker(text) {
   return SPONSORED_MARKER.test(String(text ?? ''));
@@ -257,6 +268,13 @@ export function isPromotionalContent(text) {
 
 export function isPcHardwareTopic(text) {
   return PC_HARDWARE_TOPIC.test(String(text ?? ''));
+}
+
+export function isGameRequirements(text) {
+  const haystack = String(text ?? '');
+  if (REQUIREMENTS_TERM.test(haystack)) return true;
+  if (!REQUIREMENT_VERB.test(haystack)) return false;
+  return REQUIREMENT_AMOUNT.test(haystack) || REQUIREMENT_GPU.test(haystack);
 }
 
 export function isHardwareException(text) {
@@ -271,9 +289,10 @@ export function isHardwareException(text) {
 export function isBlockedCommercialTopic({ title = '', summary = '', link = '' } = {}) {
   const meta = `${title} ${summary} ${link}`;
   if (hasSponsoredMarker(meta) || isPromotionalContent(meta)) return true;
-  // El hardware se detecta en el titular: los resúmenes de noticias de juegos
-  // mencionan CPU, GPU o SSD de pasada y no deben bloquear la pieza.
-  return isPcHardwareTopic(title) && !isHardwareException(meta);
+  // El hardware y los requisitos se detectan en el titular: los resúmenes de
+  // noticias de juegos mencionan CPU, GPU o SSD de pasada y no deben bloquear.
+  if (!isPcHardwareTopic(title)) return false;
+  return !isHardwareException(meta) && !isGameRequirements(title);
 }
 
 export function sanitizeJsonControlChars(text) {
