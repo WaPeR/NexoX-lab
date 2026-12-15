@@ -1,17 +1,25 @@
 {
-  "at": "2026-12-15T18:26:54.891Z",
+  "at": "2026-12-15T19:57:52.457Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 390,
+  "feedArticles": 389,
   "candidates": 8,
   "created": [
-    "ubisoft-incorpora-al-exjefe-de-total-war-para-supervisar-rayman-y-prince-of-pers"
+    "gigabyte-presenta-las-mejores-placas-base-para-empezar-2027"
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "Aliens: Fireteam Elite 2 for Switch 2 launches March 9, 2027 alongside physical editions",
-      "error": "Cuerpo con menos de 4 párrafos"
+      "title": "Roblox Is Forcing Ads Into Mobile Games And Devs Are Furious: ‘I Don’t Want This Crap’",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Talking Point: Which Xbox Games Deserved More Love In 2026?",
+      "error": "Cuerpo demasiado corto"
+    },
+    {
+      "title": "Demon Slayer Crew McDonald’s Toys Revealed",
+      "error": "Titular demasiado genérico"
     }
   ]
 }
