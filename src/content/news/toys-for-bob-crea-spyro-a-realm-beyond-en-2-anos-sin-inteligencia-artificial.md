@@ -1,19 +1,20 @@
 ---
 title: "Toys for Bob crea Spyro: A Realm Beyond en 2 años sin inteligencia artificial"
-description: "El estudio desarrolla el juego para su lanzamiento el 2 de abril, destacando la importancia de la experiencia y la colaboración del equipo"
+description: El estudio desarrolla el juego para su lanzamiento el 2 de abril,
+  destacando la importancia de la experiencia y la colaboración del equipo
 date: 2026-12-15T12:51:24.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/spyro.webp
 imageAlt: ""
 platforms:
-  - "PC"
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/games/action/spyro-a-realm-beyond-was-made-in-2-years-without-generative-ai-we-move-like-a-speedboat/"
+  - PC
+sourceName: PC Gamer
+sourceUrl: https://www.pcgamer.com/games/action/spyro-a-realm-beyond-was-made-in-2-years-without-generative-ai-we-move-like-a-speedboat/
 youtube: ""
 draft: false
 ---
 
-Generally, la creación de un juego como Spyro: A Realm Beyond requiere varios años de desarrollo. Sin embargo, el estudio Toys for Bob ha logrado crear este juego en solo 2 años, lo que es un logro notable en la industria de los videojuegos.
+Generalmente, la creación de un juego como Spyro: A Realm Beyond requiere varios años de desarrollo. Sin embargo, el estudio Toys for Bob ha logrado crear este juego en solo 2 años, lo que es un logro notable en la industria de los videojuegos.
 
 En una entrevista, el jefe del estudio, Paul Yan, explicó que la eficiencia del equipo se debe a la comprensión mutua entre los diseñadores y la experiencia acumulada a lo largo de los años. El equipo ha trabajado juntos durante mucho tiempo, lo que les permite anticipar y sincronizar sus gustos y preferencias.
 
