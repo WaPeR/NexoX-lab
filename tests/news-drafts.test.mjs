@@ -159,6 +159,35 @@ test('validateArticle rechaza frases cortadas a mitad', () => {
   );
 });
 
+test('validateArticle rechaza párrafos que empiezan a media frase', () => {
+  const body = [
+    'y Kuwagata Ver., según han anunciado el editor Imagineer y el desarrollador SUCCESS Corporation. Cada versión tiene un precio de 5.478 yenes.',
+    `El recopilatorio reúne ocho juegos clásicos de la serie. ${'x'.repeat(160)}`
+  ].join('\n\n');
+  assert.throws(
+    () =>
+      validateArticle({
+        title: 'Medabots Classics Plus ya está disponible para PC en Japón',
+        description: 'La versión para PC de Medabots Classics Plus sale en Japón por 5.478 yenes con ocho juegos y batallas en línea.',
+        body
+      }),
+    /cortado al inicio/
+  );
+});
+
+test('validateArticle no corta frases en abreviaturas como Ver.', () => {
+  const article = validateArticle({
+    title: 'Medabots Classics Plus ya está disponible para PC en Japón',
+    description: 'La versión para PC de Medabots Classics Plus sale en Japón por 5.478 yenes con ocho juegos y batallas en línea.',
+    body: [
+      'La versión para PC de Medabots Classics Plus ya está disponible en Japón en Kabuto Ver. y Kuwagata Ver., según han anunciado Imagineer y SUCCESS Corporation. Cada versión cuesta 5.478 yenes y llega a Steam.',
+      `El recopilatorio reúne ocho juegos clásicos de la serie. ${'x'.repeat(160)}`
+    ].join('\n\n')
+  });
+  assert.doesNotMatch(article.body, /Kuwagata/);
+  assert.match(article.body, /^Cada versión cuesta/);
+});
+
 test('validateArticle rechaza titulares genéricos de solo dos palabras', () => {
   assert.throws(
     () =>

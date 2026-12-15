@@ -319,6 +319,7 @@ async function requestArticle(item, articleText) {
         'La descripción debe tener una o dos frases y entre 120 y 170 caracteres (mínimo 100, máximo 220) con datos concretos (fecha, plataforma, cifra o estudio), no solo "novedades". ' +
         'Todo el texto debe estar en español de España, sin palabras ni frases en inglés salvo nombres propios. ' +
         'El "body" debe tener exactamente cuatro párrafos separados por una línea en blanco y entre 1.100 y 1.500 caracteres en total. ' +
+        'Cada párrafo debe empezar con mayúscula y una oración completa, nunca a media frase. ' +
         'Aprovecha todos los datos del artículo de origen y añade contexto o análisis sin inventar hechos. Prohibidas las frases de relleno.';
       if (attempt < 3) await sleep(1500 * attempt);
     }

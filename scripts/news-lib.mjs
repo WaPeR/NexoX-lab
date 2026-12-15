@@ -325,6 +325,13 @@ const VAGUE_TITLE = /\b(agrega contenido|añade contenido|trae consigo|novedades
 // suele ser señal de que el modelo se ha cortado a mitad de frase.
 const TRUNCATED_END = /\b(de|del|la|el|los|las|un|una|y|o|en|con|para|por|que)$/i;
 
+// Solo se corta en un final de oración real: el punto de una abreviatura
+// como «Ver.» seguido de minúscula no separa frases.
+const SENTENCE_SPLIT = /(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÜÑ0-9¿¡"«(])/;
+
+// Un párrafo no puede empezar a media frase (minúscula o signo de cierre).
+const TRUNCATED_START = /^[a-záéíóúüñ,;:)\]}]/;
+
 const TITLE_MIN = 50;
 const TITLE_MAX = 100;
 const DESCRIPTION_MIN = 100;
@@ -378,17 +385,17 @@ export function validateArticle(
     throw new Error('Titular y descripción idénticos');
   }
 
-  const cleanedBody = body
+  const cleanedParagraphs = body
     .split(/\n{2,}/)
     .map((paragraph) =>
       paragraph
-        .split(/(?<=[.!?])\s+/)
+        .split(SENTENCE_SPLIT)
         .filter((sentence) => !FILLER_SENTENCE.test(sentence))
         .join(' ')
         .trim()
     )
-    .filter(Boolean)
-    .join('\n\n');
+    .filter(Boolean);
+  const cleanedBody = cleanedParagraphs.join('\n\n');
 
   const paragraphCount = cleanedBody.split(/\n{2,}/).filter(Boolean).length;
   if (paragraphCount < minParagraphs) {
@@ -402,6 +409,9 @@ export function validateArticle(
   }
   if (cleanedBody.length > maxBody) {
     throw new Error(`Cuerpo demasiado largo (máximo ${maxBody} caracteres)`);
+  }
+  if (cleanedParagraphs.some((paragraph) => TRUNCATED_START.test(paragraph))) {
+    throw new Error('Cuerpo con un párrafo cortado al inicio');
   }
 
   return { title, description, body: cleanedBody };
