@@ -1,21 +1,17 @@
 {
-  "at": "2026-12-15T16:57:33.644Z",
+  "at": "2026-12-15T18:26:54.891Z",
   "requested": 1,
   "published": true,
   "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "tiny-harbor-llega-a-switch-y-switch-2-el-14-de-enero-de-2027"
+    "ubisoft-incorpora-al-exjefe-de-total-war-para-supervisar-rayman-y-prince-of-pers"
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "James Bond’s 2026 GOTY Contender Is Officially Playable on Amazon Prime",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Monster Jam Mania announced for PS5, Xbox Series, Switch 2, Switch, and PC",
-      "error": "Descripción demasiado corta o sin datos"
+      "title": "Aliens: Fireteam Elite 2 for Switch 2 launches March 9, 2027 alongside physical editions",
+      "error": "Cuerpo con menos de 4 párrafos"
     }
   ]
 }
