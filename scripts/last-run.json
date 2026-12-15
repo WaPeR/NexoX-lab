@@ -1,37 +1,12 @@
 {
-  "at": "2026-12-15T13:58:52.909Z",
+  "at": "2026-12-15T15:26:16.231Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 396,
+  "feedArticles": 398,
   "candidates": 8,
   "created": [
-    "toys-for-bob-crea-spyro-a-realm-beyond-en-2-anos-sin-inteligencia-artificial"
+    "whisk-un-plataformas-cooperativo-llega-el-18-de-febrero-de-2027"
   ],
   "duplicates": [],
-  "failures": [
-    {
-      "title": "10 Incredible Fantasy TV Shows That Are 10/10 Masterpieces",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Cast n Chill brings laid-back fishing to PS5 on December 21",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Bandai Namco Has Finally Joined Xbox Disc To Digital",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Review: Oh God, Why Did They Put Screens In These Turtle Beach Peripherals",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Rapidus bets on Nvidia-powered digital twins to accelerate production amid 2nm production delays — virtual fab simulations compress development cycles before volume production begins",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "World of Warcraft just got a new executive producer, and his first major change is to kill the disastrous eight week patch cadence",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    }
-  ]
+  "failures": []
 }
