@@ -220,6 +220,62 @@ export function isFresh(publishedAt, now, maxAgeDays) {
   return now - published <= maxAgeDays * 24 * 60 * 60 * 1000;
 }
 
+// El feed de GameBeeper marca `sponsored: true` en casi todas las entradas, así
+// que el filtro comercial se basa en el texto. Se descartan las piezas
+// patrocinadas, las promociones y el hardware o los periféricos de PC, salvo
+// dos excepciones: una caída fuerte del precio de la RAM o el anuncio de una
+// GPU nueva de NVIDIA, AMD o Intel.
+
+const SPONSORED_MARKER =
+  /\b(sponsored (content|post|article|feature|video|by)|advertorial|paid (post|content|partnership)|branded content|partner content|contenido patrocinado|contenido pagado|promoci[oó]n pagada|publicidad pagada|patrocinado por|contenido en colaboraci[oó]n con)\b/i;
+
+// Promociones y listas de compra disfrazadas de noticia.
+const PROMO_CONTENT =
+  /\b(these are the best|best .{0,50}(to buy|to start|for (gaming|work|school|college))|buying guide|gift guide|where to buy|we recommend|gu[ií]a de compra|d[oó]nde comprar|mejores .{0,50}(para comprar|para empezar)|promoci[oó]n(es)?|promos?)\b/i;
+
+// Componentes y periféricos de PC: no son noticia salvo las excepciones de abajo.
+const PC_HARDWARE_TOPIC =
+  /\b(motherboards?|placas? base|keyboards?|teclados?|(gaming|wireless|computer|optical|usb) mouse|mouse (review|gaming|wireless|pad|dpi|sensor)|(gaming|wireless|computer|optical|usb) mice|mousepads?|rat[oó]n(es)?|headsets?|auriculares|monitors?|monitores?|webcams?|c[aá]maras? web|gaming chairs?|sillas? gamer|pc cases?|cajas? de (pc|ordenador)|ssds?|hdds?|\bram\b|memorias? (ram|ddr[45])|gpus?|graphics cards?|tarjetas? gr[aá]ficas?|cpus?|procesadores?|peripherals?|perif[eé]ricos?|power supplies?|fuentes? de alimentaci[oó]n|\bpsus?\b|routers?|alfombrillas?|coolers?|usb[- ]c (hub|dock)|docking stations?|pre-?built (pc|desktop)s?|gaming (pc|rig)s?|ordenadores? de sobremesa|port[aá]tiles?|laptops?|notebooks?|nvidia|amd|intel|geforce|radeon|rtx|gtx|ryzen|threadripper|core i[3579]|\brx \d{3,4}\b|\barc [ab]?\d{3}\b)\b/i;
+
+const GPU_VENDOR = /\b(nvidia|amd|intel|geforce|radeon|arc)\b/i;
+const GPU_PRODUCT = /\b(gpus?|graphics cards?|tarjetas? gr[aá]ficas?|geforce|radeon|arc)\b/i;
+const GPU_ANNOUNCEMENT =
+  /\b(announc(e|es|ed|ing)|unveil(s|ed|ing)?|presenta(n|do)?|present[oó]|lanza(n|do)?|lanz[oó]|launch(es|ed|ing)?|reveal(s|ed|ing)?|introduc(e|es|ed|ing)|deb[uú]t(s|ed)?|anuncia(n|do)?|anunci[oó])\b/i;
+
+const RAM_TERM = /\b(ram|memorias? (ram|ddr[45])|ddr[45]|memory)\b/i;
+const PRICE_TERM = /\b(precios?|price(s)?|coste(s)?|cost(s)?)\b/i;
+const PRICE_FALL =
+  /\b(caen|caer|cae|bajan|baja|desploman|desploma|se hunden|drop(s|ped|ping)?|fall(s|ing)?|fell|plunge(s|d|ing)?|collapse(s|d|ing)?|slump(s|ed|ing)?|crash(es|ed|ing)?)\b/i;
+
+export function hasSponsoredMarker(text) {
+  return SPONSORED_MARKER.test(String(text ?? ''));
+}
+
+export function isPromotionalContent(text) {
+  return PROMO_CONTENT.test(String(text ?? ''));
+}
+
+export function isPcHardwareTopic(text) {
+  return PC_HARDWARE_TOPIC.test(String(text ?? ''));
+}
+
+export function isHardwareException(text) {
+  const haystack = String(text ?? '');
+  const gpuAnnouncement =
+    GPU_VENDOR.test(haystack) && GPU_PRODUCT.test(haystack) && GPU_ANNOUNCEMENT.test(haystack);
+  const ramPriceDrop =
+    RAM_TERM.test(haystack) && PRICE_TERM.test(haystack) && PRICE_FALL.test(haystack);
+  return gpuAnnouncement || ramPriceDrop;
+}
+
+export function isBlockedCommercialTopic({ title = '', summary = '', link = '' } = {}) {
+  const meta = `${title} ${summary} ${link}`;
+  if (hasSponsoredMarker(meta) || isPromotionalContent(meta)) return true;
+  // El hardware se detecta en el titular: los resúmenes de noticias de juegos
+  // mencionan CPU, GPU o SSD de pasada y no deben bloquear la pieza.
+  return isPcHardwareTopic(title) && !isHardwareException(meta);
+}
+
 export function sanitizeJsonControlChars(text) {
   let out = '';
   let inString = false;

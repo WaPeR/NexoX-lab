@@ -7,6 +7,8 @@ import {
   extractArticleText,
   extractJson,
   findSameStory,
+  hasSponsoredMarker,
+  isBlockedCommercialTopic,
   isFresh,
   isNearDuplicate,
   parseFrontmatter,
@@ -97,6 +99,7 @@ Reglas estrictas:
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
 - Escribe siempre en español de España, incluidos el titular y la descripción. No uses palabras ni frases en inglés salvo nombres propios de juegos, empresas, plataformas o productos; traduce el resto (por ejemplo, "oneself" → "uno mismo", "gamer" → "jugador").
 - Cíñete a videojuegos y su industria: no escribas sobre gadgets o accesorios de compra, memorias HBM, centros de datos, investigación sobre inteligencia artificial ni ciberseguridad.
+- Descarta el contenido patrocinado, las promociones y las ofertas, así como las noticias de periféricos o componentes de PC (placas base, teclados, ratones, auriculares, monitores, SSD, RAM, GPU, portátiles). Solo se admiten dos excepciones: una caída fuerte del precio de la RAM o el anuncio de una GPU nueva de NVIDIA, AMD o Intel.
 - Usa español de España natural. No emplees "llamado" como sustantivo: escribe "llamamiento" o "petición". Evita calcos como "devs" ("desarrolladores") o "gamers" ("jugadores").
 - El titular debe estar en español, ser natural y descriptivo, con entre 60 y 85 caracteres (nunca menos de 50 ni más de 100). Incluye sujeto, verbo conjugado y un dato concreto: qué ocurre y a qué juego afecta, con el contexto necesario para entender la noticia sin abrirla. Evita titulares telegráficos del tipo "Juego en Plataforma" o "Juego llega a Plataforma" sin más información, y no devuelvas solo el nombre del juego.
 - La descripción debe ser un resumen de una o dos frases, entre 120 y 170 caracteres (nunca menos de 100 ni más de 220). Aporta datos concretos distintos del titular (fecha, plataforma, cifra, estudio o cambio) y explica por qué importa. No repitas el titular ni empieces con "El juego".
@@ -203,18 +206,25 @@ function rankCandidates(articles, state, now) {
       if (state.processedUrls.has(item.link)) return false;
       if (BLOCKED_SOURCE_IDS.has(item.sourceId)) return false;
       if (BLOCKED_CATEGORIES.has(item.category)) return false;
-      if (LOW_VALUE_TITLE.test(cleanText(item.title))) return false;
-      if (NON_NEWS_TITLE.test(cleanText(item.title))) return false;
-      if (NON_GAMING_HARDWARE.test(`${cleanText(item.title)} ${cleanText(item.summary)}`)) return false;
-      if (DEALS_AND_GIFTS.test(`${cleanText(item.title)} ${item.link}`)) return false;
-      if (GADGET_ROUNDUP.test(cleanText(item.title))) return false;
-      if (RELEASE_ROUNDUP.test(cleanText(item.title))) return false;
-      if (NON_GAMING_TECH.test(cleanText(item.title))) return false;
-      if (CELEBRITY_GOSSIP.test(`${cleanText(item.title)} ${item.link}`)) return false;
-      if (ESPORTS_TITLE.test(`${cleanText(item.title)} ${cleanText(item.category)}`)) return false;
-      if (OFF_TOPIC.test(`${cleanText(item.title)} ${cleanText(item.summary)} ${item.link}`)) return false;
-      if (!GAMING_SIGNAL.test(`${item.title} ${item.summary} ${item.category}`)) return false;
-      return cleanText(item.summary).length >= 40;
+      const title = cleanText(item.title);
+      const summary = cleanText(item.summary);
+      if (LOW_VALUE_TITLE.test(title)) return false;
+      if (NON_NEWS_TITLE.test(title)) return false;
+      if (NON_GAMING_HARDWARE.test(`${title} ${summary}`)) return false;
+      if (DEALS_AND_GIFTS.test(`${title} ${item.link}`)) return false;
+      if (GADGET_ROUNDUP.test(title)) return false;
+      if (RELEASE_ROUNDUP.test(title)) return false;
+      if (NON_GAMING_TECH.test(title)) return false;
+      if (CELEBRITY_GOSSIP.test(`${title} ${item.link}`)) return false;
+      if (ESPORTS_TITLE.test(`${title} ${cleanText(item.category)}`)) return false;
+      if (OFF_TOPIC.test(`${title} ${summary} ${item.link}`)) return false;
+      // Patrocinio, promociones y hardware o periféricos de PC, con las
+      // excepciones de precio de la RAM y anuncios de GPU nuevas.
+      if (isBlockedCommercialTopic({ title, summary, link: item.link })) {
+        return false;
+      }
+      if (!GAMING_SIGNAL.test(`${title} ${summary} ${item.category}`)) return false;
+      return summary.length >= 40;
     })
     .sort((a, b) => b.published - a.published);
 
@@ -406,6 +416,9 @@ async function main() {
       // si la noticia es de cine, televisión u otro medio.
       if (OFF_TOPIC.test(`${originalTitle} ${cleanText(item.summary)} ${articleText}`)) {
         throw new Error('Noticia ajena al videojuego (cine, TV u otros medios)');
+      }
+      if (hasSponsoredMarker(articleText)) {
+        throw new Error('Contenido patrocinado');
       }
 
       const article = await requestArticle(item, articleText);

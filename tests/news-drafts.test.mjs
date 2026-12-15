@@ -5,8 +5,12 @@ import {
   extractArticleText,
   extractJson,
   findSameStory,
+  hasSponsoredMarker,
+  isBlockedCommercialTopic,
   isFresh,
+  isHardwareException,
   isNearDuplicate,
+  isPromotionalContent,
   isSameStory,
   parseFrontmatter,
   recoverArticle,
@@ -465,4 +469,82 @@ test('no confunde dos noticias diferentes de GTA 6', () => {
   };
   assert.equal(isSameStory(awards, music), false);
   assert.equal(findSameStory(music, [awards]), null);
+});
+
+const commercialBlocked = (title, summary = '') => isBlockedCommercialTopic({ title, summary });
+
+test('bloquea piezas patrocinadas y promociones de hardware', () => {
+  assert.equal(
+    commercialBlocked(
+      'Ringing in the new year with a new PC? These are the best GIGABYTE motherboards to start 2027'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked(
+      "Today's Top Deals: $479 Switch 2 Sports Resort Bundle, SteelSeries Headset, and COD: Modern Warfare 4"
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked('This sponsored post explains how the studio uses Unreal Engine'),
+    true
+  );
+  assert.equal(hasSponsoredMarker('Contenido patrocinado por una marca de periféricos.'), true);
+  assert.equal(isPromotionalContent('Estas son las mejores placas base para empezar 2027'), true);
+  assert.equal(commercialBlocked('Promoción de lanzamiento con descuento del 30%'), true);
+});
+
+test('bloquea hardware y periféricos de PC aunque no sean una oferta', () => {
+  assert.equal(commercialBlocked('Análisis del teclado mecánico Keychron Q1 Pro'), true);
+  assert.equal(
+    commercialBlocked('AMD Radeon RX 9080 review: más potencia por menos dinero'),
+    true
+  );
+  assert.equal(commercialBlocked('Los mejores monitores 4K para jugar en PC'), true);
+  assert.equal(commercialBlocked('Baseus Spacemate RD1 Plus 14-port USB-C dock review'), true);
+});
+
+test('permite las dos excepciones de hardware relevante', () => {
+  assert.equal(
+    commercialBlocked('NVIDIA anuncia las GeForce RTX 6090 con 32 GB de memoria para 2027'),
+    false
+  );
+  assert.equal(
+    commercialBlocked('El precio de la RAM se desploma un 40% y abarata montar un PC gaming'),
+    false
+  );
+  assert.equal(isHardwareException('Intel presenta sus nuevas tarjetas gráficas Arc B770'), true);
+  assert.equal(isHardwareException('AMD Radeon GPUs tienen una vulnerabilidad en la vBIOS'), false);
+});
+
+test('no bloquea noticias de videojuegos que mencionan hardware de pasada', () => {
+  assert.equal(
+    commercialBlocked('Medabots Classics Plus ya está disponible para PC en Japón'),
+    false
+  );
+  assert.equal(
+    commercialBlocked('Disney anuncia un juego de Mickey Mouse para Switch 2'),
+    false
+  );
+  assert.equal(
+    commercialBlocked('El nuevo mando de PS5 llega en tres colores el 12 de enero'),
+    false
+  );
+  assert.equal(
+    commercialBlocked(
+      "Feature: Oblivion Remastered's Open-Source PC Performance Fix Really Works",
+      'Oblivion Remastered debuted with egregious performance issues on PC, including traversal stutter and CPU-limited performance.'
+    ),
+    false
+  );
+  assert.equal(commercialBlocked('Review: Hela: Of Mice & Magic (Switch 2)'), false);
+  assert.equal(commercialBlocked("PCGamesN's Game of the Year 2026: Our top picks"), false);
+  assert.equal(
+    commercialBlocked(
+      'Mouse Work brings silly co-op mini-games to your Switch',
+      'Mouse Work is a Nintendo Switch 2 exclusive that uses the mouse mode feature.'
+    ),
+    false
+  );
 });
