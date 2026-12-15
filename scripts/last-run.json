@@ -1,17 +1,12 @@
 {
-  "at": "2026-12-15T08:57:01.621Z",
+  "at": "2026-12-15T10:26:36.636Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 380,
+  "feedArticles": 395,
   "candidates": 8,
   "created": [
-    "nintendo-permite-desactivar-graficos-de-borde-en-la-app-snes"
+    "sony-lanza-juegos-de-ps-plus-extra-y-premium-para-diciembre"
   ],
   "duplicates": [],
-  "failures": [
-    {
-      "title": "Danganronpa 2×2 details Free Time Events, Island Mode",
-      "error": "Titular demasiado genérico"
-    }
-  ]
+  "failures": []
 }
