@@ -62,6 +62,17 @@ test('isNearDuplicate detecta la misma noticia con otra redacción', () => {
   );
 });
 
+test('detecta los requisitos de un juego contados por otro medio', () => {
+  const published = ['Final Fantasy 7 Revelation requiere 250GB o más en SSD'];
+  assert.equal(
+    isNearDuplicate(
+      'Final Fantasy VII: Revelation wants a whopping 250GB of SSD space, which sucks when these Shinra-esque corps are making memory so expensive',
+      published
+    ),
+    true
+  );
+});
+
 test('isFresh descarta fechas antiguas o inválidas', () => {
   const now = Date.parse('2026-12-09T12:00:00.000Z');
   assert.equal(isFresh('2026-12-08T12:00:00.000Z', now, 5), true);
