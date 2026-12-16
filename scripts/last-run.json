@@ -1,27 +1,16 @@
 {
-  "at": "2026-12-16T08:57:02.968Z",
+  "at": "2026-12-16T10:26:57.316Z",
   "requested": 1,
   "published": true,
   "feedArticles": 391,
   "candidates": 8,
   "created": [
-    "stellar-blade-se-actualiza-a-la-version-1-0-4-con-nuevas-opciones-graficas"
+    "fire-emblem-lanza-su-segunda-actualizacion-de-expansion-pass"
   ],
-  "duplicates": [
-    {
-      "slug": "stellar-blade-se-actualiza-a-la-version-1-0-4-con-nuevas-opciones-graficas",
-      "title": "Stellar Blade se actualiza a la versión 1.0.4 con nuevas opciones gráficas",
-      "similarTo": "Stellar Blade recibe actualización 1.0.4 en Nintendo Switch 2 con nuevos modos gráficos",
-      "similarToSlug": "stellar-blade-recibe-actualizacion-1-0-4-en-nintendo-switch-2-con-nuevos-modos-g"
-    }
-  ],
+  "duplicates": [],
   "failures": [
     {
-      "title": "Iron Saga VS for PS5 launches December 18",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "BOKURA for PS5, PS4 now available",
+      "title": "Arcade Archives Adds A Namco Classic With Ridge Racer 2",
       "error": "Titular demasiado genérico"
     }
   ]
