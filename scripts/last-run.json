@@ -1,24 +1,16 @@
 {
-  "at": "2026-12-15T19:57:52.457Z",
+  "at": "2026-12-16T05:56:50.171Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 389,
+  "feedArticles": 376,
   "candidates": 8,
   "created": [
-    "gigabyte-presenta-las-mejores-placas-base-para-empezar-2027"
+    "pragmata-supera-los-3-millones-de-copias-vendidas-en-todo-el-mundo"
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "Roblox Is Forcing Ads Into Mobile Games And Devs Are Furious: ‘I Don’t Want This Crap’",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Talking Point: Which Xbox Games Deserved More Love In 2026?",
-      "error": "Cuerpo demasiado corto"
-    },
-    {
-      "title": "Demon Slayer Crew McDonald’s Toys Revealed",
+      "title": "BOKURA for PS5, PS4 now available",
       "error": "Titular demasiado genérico"
     }
   ]
