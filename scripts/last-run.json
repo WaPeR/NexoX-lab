@@ -1,33 +1,19 @@
 {
-  "at": "2026-12-16T16:58:18.633Z",
+  "at": "2026-12-16T18:26:53.360Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 391,
+  "feedArticles": 389,
   "candidates": 8,
   "created": [
-    "playstation-publica-tarjetas-festivas-de-ps-studios"
+    "bungie-lanza-symbiosis-actualizacion-que-mejora-marathon"
   ],
-  "duplicates": [],
-  "failures": [
+  "duplicates": [
     {
-      "title": "All recruitable characters in Fire Emblem Fortune's Weave",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Electronic Arts to become part of Savvy Entertainment",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Squadron 42 launches June 30, 2027",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Demi and the Fractured Dream's tightly woven mix of Zelda and Jak and Daxter makes its February release date all the more tantalising",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Final Fantasy VII Classic Characters Appear as Acrylic Charms",
-      "error": "Titular demasiado genérico"
+      "slug": "bungie-lanza-symbiosis-actualizacion-que-mejora-marathon",
+      "title": "Bungie lanza Symbiosis, actualización que mejora Marathon",
+      "similarTo": "Stellar Blade se actualiza a la versión 1.0.4 con nuevas opciones gráficas",
+      "similarToSlug": "stellar-blade-se-actualiza-a-la-version-1-0-4-con-nuevas-opciones-graficas"
     }
-  ]
+  ],
+  "failures": []
 }
