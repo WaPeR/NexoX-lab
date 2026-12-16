@@ -1,19 +1,36 @@
 {
-  "at": "2026-12-16T18:26:53.360Z",
+  "at": "2026-12-16T19:58:01.340Z",
   "requested": 1,
   "published": true,
   "feedArticles": 389,
   "candidates": 8,
   "created": [
-    "bungie-lanza-symbiosis-actualizacion-que-mejora-marathon"
+    "tainted-grail-a-king-foretold-un-nuevo-juego-de-rol-de-mundo-abierto-llegara-en"
   ],
   "duplicates": [
     {
-      "slug": "bungie-lanza-symbiosis-actualizacion-que-mejora-marathon",
-      "title": "Bungie lanza Symbiosis, actualización que mejora Marathon",
-      "similarTo": "Stellar Blade se actualiza a la versión 1.0.4 con nuevas opciones gráficas",
-      "similarToSlug": "stellar-blade-se-actualiza-a-la-version-1-0-4-con-nuevas-opciones-graficas"
+      "url": "https://www.gamesradar.com/games/open-world/dokev-looks-like-pixars-grand-theft-auto-in-new-gameplay-trailer-but-im-starting-to-wonder-where-the-pokemon-influences-have-gone/",
+      "title": "DokeV muestra un estilo similar a Pixar en su nuevo tráiler de gameplay",
+      "similarTo": "DokeV, el nuevo juego de Pearl Abyss, muestra su jugabilidad",
+      "similarToSlug": "dokev-el-nuevo-juego-de-pearl-abyss-muestra-su-jugabilidad"
     }
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "One Video Game Console Actually Got A Price Cut In 2026",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "The Playdate is being restocked, relaunched and, unlike most hardware, reducing its price, while getting eight new games in 'Season Zero'",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Apothecary Diaries Maomao and Jinshi Halloween Shinigami Figures Appear",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Marathon's Free Starter Edition launches next year and gives players an \"easy entry point,\" Bungie reveals",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    }
+  ]
 }
