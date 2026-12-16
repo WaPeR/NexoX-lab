@@ -164,6 +164,21 @@ const STORY_MIN_SHARED = 5;
 const STORY_THRESHOLD = 0.3;
 const STORY_MIN_LONG_TOKEN = 6;
 
+// Palabras que aparecen en cualquier noticia de plataforma o actualización:
+// compartirlas no significa contar la misma historia.
+const GENERIC_STORY_TOKENS = new Set([
+  'nintendo', 'switch', 'playstation', 'xbox', 'steam', 'sony', 'microsoft', 'pc', 'windows',
+  'juego', 'juegos', 'game', 'games', 'consola', 'console',
+  'actualizacion', 'update', 'version', 'parche', 'patch', 'contenido', 'content',
+  'grafico', 'grafica', 'graphics', 'visual', 'rendimiento', 'performance',
+  'disponible', 'available', 'lanzamiento', 'launch', 'estreno', 'release',
+  'nuevo', 'nueva', 'new', 'mejora', 'mejoras', 'improvement', 'improvements',
+  'modo', 'modos', 'mode', 'modes', 'soporte', 'support', 'funcion', 'feature',
+  'online', 'jugador', 'jugadores', 'player', 'players', 'pantalla', 'screen',
+  'opcion', 'opciones', 'option', 'options', 'error', 'errores', 'correccion', 'correcciones',
+  'fix', 'fixes', 'precio', 'price', 'fecha', 'date', 'demo', 'trailer'
+]);
+
 export function storyTokens(title, description = '') {
   return titleTokens(`${title} ${description}`);
 }
@@ -175,6 +190,7 @@ export function isSameStory(a, b) {
   const shared = [...left].filter((token) => right.has(token));
   if (shared.length < STORY_MIN_SHARED) return false;
   if (!shared.some((token) => token.length >= STORY_MIN_LONG_TOKEN)) return false;
+  if (!shared.some((token) => !GENERIC_STORY_TOKENS.has(token))) return false;
   return shared.length / Math.min(left.size, right.size) >= STORY_THRESHOLD;
 }
 

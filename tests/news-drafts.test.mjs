@@ -483,6 +483,28 @@ test('no confunde dos noticias diferentes de GTA 6', () => {
   assert.equal(findSameStory(music, [awards]), null);
 });
 
+test('no confunde una actualización de Stellar Blade con una noticia de la app SNES', () => {
+  const stellar = {
+    title: 'Stellar Blade recibe actualización 1.0.4 en Nintendo Switch 2 con nuevos modos gráficos',
+    description:
+      'La actualización 1.0.4 de Stellar Blade ya está disponible en Nintendo Switch 2, con nuevos modos gráficos y soporte VRR en modo dock'
+  };
+  const snes = {
+    title: 'Nintendo permite desactivar gráficos de borde en la app SNES',
+    description:
+      'La actualización de la app SNES de Nintendo Switch Online permite desactivar los gráficos de borde, una función solicitada por los jugadores, disponible en la versión 6.1.0'
+  };
+  assert.equal(isSameStory(stellar, snes), false);
+  assert.equal(
+    isSameStory(stellar, {
+      title: 'Stellar Blade se actualiza a la versión 1.0.4 con nuevas opciones gráficas',
+      description:
+        'La actualización incluye soporte VRR en modo docked y mejoras en la estabilidad del juego en Switch 2, con un total de 8 correcciones de errores'
+    }),
+    true
+  );
+});
+
 const commercialBlocked = (title, summary = '') => isBlockedCommercialTopic({ title, summary });
 
 test('bloquea piezas patrocinadas y promociones de hardware', () => {

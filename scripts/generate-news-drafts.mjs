@@ -431,8 +431,24 @@ async function main() {
         { title: article.title, description: article.description, date: articleDate },
         state.recentStories
       );
-      const draft = !PUBLISH || Boolean(duplicate);
+      if (duplicate) {
+        state.processedUrls.add(sourceUrl);
+        state.processedTitles.push(article.title);
+        const warning = `Omitida por posible duplicado de «${duplicate.title}» (${duplicate.slug}).`;
+        console.warn(warning);
+        console.log(`::warning title=Noticia posiblemente duplicada::${warning}`);
+        duplicates.push({
+          url: sourceUrl,
+          title: article.title,
+          similarTo: duplicate.title,
+          similarToSlug: duplicate.slug
+        });
+        console.log(`Omitida por duplicado: ${article.title}`);
+        if (created.length < MAX_DRAFTS && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS);
+        continue;
+      }
 
+      const draft = !PUBLISH;
       const slug = uniqueSlug(slugify(article.title), state.existingSlugs);
       const platforms = detectPlatforms(
         `${originalTitle} ${cleanText(item.summary)} ${cleanText(item.category)} ${articleText}`
@@ -458,18 +474,6 @@ async function main() {
       state.recentStories.push({ slug, title: article.title, description: article.description, date: articleDate, draft });
       created.push(slug);
 
-      if (duplicate) {
-        const warning = `Posible duplicado de «${duplicate.title}» (${duplicate.slug}). Se guarda como borrador.`;
-        console.warn(warning);
-        console.log(`::warning title=Noticia posiblemente duplicada::${warning}`);
-        duplicates.push({
-          slug,
-          title: article.title,
-          similarTo: duplicate.title,
-          similarToSlug: duplicate.slug
-        });
-      }
-
       console.log(`${draft ? 'Creado (borrador)' : 'Publicada'}: ${slug}`);
 
       if (created.length < MAX_DRAFTS && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS);
@@ -491,7 +495,7 @@ async function main() {
   };
   await writeFile(LAST_RUN_FILE, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
 
-  if (created.length > 0) {
+  if (created.length > 0 || duplicates.length > 0) {
     await saveProcessedState(state);
   }
 
@@ -500,7 +504,7 @@ async function main() {
     console.log(`Candidatas omitidas: ${failures.length}`);
   }
   if (duplicates.length > 0) {
-    console.log(`Guardadas como borrador por posible duplicado: ${duplicates.length}`);
+    console.log(`Omitidas por posible duplicado: ${duplicates.length}`);
   }
   if (created.length === 0 && failures.length === 0) {
     console.log('No hay noticias nuevas que cumplan los criterios.');
