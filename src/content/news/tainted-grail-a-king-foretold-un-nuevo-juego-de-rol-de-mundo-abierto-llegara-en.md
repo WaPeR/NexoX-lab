@@ -1,14 +1,17 @@
 ---
-title: "Tainted Grail: A King Foretold, un nuevo juego de rol de mundo abierto, llegará en primavera de 2027"
-description: "El estudio Questline, conocido por Tainted Grail: The Fall of Avalon, ha anunciado un nuevo juego con un mundo llamado Tuathan y un estilo que recuerda a Morrowind, con 50 dungeons y una duración de 20-25 horas"
+title: "Tainted Grail: A King Foretold, un nuevo juego de rol de mundo abierto,
+  llegará en primavera de 2027"
+description: "El estudio Questline, conocido por Tainted Grail: The Fall of
+  Avalon, ha anunciado un nuevo juego con un mundo llamado Tuathan y un estilo
+  que recuerda a Morrowind, con 50 dungeons y una duración de 20-25 horas"
 date: 2026-12-16T18:31:07.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/img_3189.webp
 imageAlt: ""
 platforms:
-  - "PC"
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/games/rpg/as-we-wait-the-elder-scrolls-6-the-developers-of-skyrims-best-imitator-have-knocked-out-a-whole-new-game/"
+  - PC
+sourceName: PC Gamer
+sourceUrl: https://www.pcgamer.com/games/rpg/as-we-wait-the-elder-scrolls-6-the-developers-of-skyrims-best-imitator-have-knocked-out-a-whole-new-game/
 youtube: ""
 draft: false
 ---
