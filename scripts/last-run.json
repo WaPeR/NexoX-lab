@@ -1,17 +1,28 @@
 {
-  "at": "2026-12-16T05:56:50.171Z",
+  "at": "2026-12-16T07:27:27.142Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 376,
+  "feedArticles": 391,
   "candidates": 8,
   "created": [
-    "pragmata-supera-los-3-millones-de-copias-vendidas-en-todo-el-mundo"
+    "stellar-blade-recibe-actualizacion-1-0-4-en-nintendo-switch-2-con-nuevos-modos-g"
   ],
-  "duplicates": [],
+  "duplicates": [
+    {
+      "slug": "stellar-blade-recibe-actualizacion-1-0-4-en-nintendo-switch-2-con-nuevos-modos-g",
+      "title": "Stellar Blade recibe actualización 1.0.4 en Nintendo Switch 2 con nuevos modos gráficos",
+      "similarTo": "Nintendo permite desactivar gráficos de borde en la app SNES",
+      "similarToSlug": "nintendo-permite-desactivar-graficos-de-borde-en-la-app-snes"
+    }
+  ],
   "failures": [
     {
       "title": "BOKURA for PS5, PS4 now available",
       "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "PRAGMATA sales top three million",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     }
   ]
 }
