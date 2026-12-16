@@ -1,17 +1,12 @@
 {
-  "at": "2026-12-16T10:26:57.316Z",
+  "at": "2026-12-16T11:56:35.480Z",
   "requested": 1,
   "published": true,
   "feedArticles": 391,
   "candidates": 8,
   "created": [
-    "fire-emblem-lanza-su-segunda-actualizacion-de-expansion-pass"
+    "grinding-gear-soluciona-problemas-de-path-of-exile-2"
   ],
   "duplicates": [],
-  "failures": [
-    {
-      "title": "Arcade Archives Adds A Namco Classic With Ridge Racer 2",
-      "error": "Titular demasiado genérico"
-    }
-  ]
+  "failures": []
 }
