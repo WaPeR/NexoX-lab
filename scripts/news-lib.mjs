@@ -423,6 +423,16 @@ const SENTENCE_SPLIT = /(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÜÑ0-9¿¡"«(])/;
 // Un párrafo no puede empezar a media frase (minúscula o signo de cierre).
 const TRUNCATED_START = /^[a-záéíóúüñ,;:)\]}]/;
 
+// El modelo a veces deja conectores ingleses al inicio de un párrafo.
+const ENGLISH_LEAD =
+  /^(?:generally|overall|however|meanwhile|moreover|furthermore|in addition|ultimately|basically|essentially|actually|similarly|conversely|notably|interestingly|surprisingly|unfortunately|fortunately|finally|firstly|secondly|thirdly),?\s+/i;
+
+function stripEnglishLead(paragraph) {
+  if (!ENGLISH_LEAD.test(paragraph)) return paragraph;
+  const rest = paragraph.replace(ENGLISH_LEAD, '');
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+}
+
 const TITLE_MIN = 50;
 const TITLE_MAX = 100;
 const DESCRIPTION_MIN = 100;
@@ -479,11 +489,13 @@ export function validateArticle(
   const cleanedParagraphs = body
     .split(/\n{2,}/)
     .map((paragraph) =>
-      paragraph
-        .split(SENTENCE_SPLIT)
-        .filter((sentence) => !FILLER_SENTENCE.test(sentence))
-        .join(' ')
-        .trim()
+      stripEnglishLead(
+        paragraph
+          .split(SENTENCE_SPLIT)
+          .filter((sentence) => !FILLER_SENTENCE.test(sentence))
+          .join(' ')
+          .trim()
+      )
     )
     .filter(Boolean);
   const cleanedBody = cleanedParagraphs.join('\n\n');

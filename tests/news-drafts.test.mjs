@@ -191,6 +191,20 @@ test('validateArticle rechaza párrafos que empiezan a media frase', () => {
   );
 });
 
+test('validateArticle quita conectores ingleses al inicio de un párrafo', () => {
+  const article = validateArticle({
+    title: 'Marathon recibe la actualización Symbiosis con un modo PvE roguelite',
+    description:
+      'La actualización Symbiosis de Marathon incluye el modo PvE Expedition, kits de facción y cambios en la progresión del juego.',
+    body: [
+      `Generally, los juegos de servicio en vivo pueden cambiar de forma significativa la experiencia del jugador. ${'x'.repeat(120)}`,
+      'La actualización incluye un modo PvE roguelite y un sistema de kits de facciones para mejorar las armas.'
+    ].join('\n\n')
+  });
+  assert.match(article.body, /^Los juegos de servicio en vivo/);
+  assert.doesNotMatch(article.body, /Generally/);
+});
+
 test('validateArticle no corta frases en abreviaturas como Ver.', () => {
   const article = validateArticle({
     title: 'Medabots Classics Plus ya está disponible para PC en Japón',
