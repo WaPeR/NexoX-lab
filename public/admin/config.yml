@@ -20,6 +20,14 @@ collections:
     folder: src/content/reviews
     create: true
     slug: '{{slug}}'
+    summary: "{{title}} · {{draft | ternary('Borrador', 'Publicado')}}"
+    view_filters:
+      - label: Publicados
+        field: draft
+        pattern: false
+      - label: Borradores
+        field: draft
+        pattern: true
     fields:
       - &gameTitle { label: Título, name: title, widget: string }
       - &gameName
@@ -150,6 +158,14 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: 'previews/{{slug}}/'
+    summary: "{{title}} · {{draft | ternary('Borrador', 'Publicado')}}"
+    view_filters:
+      - label: Publicados
+        field: draft
+        pattern: false
+      - label: Borradores
+        field: draft
+        pattern: true
     fields:
       - *gameTitle
       - *gameName
@@ -185,6 +201,14 @@ collections:
     create: true
     slug: '{{slug}}'
     preview_path: 'noticias/{{slug}}/'
+    summary: "{{title}} · {{draft | ternary('Borrador', 'Publicado')}}"
+    view_filters:
+      - label: Publicados
+        field: draft
+        pattern: false
+      - label: Borradores
+        field: draft
+        pattern: true
     fields:
       - { label: Título, name: title, widget: string }
       - { label: Resumen, name: description, widget: text }
