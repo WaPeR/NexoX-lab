@@ -13,6 +13,29 @@ try {
     status.textContent = 'NexoX: falta configurar el servicio OAuth. El editor permanecerá desactivado hasta entonces.';
   } else {
     status.remove();
+    const style = document.createElement('style');
+    style.textContent = `
+      li[data-nexox-draft] { background-color: #ede8e0 !important; }
+      li[data-nexox-draft] > a { background-color: transparent; }
+      li[data-nexox-draft] > a:hover { background-color: #e5dfd6 !important; }
+    `;
+    document.head.appendChild(style);
+
+    const markDraftCards = () => {
+      document.querySelectorAll('a[href*="/collections/"][href*="/entries/"]').forEach((link) => {
+        const card = link.closest('li');
+        const heading = link.querySelector('h2');
+        if (!card || !heading) return;
+        card.toggleAttribute('data-nexox-draft', heading.textContent.trim().endsWith(' · Borrador'));
+      });
+    };
+    new MutationObserver(markDraftCards).observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+    markDraftCards();
+
     const script = document.createElement('script');
     script.src = 'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js';
     document.body.appendChild(script);
