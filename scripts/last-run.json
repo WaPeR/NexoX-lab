@@ -1,12 +1,33 @@
 {
-  "at": "2026-12-16T15:26:18.562Z",
+  "at": "2026-12-16T16:58:18.633Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 392,
+  "feedArticles": 391,
   "candidates": 8,
   "created": [
-    "dokev-el-nuevo-juego-de-pearl-abyss-muestra-su-jugabilidad"
+    "playstation-publica-tarjetas-festivas-de-ps-studios"
   ],
   "duplicates": [],
-  "failures": []
+  "failures": [
+    {
+      "title": "All recruitable characters in Fire Emblem Fortune's Weave",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "Electronic Arts to become part of Savvy Entertainment",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Squadron 42 launches June 30, 2027",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Demi and the Fractured Dream's tightly woven mix of Zelda and Jak and Daxter makes its February release date all the more tantalising",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "Final Fantasy VII Classic Characters Appear as Acrylic Charms",
+      "error": "Titular demasiado genérico"
+    }
+  ]
 }
