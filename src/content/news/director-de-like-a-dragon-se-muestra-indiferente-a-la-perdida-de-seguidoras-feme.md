@@ -1,13 +1,16 @@
 ---
-title: "Director de Like a Dragon se muestra indiferente a la pérdida de seguidoras femeninas"
-description: "Masayoshi Yokoyama, jefe de RGG Studio, afirma que no le importa si las mujeres abandonan la franquicia siempre que los hombres las reemplacen, lo que ha generado una gran polémica entre los jugadores"
+title: El director de Like a Dragon se muestra indiferente a la pérdida de
+  seguidoras femeninas
+description: Masayoshi Yokoyama, jefe de RGG Studio, afirma que no le importa si
+  las mujeres abandonan la franquicia siempre que los hombres las reemplacen, lo
+  que ha generado una gran polémica entre los jugadores
 date: 2026-12-17T18:07:26.000Z
 featured: false
-image: "https://kotaku.com/app/uploads/2024/11/hbk29wjanytbaokwre7x-1280x720.jpg"
+image: https://kotaku.com/app/uploads/2024/11/hbk29wjanytbaokwre7x-1280x720.jpg
 imageAlt: ""
 platforms: []
-sourceName: "Kotaku"
-sourceUrl: "https://kotaku.com/the-head-of-the-like-a-dragon-series-is-totally-cool-if-all-us-women-left-the-fandom-as-long-as-men-replaced-us-2001010367"
+sourceName: Kotaku
+sourceUrl: https://kotaku.com/the-head-of-the-like-a-dragon-series-is-totally-cool-if-all-us-women-left-the-fandom-as-long-as-men-replaced-us-2001010367
 youtube: ""
 draft: false
 ---
