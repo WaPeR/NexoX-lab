@@ -1,29 +1,12 @@
 {
-  "at": "2026-12-17T05:57:51.022Z",
+  "at": "2026-12-17T07:26:24.813Z",
   "requested": 1,
   "published": true,
   "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "pikmin-4-se-actualiza-a-la-version-2-0-1-con-mejoras"
+    "nintendo-publica-su-resumen-anual-para-switch-en-enero"
   ],
   "duplicates": [],
-  "failures": [
-    {
-      "title": "The Legend of Heroes: Trails beyond the Horizon II announced for PS5, Switch 2, and PC",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Anime Rilakkuma Goyururi Chara Cross announced for Switch 2, Switch",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Castlevania: Belmont's Curse Update (Version 1.1.5) Out Now For Switch",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Everything we know about Exodus, the space RPG from former Mass Effect devs",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    }
-  ]
+  "failures": []
 }
