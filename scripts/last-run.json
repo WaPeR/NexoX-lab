@@ -1,25 +1,12 @@
 {
-  "at": "2026-12-17T11:56:48.973Z",
+  "at": "2026-12-17T13:56:38.714Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 375,
+  "feedArticles": 396,
   "candidates": 8,
   "created": [
-    "conoce-las-combinaciones-de-cria-de-los-jefes-de-torre-en-palworld"
+    "ventas-en-japon-professor-layton-lidera-con-128-786-copias"
   ],
   "duplicates": [],
-  "failures": [
-    {
-      "title": "11 Xbox Games Are Releasing Today, Plus The Final Additions To Xbox Game Pass in 2026 (December 17)",
-      "error": "Titular duplicado tras la traducción"
-    },
-    {
-      "title": "New indie FPS Standard Procedures combines the grit of Rainbow Six with the physics-driven silliness of Big Walk",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Ancient board game Go resurrected as online quantum computer-powered experience",
-      "error": "Descripción demasiado larga (máximo 220 caracteres)"
-    }
-  ]
+  "failures": []
 }
