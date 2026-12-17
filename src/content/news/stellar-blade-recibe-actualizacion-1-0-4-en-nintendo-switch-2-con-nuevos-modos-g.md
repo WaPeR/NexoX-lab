@@ -1,16 +1,18 @@
 ---
-title: "Stellar Blade recibe actualización 1.0.4 en Nintendo Switch 2 con nuevos modos gráficos"
-description: "La actualización 1.0.4 de Stellar Blade ya está disponible en Nintendo Switch 2, con nuevos modos gráficos y soporte VRR en modo dock"
-date: 2026-12-16T02:12:20.000Z
+title: Stellar Blade recibe actualización 1.0.4 en Nintendo Switch 2 con nuevos
+  modos gráficos
+description: La actualización 1.0.4 de Stellar Blade ya está disponible en
+  Nintendo Switch 2, con nuevos modos gráficos y soporte VRR en modo dock
+date: 2026-12-17T01:05:00.000+01:00
 featured: false
-image: "https://nintendoeverything.com/wp-content/uploads/Stellar-Blade-1.0.4-update.jpg"
+image: https://nintendoeverything.com/wp-content/uploads/Stellar-Blade-1.0.4-update.jpg
 imageAlt: ""
 platforms:
-  - "Nintendo Switch 2"
-sourceName: "Nintendo Everything"
-sourceUrl: "https://nintendoeverything.com/stellar-blade-1-0-4-update-out-now-on-nintendo-switch-2-patch-notes-new-graphics-modes-docked-vrr-support-more/"
+  - Nintendo Switch 2
+sourceName: Nintendo Everything
+sourceUrl: https://nintendoeverything.com/stellar-blade-1-0-4-update-out-now-on-nintendo-switch-2-patch-notes-new-graphics-modes-docked-vrr-support-more/
 youtube: ""
-draft: true
+draft: false
 ---
 
 La versión de Nintendo Switch 2 de Stellar Blade ha recibido una actualización 1.0.4 que aporta varias mejoras y novedades. Entre ellas, se incluyen nuevos modos gráficos que permiten a los jugadores elegir entre priorizar el rendimiento, la resolución por defecto o priorizar la resolución.
