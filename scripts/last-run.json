@@ -1,36 +1,29 @@
 {
-  "at": "2026-12-16T19:58:01.340Z",
+  "at": "2026-12-17T05:57:51.022Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 389,
+  "feedArticles": 390,
   "candidates": 8,
   "created": [
-    "tainted-grail-a-king-foretold-un-nuevo-juego-de-rol-de-mundo-abierto-llegara-en"
+    "pikmin-4-se-actualiza-a-la-version-2-0-1-con-mejoras"
   ],
-  "duplicates": [
-    {
-      "url": "https://www.gamesradar.com/games/open-world/dokev-looks-like-pixars-grand-theft-auto-in-new-gameplay-trailer-but-im-starting-to-wonder-where-the-pokemon-influences-have-gone/",
-      "title": "DokeV muestra un estilo similar a Pixar en su nuevo tráiler de gameplay",
-      "similarTo": "DokeV, el nuevo juego de Pearl Abyss, muestra su jugabilidad",
-      "similarToSlug": "dokev-el-nuevo-juego-de-pearl-abyss-muestra-su-jugabilidad"
-    }
-  ],
+  "duplicates": [],
   "failures": [
     {
-      "title": "One Video Game Console Actually Got A Price Cut In 2026",
-      "error": "Titular demasiado genérico"
+      "title": "The Legend of Heroes: Trails beyond the Horizon II announced for PS5, Switch 2, and PC",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     },
     {
-      "title": "The Playdate is being restocked, relaunched and, unlike most hardware, reducing its price, while getting eight new games in 'Season Zero'",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Apothecary Diaries Maomao and Jinshi Halloween Shinigami Figures Appear",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Marathon's Free Starter Edition launches next year and gives players an \"easy entry point,\" Bungie reveals",
+      "title": "Anime Rilakkuma Goyururi Chara Cross announced for Switch 2, Switch",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Castlevania: Belmont's Curse Update (Version 1.1.5) Out Now For Switch",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "Everything we know about Exodus, the space RPG from former Mass Effect devs",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     }
   ]
 }
