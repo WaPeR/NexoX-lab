@@ -1,12 +1,17 @@
 {
-  "at": "2026-12-18T15:26:44.706Z",
+  "at": "2026-12-18T16:56:54.878Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 391,
+  "feedArticles": 382,
   "candidates": 8,
   "created": [
-    "monopoly-go-ofrece-enlaces-gratuitos-de-dados-actualizados"
+    "io-interactive-desarrolla-la-secuela-de-007-first-light"
   ],
   "duplicates": [],
-  "failures": []
+  "failures": [
+    {
+      "title": "3D Metroidvania Moonblade: The Goddess of the Abyss announced for PC",
+      "error": "Titular demasiado genérico"
+    }
+  ]
 }
