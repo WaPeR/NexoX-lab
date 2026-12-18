@@ -610,6 +610,32 @@ test('no bloquea noticias de videojuegos que mencionan hardware de pasada', () =
   );
 });
 
+test('bloquea noticias de enlaces, códigos y recompensas gratuitas', () => {
+  assert.equal(
+    commercialBlocked(
+      'Monopoly Go ofrece enlaces gratuitos de dados actualizados',
+      'En diciembre de 2026, PCGamesN proporciona enlaces diarios para obtener dados gratuitos y recompensas en Monopoly Go, con 25 dados y un impulso de efectivo disponibles'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked(
+      'Monopoly Go free dice links (December 2026)',
+      'Get your free dice and rewards with these daily links.'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked('Genshin Impact redeem codes', 'New gift codes are available this week.'),
+    true
+  );
+  assert.equal(
+    commercialBlocked('Un juego recibe una actualización gratuita con un nuevo mapa'),
+    false
+  );
+  assert.equal(commercialBlocked('La demo gratuita ya está disponible en Steam'), false);
+});
+
 test('detecta los requisitos de un juego sin confundirlos con hardware', () => {
   assert.equal(isGameRequirements('Requisitos de PC de GTA 6: 16 GB de RAM y 150 GB de SSD'), true);
   assert.equal(isGameRequirements('Samsung 990 Pro SSD review'), false);

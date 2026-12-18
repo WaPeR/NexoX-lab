@@ -303,9 +303,18 @@ export function isHardwareException(text) {
   return gpuAnnouncement || ramPriceDrop;
 }
 
+// Enlaces, códigos y recompensas gratuitas de juegos móviles: son contenido
+// promocional o de servicio, no una noticia.
+const REWARD_LINK_CONTENT =
+  /\bfree[\s_-]+(?:daily[\s_-]+)?(?:dice|spins?|pulls?|rolls?|links?|rewards?|gifts?|coins?|gems?|tokens?)\b|\b(?:dice|spin|pull|gift|promo|redeem|reward)[\s_-]+(?:links?|codes?)\b|\bdaily[\s_-]+(?:free[\s_-]+)?(?:links?|rewards?|dice|spins?|pulls?|codes?)\b|\b(?:redeem|gift|promo)[\s_-]+codes?\b|\benlaces?[\s_-]+(?:gratuitos?|diarios?|de[\s_-]+(?:dados|regalo|recompensa))\b|\bdados?[\s_-]+(?:gratis|gratuit[oa]s?)\b|\bgiros?[\s_-]+gratis\b|\btiradas?[\s_-]+gratis\b|\brecompensas?[\s_-]+(?:diarias?|gratuitas?)\b|\bc[oó]digos?[\s_-]+(?:de[\s_-]+regalo|canjeables|promocionales?)\b|\bregalos?[\s_-]+diarios?\b/i;
+
+export function isRewardLinkContent(text) {
+  return REWARD_LINK_CONTENT.test(String(text ?? ''));
+}
+
 export function isBlockedCommercialTopic({ title = '', summary = '', link = '' } = {}) {
   const meta = `${title} ${summary} ${link}`;
-  if (hasSponsoredMarker(meta) || isPromotionalContent(meta)) return true;
+  if (hasSponsoredMarker(meta) || isPromotionalContent(meta) || isRewardLinkContent(meta)) return true;
   // El hardware y los requisitos se detectan en el titular: los resúmenes de
   // noticias de juegos mencionan CPU, GPU o SSD de pasada y no deben bloquear.
   if (!isPcHardwareTopic(title)) return false;
