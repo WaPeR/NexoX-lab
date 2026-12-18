@@ -6,7 +6,9 @@ featured: false
 image: "https://www.destructoid.com/wp-content/uploads/2026/12/Civic-Center.jpg?quality=75&"
 imageAlt: ""
 platforms:
-  - "Nintendo Switch"
+  - "PC"
+  - "PlayStation 4"
+  - "Xbox One"
 sourceName: "Destructoid"
 sourceUrl: "https://www.destructoid.com/all-20-polarizer-locations-in-the-division-2-polar-light-event/"
 youtube: ""
