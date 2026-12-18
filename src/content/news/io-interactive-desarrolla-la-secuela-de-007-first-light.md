@@ -1,14 +1,15 @@
 ---
-title: "IO Interactive desarrolla la secuela de 007 First Light"
-description: "La secuela del juego de James Bond supera los 5 millones de copias vendidas y contará con Patrick Gibson de nuevo como Bond"
+title: IO Interactive desarrolla la secuela de 007 First Light
+description: La secuela del juego de James Bond supera los 5 millones de copias
+  vendidas y contará con Patrick Gibson de nuevo como Bond
 date: 2026-12-18T15:34:33.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/img_3211.webp
 imageAlt: ""
 platforms:
-  - "PC"
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/games/action/a-first-light-sequel-is-in-the-works-and-io-interactive-is-making-it/"
+  - PC
+sourceName: PC Gamer
+sourceUrl: https://www.pcgamer.com/games/action/a-first-light-sequel-is-in-the-works-and-io-interactive-is-making-it/
 youtube: ""
 draft: false
 ---
