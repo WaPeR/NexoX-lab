@@ -10,8 +10,6 @@ platforms:
   - "Xbox Series X|S"
   - "Nintendo Switch 2"
   - "PC"
-sourceName: "Gematsu"
-sourceUrl: "https://www.gematsu.com/2026/12/famitsu-sales-12-7-26-12-13-26"
 youtube: ""
 draft: false
 ---

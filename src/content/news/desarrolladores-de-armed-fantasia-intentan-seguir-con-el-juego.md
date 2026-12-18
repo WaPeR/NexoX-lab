@@ -7,8 +7,6 @@ image: "https://assetsio.gnwcdn.com/armed-fantasia_7RU1wFs.jpg?width=690&quality
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/all-hope-is-not-lost-for-wild-arms-successor-armed-fantasia-despite-its-apparent-cancellation-as-its-devs-share-their-intent-to-get-it-made"
 youtube: ""
 draft: false
 ---

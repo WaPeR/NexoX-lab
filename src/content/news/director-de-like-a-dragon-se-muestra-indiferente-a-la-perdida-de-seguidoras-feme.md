@@ -9,8 +9,6 @@ featured: false
 image: https://kotaku.com/app/uploads/2024/11/hbk29wjanytbaokwre7x-1280x720.jpg
 imageAlt: ""
 platforms: []
-sourceName: Kotaku
-sourceUrl: https://kotaku.com/the-head-of-the-like-a-dragon-series-is-totally-cool-if-all-us-women-left-the-fandom-as-long-as-men-replaced-us-2001010367
 youtube: ""
 draft: false
 ---

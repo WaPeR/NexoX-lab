@@ -615,7 +615,7 @@ function yamlString(value) {
   return JSON.stringify(String(value ?? ''));
 }
 
-export function renderDraft({ title, description, date, image, platforms, sourceName, sourceUrl, body, draft = true }) {
+export function renderDraft({ title, description, date, image, platforms, body, draft = true }) {
   const platformList = Array.isArray(platforms) ? platforms.filter(Boolean) : [];
   const platformBlock = platformList.length
     ? `platforms:\n${platformList.map((label) => `  - ${yamlString(label)}`).join('\n')}`
@@ -630,8 +630,6 @@ export function renderDraft({ title, description, date, image, platforms, source
     `image: ${yamlString(image ?? '')}`,
     'imageAlt: ""',
     platformBlock,
-    `sourceName: ${yamlString(sourceName)}`,
-    `sourceUrl: ${yamlString(sourceUrl)}`,
     `youtube: ""`,
     `draft: ${draft ? 'true' : 'false'}`,
     '---',

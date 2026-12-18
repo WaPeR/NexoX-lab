@@ -7,8 +7,6 @@ image: "https://www.videogameschronicle.com/files/2026/11/GTA-6-Xbox.jpg"
 imageAlt: ""
 platforms:
   - "Xbox Series X|S"
-sourceName: "VGC"
-sourceUrl: "https://www.videogameschronicle.com/news/xbox-says-players-are-being-incorrectly-suspended-after-earning-gta-6-achievement-with-swearing-in-its-title/"
 youtube: ""
 draft: false
 ---

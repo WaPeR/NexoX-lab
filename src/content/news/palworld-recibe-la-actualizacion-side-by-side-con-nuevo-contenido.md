@@ -6,8 +6,6 @@ featured: false
 image: "https://www.destructoid.com/wp-content/uploads/2026/12/dbe0833a73631cf8260a4961f13bcde2e1414a95-e1797311815997.png"
 imageAlt: ""
 platforms: []
-sourceName: "Destructoid"
-sourceUrl: "https://www.destructoid.com/palworld-side-by-side-update-patch-notes/"
 youtube: ""
 draft: false
 ---

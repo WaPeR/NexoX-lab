@@ -105,7 +105,7 @@ Reglas estrictas:
 - Usa español de España natural. No emplees "llamado" como sustantivo: escribe "llamamiento" o "petición". Evita calcos como "devs" ("desarrolladores") o "gamers" ("jugadores").
 - El titular debe estar en español, ser natural y descriptivo, con entre 60 y 85 caracteres (nunca menos de 50 ni más de 100). Incluye sujeto, verbo conjugado y un dato concreto: qué ocurre y a qué juego afecta, con el contexto necesario para entender la noticia sin abrirla. Evita titulares telegráficos del tipo "Juego en Plataforma" o "Juego llega a Plataforma" sin más información, y no devuelvas solo el nombre del juego.
 - La descripción debe ser un resumen de una o dos frases, entre 120 y 170 caracteres (nunca menos de 100 ni más de 220). Aporta datos concretos distintos del titular (fecha, plataforma, cifra, estudio o cambio) y explica por qué importa. No repitas el titular ni empieces con "El juego".
-- No incluyas enlaces, listas, encabezados, negritas ni la atribución a la fuente: se añaden automáticamente.
+- No incluyas enlaces, listas, encabezados ni negritas.
 - Devuelve SOLO un objeto JSON válido con las claves "title", "description" y "body". Sin markdown ni texto adicional.`;
 
 function positiveInt(value, fallback) {
@@ -412,7 +412,6 @@ async function main() {
     if (created.length >= MAX_DRAFTS) break;
 
     const sourceUrl = item.link;
-    const sourceName = cleanText(item.source) || 'GameBeeper';
     const originalTitle = cleanText(item.title);
 
     try {
@@ -471,8 +470,6 @@ async function main() {
         date: articleDate,
         image: pickImage(item),
         platforms,
-        sourceName,
-        sourceUrl,
         body,
         draft
       });

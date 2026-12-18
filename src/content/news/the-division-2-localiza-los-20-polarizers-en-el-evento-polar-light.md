@@ -9,8 +9,6 @@ platforms:
   - "PC"
   - "PlayStation 4"
   - "Xbox One"
-sourceName: "Destructoid"
-sourceUrl: "https://www.destructoid.com/all-20-polarizer-locations-in-the-division-2-polar-light-event/"
 youtube: ""
 draft: false
 ---

@@ -9,8 +9,6 @@ imageAlt: ""
 platforms:
   - PC
   - Nintendo Switch 2
-sourceName: Nintendo Life
-sourceUrl: https://www.nintendolife.com/news/2026/12/duskfade-the-beautiful-kingdom-hearts-esque-3d-platformer-is-getting-free-dlc
 draft: false
 ---
 

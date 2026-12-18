@@ -6,8 +6,6 @@ featured: false
 image: "https://kotaku.com/app/uploads/2026/12/big-walk-speech-1280x712.jpg"
 imageAlt: ""
 platforms: []
-sourceName: "Kotaku"
-sourceUrl: "https://kotaku.com/microsoft-responds-to-big-walk-devs-call-to-cancel-game-pass-and-boycott-xbox-we-take-human-rights-seriously-2001007531"
 youtube: ""
 draft: false
 ---

@@ -7,8 +7,6 @@ image: "https://cdn.mos.cms.futurecdn.net/7R8nhv4WxWdUr6a3vxqBKK-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "GamesRadar"
-sourceUrl: "https://www.gamesradar.com/games/rpg/knights-of-the-old-republic-remake-ditches-the-d-and-d-based-combat-of-the-original-and-honestly-good-riddance/"
 youtube: ""
 draft: false
 ---

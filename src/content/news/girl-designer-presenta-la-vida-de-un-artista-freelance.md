@@ -6,8 +6,6 @@ featured: false
 image: "https://s3-igpbucket.s3.eu-west-2.amazonaws.com/wp-content/uploads/2026/12/14135859/Girl-Design-screenshot-2-1024x640.png"
 imageAlt: ""
 platforms: []
-sourceName: "Indie Games Plus"
-sourceUrl: "https://indiegamesplus.com/girl-designer-preview/"
 youtube: ""
 draft: false
 ---

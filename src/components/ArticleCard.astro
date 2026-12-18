@@ -12,10 +12,9 @@ interface Props {
   type: ContentType;
   eager?: boolean;
   compact?: boolean;
-  showSource?: boolean;
 }
 
-const { entry, type, eager = false, compact = false, showSource = true } = Astro.props;
+const { entry, type, eager = false, compact = false } = Astro.props;
 const { id, data } = entry;
 const section = getContentType(type);
 const href = withBase(contentPath(type, id));
@@ -25,7 +24,6 @@ const dateLabel = data.date.toLocaleDateString('es-ES', {
   year: 'numeric',
   timeZone: 'UTC'
 });
-const source = 'sourceName' in data ? data.sourceName?.trim() : '';
 const platforms = (data.platforms ?? []).slice(0, 3);
 ---
 
@@ -48,7 +46,6 @@ const platforms = (data.platforms ?? []).slice(0, 3);
     <span class="eyebrow">{section.singular}</span>
     <p class="meta">
       <time datetime={data.date.toISOString()}>{dateLabel}</time>
-      {showSource && source ? ` · ${source}` : ''}
     </p>
     <h3><a class="card-link" href={href}>{data.title}</a></h3>
     <p class="card-description">{data.description}</p>

@@ -75,8 +75,6 @@ const news = defineCollection({
     image: z.string().nullish(),
     imageAlt: z.string().nullish(),
     platforms: z.array(z.string()).nullish().transform(value => value ?? []),
-    sourceName: z.string().nullish(),
-    sourceUrl: z.string().nullish(),
     youtube: z.string().nullish(),
     draft: z.boolean().default(true)
   })

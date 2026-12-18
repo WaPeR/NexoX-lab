@@ -6,8 +6,6 @@ featured: false
 image: "https://www.destructoid.com/wp-content/uploads/2026/12/2694490_20261212132135_1.png?quality=75&"
 imageAlt: ""
 platforms: []
-sourceName: "Destructoid"
-sourceUrl: "https://www.destructoid.com/all-conquerors-of-wraeclast-challenges-and-rewards-in-path-of-exile-2/"
 youtube: ""
 draft: false
 ---

@@ -10,8 +10,6 @@ image: /images/uploads/img_3189.webp
 imageAlt: ""
 platforms:
   - PC
-sourceName: PC Gamer
-sourceUrl: https://www.pcgamer.com/games/rpg/as-we-wait-the-elder-scrolls-6-the-developers-of-skyrims-best-imitator-have-knocked-out-a-whole-new-game/
 youtube: ""
 draft: false
 ---

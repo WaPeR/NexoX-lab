@@ -6,8 +6,6 @@ featured: false
 image: "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/black-market-connections-art-assassin-s-creed-161-318f8ec3-0613-448d-87d2-0bcc9e95da64-art.jpg"
 imageAlt: ""
 platforms: []
-sourceName: "Polygon"
-sourceUrl: "https://www.polygon.com/magic-arena-pro-tour-qualifiers-best-of-one-pay-to-win/"
 youtube: ""
 draft: false
 ---

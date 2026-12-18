@@ -12,8 +12,6 @@ platforms:
   - "Xbox One"
   - "Nintendo Switch 2"
   - "PC"
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/what-are-we-all-playing-this-weekend-412"
 youtube: ""
 draft: false
 ---

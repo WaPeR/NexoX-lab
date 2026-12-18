@@ -9,8 +9,6 @@ platforms:
   - "PlayStation 5"
   - "Xbox Series X|S"
   - "PC"
-sourceName: "Eurogamer"
-sourceUrl: "https://www.eurogamer.net/nioh-4-interview-fresh-perspective-team-ninja"
 youtube: ""
 draft: false
 ---

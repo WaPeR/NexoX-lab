@@ -8,8 +8,6 @@ image: https://cdn.mos.cms.futurecdn.net/EhGpD2vuiQ5r5PCeBb5dzb-1920-80.jpg
 imageAlt: ""
 platforms:
   - PC
-sourceName: PC Gamer
-sourceUrl: https://www.pcgamer.com/software/ai/ea-says-its-iron-man-game-may-have-used-generative-ai-and-im-pretty-sure-that-means-it-did/
 draft: false
 ---
 

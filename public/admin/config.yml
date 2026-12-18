@@ -232,12 +232,6 @@ collections:
           - Nintendo Switch 2
           - Android
           - iOS
-      - { label: Fuente, name: sourceName, widget: string, required: false }
-      - label: Enlace de la fuente
-        name: sourceUrl
-        widget: string
-        required: false
-        hint: 'Opcional. Enlace completo al anuncio o información original, comenzando por https:// o http://.'
       - label: Enlace de vídeo de YouTube
         name: youtube
         widget: string

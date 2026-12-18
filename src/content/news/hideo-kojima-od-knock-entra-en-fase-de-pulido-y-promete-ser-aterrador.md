@@ -6,8 +6,6 @@ featured: false
 image: "https://images.purexbox.com/f24d68dd844cb/large.jpg"
 imageAlt: ""
 platforms: []
-sourceName: "Pure Xbox"
-sourceUrl: "https://www.purexbox.com/news/2026/12/itll-make-people-afraid-of-the-sound-of-knocking-hideo-kojima-says-od-is-entering-polishing-phase"
 youtube: ""
 draft: false
 ---

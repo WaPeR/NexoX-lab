@@ -12,8 +12,6 @@ platforms:
   - "Xbox One"
   - "Nintendo Switch 2"
   - "PC"
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/sea-of-sorrow-is-an-excitingly-unorthodox-side-voyage-for-hollow-knight-silksong-despite-serving-the-tyranny-of-fishing-minigames"
 youtube: ""
 draft: false
 ---

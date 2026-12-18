@@ -6,8 +6,6 @@ featured: false
 image: "https://www.gamespot.com/wp-content/uploads/2026/12/Opinon_StageTour_20261211_SITE.jpg?w=300"
 imageAlt: ""
 platforms: []
-sourceName: "GameSpot"
-sourceUrl: "https://www.gamespot.com/videos/i-really-want-to-like-stage-tour-but/"
 youtube: ""
 draft: false
 ---

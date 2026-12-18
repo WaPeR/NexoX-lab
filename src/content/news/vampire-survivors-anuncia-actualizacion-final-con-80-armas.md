@@ -14,8 +14,6 @@ platforms:
   - "PC"
   - "Android"
   - "iOS"
-sourceName: "Eurogamer"
-sourceUrl: "https://www.eurogamer.net/vampire-survivors-final-update-expansion-details"
 youtube: ""
 draft: false
 ---

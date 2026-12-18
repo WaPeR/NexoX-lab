@@ -8,8 +8,6 @@ image: /images/uploads/img_3211.webp
 imageAlt: ""
 platforms:
   - PC
-sourceName: PC Gamer
-sourceUrl: https://www.pcgamer.com/games/action/a-first-light-sequel-is-in-the-works-and-io-interactive-is-making-it/
 youtube: ""
 draft: false
 ---

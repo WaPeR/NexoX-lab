@@ -7,8 +7,6 @@ image: "https://cdn.mos.cms.futurecdn.net/sqZHx9rKuPQqd57SCvpfRH-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/games/fps/marathons-fantastic-symbiosis-update-sets-the-stage-for-a-true-bungie-comeback/"
 youtube: ""
 draft: false
 ---

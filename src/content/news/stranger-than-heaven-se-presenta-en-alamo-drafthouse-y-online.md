@@ -9,8 +9,6 @@ platforms:
   - "PlayStation 5"
   - "Xbox Series X|S"
   - "PC"
-sourceName: "Siliconera"
-sourceUrl: "https://www.siliconera.com/stranger-than-heaven-spotlight-will-be-online-and-at-alamo-drafthouse/"
 youtube: ""
 draft: false
 ---

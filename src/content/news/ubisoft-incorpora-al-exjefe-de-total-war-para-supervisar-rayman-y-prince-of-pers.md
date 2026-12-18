@@ -7,8 +7,6 @@ image: "https://assetsio.gnwcdn.com/rayman-legends-retold_0002_cinematic-hero-sh
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/ubisoft-have-brought-aboard-a-former-head-of-total-war-to-oversee-the-likes-of-rayman-beyond-good-evil-and-prince-of-persia"
 youtube: ""
 draft: false
 ---

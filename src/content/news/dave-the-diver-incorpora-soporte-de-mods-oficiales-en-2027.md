@@ -13,8 +13,6 @@ platforms:
   - "PC"
   - "Android"
   - "iOS"
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/dave-the-diver-is-getting-official-mod-support-in-2027-though-the-chaser-to-that-shot-is-the-like-a-dragon-and-godzilla-dlcs-being-delisted-this-month"
 youtube: ""
 draft: false
 ---

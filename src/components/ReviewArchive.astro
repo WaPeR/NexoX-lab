@@ -115,7 +115,7 @@ const jsonld = graph(buildWebsite(Astro.site));
     </header>
     <div class="grid">
       {items.map(({ entry, type }) => (
-        <ArticleCard entry={entry} type={type} showSource={false} />
+        <ArticleCard entry={entry} type={type} />
       ))}
     </div>
     {feed.total === 0 && <p>Estamos preparando las primeras publicaciones. Vuelve pronto.</p>}

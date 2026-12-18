@@ -9,8 +9,6 @@ image: https://cdn.mos.cms.futurecdn.net/rtEXSTFGZzEkLC9GYTpUUW-1920-80.jpg
 imageAlt: ""
 platforms:
   - PC
-sourceName: GamesRadar
-sourceUrl: https://www.gamesradar.com/games/platformer/valve-disables-portal-2-co-op-matchmaking-amid-source-engine-hacking-scare/
 draft: false
 ---
 

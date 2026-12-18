@@ -7,8 +7,6 @@ image: "https://assetsio.gnwcdn.com/the-sunday-papers-big.jpg?width=690&quality=
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/the-sunday-papers-840"
 youtube: ""
 draft: false
 ---

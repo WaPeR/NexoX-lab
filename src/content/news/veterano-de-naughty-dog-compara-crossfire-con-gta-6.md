@@ -6,8 +6,6 @@ featured: false
 image: "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/gta61.JPG"
 imageAlt: ""
 platforms: []
-sourceName: "Polygon"
-sourceUrl: "https://www.polygon.com/crossfire-gta-6-interview-taylor-kurosaki/"
 youtube: ""
 draft: false
 ---

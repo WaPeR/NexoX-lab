@@ -8,8 +8,6 @@ imageAlt: ""
 platforms:
   - "PlayStation 5"
   - "PC"
-sourceName: "Push Square"
-sourceUrl: "https://www.pushsquare.com/news/2026/12/ps5s-nte-adds-spider-man-traversal-before-ananta-teases-biggest-expansion-since-launch"
 youtube: ""
 draft: false
 ---

@@ -7,8 +7,6 @@ image: "https://assetsio.gnwcdn.com/TGA-GTA.jpg?width=690&quality=85&format=jpg&
 imageAlt: ""
 platforms:
   - "VR"
-sourceName: "Eurogamer"
-sourceUrl: "https://www.eurogamer.net/the-game-awards-2026-gta-6-award-winners"
 youtube: ""
 draft: false
 ---

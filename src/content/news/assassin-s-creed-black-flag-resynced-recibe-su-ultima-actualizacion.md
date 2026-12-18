@@ -10,8 +10,6 @@ platforms:
   - PC
   - PlayStation 5
   - Xbox Series X|S
-sourceName: GamesRadar
-sourceUrl: https://www.gamesradar.com/games/assassin-s-creed/assassins-creed-black-flag-resynced-is-getting-one-last-update-and-its-full-of-bug-fixes/
 draft: false
 ---
 

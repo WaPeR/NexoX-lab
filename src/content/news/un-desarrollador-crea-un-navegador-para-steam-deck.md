@@ -7,8 +7,6 @@ image: "https://cdn.mos.cms.futurecdn.net/NJDhk8rUEdhHrZUom3k7WV-1920-80.png"
 imageAlt: ""
 platforms:
   - "Steam Deck"
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/hardware/handheld-gaming-pcs/a-redditor-is-building-a-browser-for-the-steam-deck-on-their-steam-deck-and-it-allows-for-picture-in-picture-while-you-play/"
 youtube: ""
 draft: false
 ---

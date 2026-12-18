@@ -7,8 +7,6 @@ image: "https://cdn.mos.cms.futurecdn.net/A8HTrRsasAGwJ8ZiqVSuBa-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/games/life-sim/mandrake-is-the-only-rural-life-sim-in-which-the-rivers-will-loudly-object-to-overfishing-it-rather-resents-the-whole-affair/"
 youtube: ""
 draft: false
 ---

@@ -7,8 +7,6 @@ image: "https://www.pcgamesn.com/wp-content/sites/pcgamesn/2026/12/The-Cube-welc
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "PCGamesN"
-sourceUrl: "https://www.pcgamesn.com/the-cube/more-time-socializing-shooting"
 youtube: ""
 draft: false
 ---

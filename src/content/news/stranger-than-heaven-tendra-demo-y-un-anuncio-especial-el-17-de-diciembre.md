@@ -7,8 +7,6 @@ featured: false
 image: https://images.pushsquare.com/d9016b42150e7/large.jpg
 imageAlt: ""
 platforms: null
-sourceName: Push Square
-sourceUrl: https://www.pushsquare.com/news/2026/12/stranger-than-heaven-ps5-demo-seemingly-incoming-major-announcement-planned-for-17th-december
 draft: false
 ---
 

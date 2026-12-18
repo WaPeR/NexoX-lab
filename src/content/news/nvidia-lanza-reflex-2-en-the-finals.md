@@ -7,8 +7,6 @@ image: "https://cdn.mos.cms.futurecdn.net/p9g4j3vAuo4CkpWLUeSgKV-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "PC Gamer"
-sourceUrl: "https://www.pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon/"
 youtube: ""
 draft: false
 ---

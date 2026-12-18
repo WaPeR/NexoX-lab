@@ -8,8 +8,6 @@ imageAlt: ""
 platforms:
   - "Nintendo Switch 2"
   - "PC"
-sourceName: "Nintendo Life"
-sourceUrl: "https://www.nintendolife.com/news/2026/12/sin-reloaded-updated-to-version-1-3-here-are-the-full-patch-notes"
 youtube: ""
 draft: false
 ---

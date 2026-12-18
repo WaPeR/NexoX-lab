@@ -7,8 +7,6 @@ image: "https://assetsio.gnwcdn.com/rizz-dungeon-release-date.jpg?width=690&qual
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "Rock Paper Shotgun"
-sourceUrl: "https://www.rockpapershotgun.com/rizz-dungeon-skeleton-key-to-my-hearts-name-still-makes-my-millenial-heart-cringe-but-with-its-release-date-now-in-sight-im-still-looking-forward-to-it"
 youtube: ""
 draft: false
 ---

@@ -10,8 +10,6 @@ platforms:
   - "Xbox Series X|S"
   - "Nintendo Switch 2"
   - "PC"
-sourceName: "Eurogamer"
-sourceUrl: "https://www.eurogamer.net/final-fantasy-7-revelation-specs-250gb-or-more-ssd-gta-6"
 youtube: ""
 draft: false
 ---

@@ -12,8 +12,6 @@ platforms:
   - "Xbox One"
   - "Nintendo Switch 2"
   - "PC"
-sourceName: "Gematsu"
-sourceUrl: "https://www.gematsu.com/2026/12/co-op-platformer-whisk-launches-february-18-2027-for-ps5-xbox-series-switch-2-ps4-xbox-one-switch-and-pc"
 youtube: ""
 draft: false
 ---

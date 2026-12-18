@@ -9,8 +9,6 @@ platforms:
   - "PlayStation 5"
   - "Xbox Series X|S"
   - "PC"
-sourceName: "Gematsu"
-sourceUrl: "https://www.gematsu.com/2026/12/gungrave-gore-blood-heat-launches-march-25-2027"
 youtube: ""
 draft: false
 ---

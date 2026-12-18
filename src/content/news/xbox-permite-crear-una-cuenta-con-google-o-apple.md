@@ -10,8 +10,6 @@ platforms:
   - PC
   - Xbox Series X|S
   - Xbox One
-sourceName: Xbox Wire
-sourceUrl: https://news.xbox.com/en-us/2026/12/07/xbox-sign-in-faster-simpler-apple-google/
 draft: false
 ---
 

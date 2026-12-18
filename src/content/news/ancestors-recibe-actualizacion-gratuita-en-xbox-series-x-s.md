@@ -8,8 +8,6 @@ imageAlt: ""
 platforms:
   - "Xbox Series X|S"
   - "Xbox One"
-sourceName: "Pure Xbox"
-sourceUrl: "https://www.purexbox.com/news/2026/12/heres-what-the-new-ancestors-upgrade-looks-like-on-xbox-series-xs"
 youtube: ""
 draft: false
 ---

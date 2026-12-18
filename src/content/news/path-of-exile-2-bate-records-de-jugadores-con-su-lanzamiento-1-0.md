@@ -7,8 +7,6 @@ image: "https://www.destructoid.com/wp-content/uploads/2026/11/path-of-exile-2-d
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "Destructoid"
-sourceUrl: "https://www.destructoid.com/path-of-exile-2-1-0-records/"
 youtube: ""
 draft: false
 ---

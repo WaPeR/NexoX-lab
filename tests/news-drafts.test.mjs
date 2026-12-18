@@ -404,15 +404,13 @@ test('renderDraft genera un frontmatter legible por el CMS', () => {
     date: '2026-12-09T00:00:00.000Z',
     image: 'https://example.com/foto.jpg',
     platforms: ['PlayStation 5', 'PC'],
-    sourceName: 'Push Square',
-    sourceUrl: 'https://example.com/noticia',
     body: 'Primer párrafo.\n\nSegundo párrafo.'
   });
 
   assert.match(markdown, /^---\n/);
   assert.match(markdown, /\ndraft: true\n/);
   assert.match(markdown, /\nplatforms:\n {2}- "PlayStation 5"\n {2}- "PC"\n/);
-  assert.match(markdown, /\nsourceUrl: "https:\/\/example\.com\/noticia"\n/);
+  assert.doesNotMatch(markdown, /\nsource(Name|Url):/);
   assert.match(markdown, /\nPrimer párrafo\.\n\nSegundo párrafo\.\n$/);
 });
 
@@ -423,8 +421,6 @@ test('renderDraft puede publicar directamente', () => {
     date: '2026-12-09T00:00:00.000Z',
     image: '',
     platforms: [],
-    sourceName: 'Gematsu',
-    sourceUrl: 'https://example.com/noticia',
     body: 'Primer párrafo.\n\nSegundo párrafo.',
     draft: false
   });
@@ -439,13 +435,11 @@ test('el frontmatter generado se puede volver a leer', () => {
     date: '2026-12-09T00:00:00.000Z',
     image: '',
     platforms: [],
-    sourceName: 'GamesRadar',
-    sourceUrl: 'https://example.com/a?b=1',
     body: 'Texto.'
   });
   const parsed = parseFrontmatter(markdown);
   assert.equal(parsed.title, 'Título "especial" con ñ');
-  assert.equal(parsed.sourceUrl, 'https://example.com/a?b=1');
+  assert.equal(parsed.sourceUrl, '');
 });
 
 test('parseFrontmatter devuelve descripción, fecha y estado', () => {

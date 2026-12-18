@@ -7,8 +7,6 @@ image: "https://www.pcgamesn.com/wp-content/sites/pcgamesn/2026/12/path-of-exile
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "PCGamesN"
-sourceUrl: "https://www.pcgamesn.com/path-of-exile-2/1-0-launch-conquerors-league-maps-uniques"
 youtube: ""
 draft: false
 ---

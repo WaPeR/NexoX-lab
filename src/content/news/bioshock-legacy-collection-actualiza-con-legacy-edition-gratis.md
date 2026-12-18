@@ -10,8 +10,6 @@ platforms:
   - "Xbox One"
   - "Nintendo Switch"
   - "PC"
-sourceName: "Gematsu"
-sourceUrl: "https://www.gematsu.com/2026/12/bioshock-the-collection-legacy-edition-updates-now-available"
 youtube: ""
 draft: false
 ---

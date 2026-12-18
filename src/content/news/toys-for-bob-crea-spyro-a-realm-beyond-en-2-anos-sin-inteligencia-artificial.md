@@ -8,8 +8,6 @@ image: /images/uploads/spyro.webp
 imageAlt: ""
 platforms:
   - PC
-sourceName: PC Gamer
-sourceUrl: https://www.pcgamer.com/games/action/spyro-a-realm-beyond-was-made-in-2-years-without-generative-ai-we-move-like-a-speedboat/
 youtube: ""
 draft: false
 ---

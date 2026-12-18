@@ -8,8 +8,6 @@ imageAlt: ""
 platforms:
   - PlayStation 5
   - PC
-sourceName: Gematsu
-sourceUrl: https://www.gematsu.com/2026/12/star-wars-knights-of-the-old-republic-remake-microsoft-store-page-appears-with-trailer-screenshots
 youtube: ""
 draft: false
 ---

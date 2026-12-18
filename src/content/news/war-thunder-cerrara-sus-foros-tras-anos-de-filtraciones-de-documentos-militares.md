@@ -8,8 +8,6 @@ image: https://assetsio.gnwcdn.com/F35.png?width=690&quality=85&format=jpg&auto=
 imageAlt: ""
 platforms:
   - PC
-sourceName: Rock Paper Shotgun
-sourceUrl: https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead
 draft: false
 ---
 

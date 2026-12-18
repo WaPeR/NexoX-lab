@@ -10,8 +10,6 @@ platforms:
   - Xbox Series X|S
   - PC
   - PlayStation 5
-sourceName: Pure Xbox
-sourceUrl: https://www.purexbox.com/news/2026/12/ps5-console-exclusive-cairn-is-making-its-xbox-debut-in-spring-2027
 draft: false
 ---
 

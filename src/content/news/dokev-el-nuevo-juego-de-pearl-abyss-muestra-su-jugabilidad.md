@@ -6,8 +6,6 @@ featured: false
 image: "https://www.destructoid.com/wp-content/uploads/2026/12/DokeV_2026-Screenshot.jpg?resize=1024%2C576"
 imageAlt: ""
 platforms: []
-sourceName: "Destructoid"
-sourceUrl: "https://www.destructoid.com/crimson-desert-devs-dokev-delightfully-outrageous-gameplay-reveal/"
 youtube: ""
 draft: false
 ---

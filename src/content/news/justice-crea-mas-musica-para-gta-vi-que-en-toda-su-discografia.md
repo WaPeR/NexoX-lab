@@ -8,8 +8,6 @@ featured: false
 image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Justice-X-Grand-Theft-Auto-6-art.jpg?quality=90&
 imageAlt: ""
 platforms: []
-sourceName: The Verge
-sourceUrl: https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview
 youtube: ""
 draft: false
 ---

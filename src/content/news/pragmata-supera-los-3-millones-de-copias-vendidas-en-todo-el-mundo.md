@@ -7,8 +7,6 @@ image: "https://images.nintendolife.com/2cf45122337e6/large.jpg"
 imageAlt: ""
 platforms:
   - "Nintendo Switch 2"
-sourceName: "Nintendo Life"
-sourceUrl: "https://www.nintendolife.com/news/2026/12/pragmata-has-just-hit-another-sales-milestone"
 youtube: ""
 draft: false
 ---

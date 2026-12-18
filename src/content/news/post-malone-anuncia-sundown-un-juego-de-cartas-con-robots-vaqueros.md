@@ -7,8 +7,6 @@ image: "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/s
 imageAlt: ""
 platforms:
   - "PC"
-sourceName: "Polygon"
-sourceUrl: "https://www.polygon.com/post-malone-sundown-announcement-context/"
 youtube: ""
 draft: false
 ---

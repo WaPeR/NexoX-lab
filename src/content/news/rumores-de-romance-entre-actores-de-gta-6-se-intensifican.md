@@ -8,8 +8,6 @@ imageAlt: ""
 platforms:
   - "PlayStation 5"
   - "Xbox Series X|S"
-sourceName: "Polygon"
-sourceUrl: "https://www.polygon.com/gta-6-are-jason-lucia-dating-manni-perez-dylan-rourke-tga-2026/"
 youtube: ""
 draft: false
 ---

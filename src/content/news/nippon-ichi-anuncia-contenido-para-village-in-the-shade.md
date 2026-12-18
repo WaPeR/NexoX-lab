@@ -9,8 +9,6 @@ platforms:
   - "PlayStation 5"
   - "Nintendo Switch 2"
   - "PC"
-sourceName: "Gematsu"
-sourceUrl: "https://www.gematsu.com/2026/12/village-in-the-shade-dlc-invasive-species-announced"
 youtube: ""
 draft: false
 ---

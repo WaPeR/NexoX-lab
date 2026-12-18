@@ -12,8 +12,6 @@ platforms:
   - PC
   - Android
   - iOS
-sourceName: Push Square
-sourceUrl: https://www.pushsquare.com/news/2026/12/ananta-will-be-a-ps5-console-exclusive-for-at-least-6-months
 draft: false
 ---
 

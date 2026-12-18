@@ -15,8 +15,6 @@ platforms:
   - "PC"
   - "Android"
   - "iOS"
-sourceName: "Eurogamer"
-sourceUrl: "https://www.eurogamer.net/ali-a-fortnite-infinite-token-video-taken-down-epic"
 youtube: ""
 draft: false
 ---

@@ -6,8 +6,6 @@ featured: false
 image: "https://www.gamespot.com/wp-content/uploads/2026/12/divinity.png?w=300"
 imageAlt: ""
 platforms: []
-sourceName: "GameSpot"
-sourceUrl: "https://www.gamespot.com/articles/after-ai-controversy-divinity-dev-promises-a-big-gameplay-reveal-and-so-many-new-ideas/"
 youtube: ""
 draft: false
 ---

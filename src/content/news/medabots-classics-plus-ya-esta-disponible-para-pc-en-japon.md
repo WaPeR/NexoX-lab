@@ -8,8 +8,6 @@ imageAlt: ""
 platforms:
   - Nintendo Switch
   - PC
-sourceName: Gematsu
-sourceUrl: https://www.gematsu.com/2026/12/medabots-classics-plus-for-pc-now-available-in-japan
 youtube: ""
 draft: false
 ---

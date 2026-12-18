@@ -6,8 +6,6 @@ featured: false
 image: ""
 imageAlt: ""
 platforms: []
-sourceName: "Destructoid"
-sourceUrl: "https://www.destructoid.com/all-tower-boss-pal-breeding-combos-in-palworld/"
 youtube: ""
 draft: false
 ---
