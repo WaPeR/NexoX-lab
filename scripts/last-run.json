@@ -1,17 +1,12 @@
 {
-  "at": "2026-12-18T16:56:54.878Z",
+  "at": "2026-12-18T18:26:36.445Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 382,
+  "feedArticles": 392,
   "candidates": 8,
   "created": [
-    "io-interactive-desarrolla-la-secuela-de-007-first-light"
+    "poncle-lanza-vampire-party-un-juego-de-fiesta-para-cuatro-jugadores-en-pc"
   ],
   "duplicates": [],
-  "failures": [
-    {
-      "title": "3D Metroidvania Moonblade: The Goddess of the Abyss announced for PC",
-      "error": "Titular demasiado genérico"
-    }
-  ]
+  "failures": []
 }
