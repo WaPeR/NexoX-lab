@@ -1,24 +1,12 @@
 {
-  "at": "2026-12-18T13:57:10.404Z",
+  "at": "2026-12-18T15:26:44.706Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 390,
+  "feedArticles": 391,
   "candidates": 8,
   "created": [
-    "girl-designer-presenta-la-vida-de-un-artista-freelance"
+    "monopoly-go-ofrece-enlaces-gratuitos-de-dados-actualizados"
   ],
-  "duplicates": [
-    {
-      "url": "https://www.nintendolife.com/news/2026/12/rayman-legends-retolds-second-update-brings-another-250plus-fixes-here-are-the-patch-notes",
-      "title": "Rayman Legends Retold recibe su segunda actualización con más de 250 correcciones",
-      "similarTo": "Pikmin 4 se actualiza a la versión 2.0.1 con mejoras",
-      "similarToSlug": "pikmin-4-se-actualiza-a-la-version-2-0-1-con-mejoras"
-    }
-  ],
-  "failures": [
-    {
-      "title": "PS Blog Game of the Year 2026: The Winners",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    }
-  ]
+  "duplicates": [],
+  "failures": []
 }
