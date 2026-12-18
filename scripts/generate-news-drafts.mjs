@@ -4,6 +4,7 @@ import path from 'node:path';
 import {
   decodeHtmlEntities,
   detectPlatforms,
+  editorialRank,
   extractArticleText,
   extractJson,
   findSameStory,
@@ -99,6 +100,7 @@ Reglas estrictas:
 - Tono informativo, claro y directo. Sin sensacionalismo ni clickbait.
 - Escribe siempre en español de España, incluidos el titular y la descripción. No uses palabras ni frases en inglés salvo nombres propios de juegos, empresas, plataformas o productos; traduce el resto (por ejemplo, "oneself" → "uno mismo", "gamer" → "jugador").
 - Cíñete a videojuegos y su industria: no escribas sobre gadgets o accesorios de compra, memorias HBM, centros de datos, investigación sobre inteligencia artificial ni ciberseguridad.
+- Línea editorial: prioriza juegos multiplataforma y noticias de Xbox o PC, además de Steam, requisitos y componentes de PC relevantes; no redactes piezas centradas en exclusivas de Nintendo o PlayStation.
 - Descarta el contenido patrocinado, las promociones y las ofertas, así como las noticias de periféricos o componentes de PC (placas base, teclados, ratones, auriculares, monitores, SSD, RAM, GPU, portátiles). Solo se admiten dos excepciones: una caída fuerte del precio de la RAM o el anuncio de una GPU nueva de NVIDIA, AMD o Intel.
 - Usa español de España natural. No emplees "llamado" como sustantivo: escribe "llamamiento" o "petición". Evita calcos como "devs" ("desarrolladores") o "gamers" ("jugadores").
 - El titular debe estar en español, ser natural y descriptivo, con entre 60 y 85 caracteres (nunca menos de 50 ni más de 100). Incluye sujeto, verbo conjugado y un dato concreto: qué ocurre y a qué juego afecta, con el contexto necesario para entender la noticia sin abrirla. Evita titulares telegráficos del tipo "Juego en Plataforma" o "Juego llega a Plataforma" sin más información, y no devuelvas solo el nombre del juego.
@@ -226,7 +228,16 @@ function rankCandidates(articles, state, now) {
       if (!GAMING_SIGNAL.test(`${title} ${summary} ${item.category}`)) return false;
       return summary.length >= 40;
     })
-    .sort((a, b) => b.published - a.published);
+    .map((entry) => ({
+      ...entry,
+      editorial: editorialRank({
+        title: cleanText(entry.item.title),
+        summary: cleanText(entry.item.summary),
+        category: cleanText(entry.item.category)
+      })
+    }))
+    .filter(({ editorial }) => !editorial.deprioritized)
+    .sort((a, b) => b.editorial.tier - a.editorial.tier || b.published - a.published);
 
   const fresh = mapped.filter(({ item }) => isFresh(item.publishedAt, now, MAX_AGE_DAYS));
   const pool = fresh.length >= MAX_DRAFTS ? fresh : mapped;

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   detectPlatforms,
+  editorialRank,
   extractArticleText,
   extractJson,
   findSameStory,
@@ -42,6 +43,8 @@ test('detectPlatforms reconoce plataformas y evita duplicados', () => {
     detectPlatforms('La versión de Steam Deck funciona mejor que en PC'),
     ['Steam Deck']
   );
+  assert.deepEqual(detectPlatforms('Professor Layton and the New World of Steam'), []);
+  assert.deepEqual(detectPlatforms('El juego ya está disponible en Steam'), ['PC']);
   assert.deepEqual(detectPlatforms('Una noticia sin plataformas'), []);
 });
 
@@ -616,4 +619,91 @@ test('no bloquea noticias de videojuegos que mencionan hardware de pasada', () =
 test('detecta los requisitos de un juego sin confundirlos con hardware', () => {
   assert.equal(isGameRequirements('Requisitos de PC de GTA 6: 16 GB de RAM y 150 GB de SSD'), true);
   assert.equal(isGameRequirements('Samsung 990 Pro SSD review'), false);
+});
+
+test('la línea editorial descarta exclusivas de Nintendo y PlayStation', () => {
+  const nintendo = editorialRank({
+    title: 'Nintendo anuncia una edición especial de Switch 2 para The Duskbloods',
+    summary: 'La consola tendrá un diseño inspirado en el juego y llegará en enero.',
+    category: 'Nintendo'
+  });
+  const playstation = editorialRank({
+    title: 'Until Dawn 2 llega en exclusiva a PS5 el próximo mes',
+    summary: 'El terrorífico título de Supermassive Games se estrena en la consola de Sony.',
+    category: 'PlayStation'
+  });
+  const laytonReview = editorialRank({
+    title: 'Review: Professor Layton and the New World of Steam (PS5)',
+    summary: 'El regreso del detective llega por primera vez a una consola de Sony con nuevos puzles.',
+    category: 'Reviews'
+  });
+  const bothConsolesOnly = editorialRank({
+    title: 'El juego llega a PS5 y Nintendo Switch 2 en primavera',
+    summary: 'La aventura está disponible en las dos consolas y anuncia nuevos modos.',
+    category: 'Industry'
+  });
+  assert.equal(nintendo.deprioritized, true);
+  assert.equal(playstation.deprioritized, true);
+  assert.equal(laytonReview.deprioritized, true);
+  assert.equal(bothConsolesOnly.deprioritized, true);
+});
+
+test('descarta una noticia de PlayStation aunque el resumen cite Xbox como comparación', () => {
+  const playstationFocused = editorialRank({
+    title: 'Sony cree que no necesita acelerar la transición a PS6 todavía',
+    summary: 'La PS5 y Xbox Series se lanzaron en 2020 y la compañía prefiere alargar la generación actual.',
+    category: 'Industry'
+  });
+  assert.equal(playstationFocused.deprioritized, true);
+});
+
+test('la línea editorial prioriza multiplataforma, Xbox, PC, Steam y requisitos', () => {
+  const neutral = editorialRank({
+    title: 'Paradox desarrolla Afterworld, un juego postapocalíptico sin juicios',
+    summary: 'El estudio anuncia un nuevo proyecto de mundo abierto para los próximos años.',
+    category: 'Industry'
+  });
+  const multiplatform = editorialRank({
+    title: 'El RPG llegará a PS5, Xbox Series X|S, Switch 2 y PC en 2027',
+    summary: 'El juego de rol se lanza en todas las plataformas con cooperativo para dos jugadores.',
+    category: 'Industry'
+  });
+  const xbox = editorialRank({
+    title: 'Xbox añade nuevos juegos a Game Pass este mes',
+    summary: 'Los suscriptores del servicio podrán jugar a varios estrenos desde el primer día.',
+    category: 'Xbox'
+  });
+  const steam = editorialRank({
+    title: 'Steam mejora la biblioteca familiar con nuevos controles',
+    summary: 'La tienda de Valve actualiza su sistema de préstamo de juegos entre cuentas.',
+    category: 'PC'
+  });
+  const requirements = editorialRank({
+    title: 'Los requisitos de PC de GTA 6 piden 16 GB de RAM y una RTX 4060',
+    summary: 'Rockstar detalla el hardware necesario para mover el juego con fluidez en PC.',
+    category: 'Industry'
+  });
+  assert.equal(multiplatform.deprioritized, false);
+  assert.equal(neutral.deprioritized, false);
+  assert.ok(multiplatform.score > neutral.score);
+  assert.ok(xbox.score > neutral.score);
+  assert.ok(steam.score > neutral.score);
+  assert.ok(requirements.score > neutral.score);
+});
+
+test('la línea editorial permite multiplataforma que también salen en PlayStation o Nintendo', () => {
+  const pcAndPlayStation = editorialRank({
+    title: 'Ananta llegará a PS5 y PC el 15 de enero',
+    summary: 'El RPG de mundo abierto de NetEase confirma su fecha de lanzamiento en ambas plataformas.',
+    category: 'Industry'
+  });
+  const pcAndSwitch = editorialRank({
+    title: 'Medabots Classics Plus ya está disponible para PC y Nintendo Switch',
+    summary: 'El recopilatorio llega a Steam y a la consola de Nintendo con ocho juegos clásicos.',
+    category: 'Industry'
+  });
+  assert.equal(pcAndPlayStation.deprioritized, false);
+  assert.equal(pcAndSwitch.deprioritized, false);
+  assert.equal(pcAndPlayStation.hasPC, true);
+  assert.equal(pcAndSwitch.hasPC, true);
 });

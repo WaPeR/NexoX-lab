@@ -26,7 +26,8 @@ const PLATFORM_RULES = [
   [/\bnintendo\s*switch\b|\bswitch\b/i, 'Nintendo Switch'],
   [/\bsteam\s*deck\b/i, 'Steam Deck'],
   [/\bmeta\s*quest\b|\boculus\b|\bvr\b/i, 'VR'],
-  [/\bpc\b|\bsteam\b|\bwindows\b/i, 'PC'],
+  // «World of Steam» es parte de un título de juego, no la plataforma.
+  [/(?<!of )\bpc\b|(?<!of )\bsteam\b|\bwindows\b/i, 'PC'],
   [/\bandroid\b/i, 'Android'],
   [/\bios\b|\biphone\b|\bipad\b/i, 'iOS']
 ];
@@ -309,6 +310,96 @@ export function isBlockedCommercialTopic({ title = '', summary = '', link = '' }
   // noticias de juegos mencionan CPU, GPU o SSD de pasada y no deben bloquear.
   if (!isPcHardwareTopic(title)) return false;
   return !isHardwareException(meta) && !isGameRequirements(title);
+}
+
+// Línea editorial: menos peso a lo exclusivo de Nintendo y PlayStation y
+// preferencia por juegos multiplataforma, Xbox, PC, Steam, requisitos y
+// componentes de PC relevantes.
+const NINTENDO_BRAND =
+  /\b(nintendo|mario|zelda|pok[eé]mon|metroid|kirby|fire emblem|xenoblade|splatoon|animal crossing|pikmin|donkey kong|yoshi|smash bros|joy-?con)\b/i;
+const PLAYSTATION_BRAND =
+  /\b(playstation|ps5|ps4|ps vr|psvr|sony|dualsense|ps plus|psn|state of play|ps studios)\b/i;
+
+export function editorialRank({ title = '', summary = '', category = '' } = {}) {
+  const meta = `${title} ${summary}`;
+  const platforms = detectPlatforms(meta);
+  const isNintendo = (label) => label.startsWith('Nintendo');
+  const isPlayStation = (label) => label.startsWith('PlayStation');
+  const hasNintendo =
+    platforms.some(isNintendo) || category === 'Nintendo' || NINTENDO_BRAND.test(meta);
+  const hasPlayStation =
+    platforms.some(isPlayStation) || category === 'PlayStation' || PLAYSTATION_BRAND.test(meta);
+  const hasXbox =
+    platforms.some((label) => label.startsWith('Xbox')) ||
+    category === 'Xbox' ||
+    /\bxbox\b/i.test(meta);
+  const hasPC =
+    platforms.some((label) => label === 'PC' || label === 'Steam Deck') ||
+    category === 'PC' ||
+    /\b(pc|windows|epic games store|gog)\b/i.test(meta);
+  const hasOtherPlatform = platforms.some((label) => !isNintendo(label) && !isPlayStation(label));
+
+  // Si el titular ya identifica la noticia como de Nintendo o PlayStation y no
+  // abre a PC o Xbox, se descarta aunque el resumen mencione otras consolas
+  // solo como comparación (por ejemplo, una noticia sobre PS6 que cita Xbox).
+  const titlePlatforms = detectPlatforms(title);
+  const titleConsoleBrand =
+    titlePlatforms.some((label) => isNintendo(label) || isPlayStation(label)) ||
+    NINTENDO_BRAND.test(title) ||
+    PLAYSTATION_BRAND.test(title);
+  const titlePreferredPlatform =
+    titlePlatforms.some((label) => label === 'PC' || label === 'Steam Deck' || label.startsWith('Xbox')) ||
+    /\b(pc|windows|epic games store|gog|xbox)\b/i.test(title);
+  const explicitConsoleTitle = titleConsoleBrand && !titlePreferredPlatform;
+  const consoleExclusive =
+    explicitConsoleTitle ||
+    ((hasNintendo || hasPlayStation) && !hasPC && !hasXbox && !hasOtherPlatform);
+  const steam = /\bsteam\b/i.test(meta);
+  const requirements = isGameRequirements(meta);
+  const components = !requirements && isPcHardwareTopic(meta) && isHardwareException(meta);
+
+  if (consoleExclusive) {
+    return {
+      deprioritized: true,
+      tier: 0,
+      score: -1,
+      platforms,
+      hasPC,
+      hasXbox,
+      hasNintendo,
+      hasPlayStation,
+      steam,
+      requirements,
+      components
+    };
+  }
+
+  const hasPreferredPlatform = hasPC || hasXbox;
+  const multiplatform = platforms.length >= 2;
+  let score = 0;
+  if (hasPreferredPlatform && multiplatform) score += 60;
+  else if (hasPreferredPlatform) score += 45;
+  else if (multiplatform) score += 30;
+  else score += 10;
+  if (steam) score += 8;
+  if (requirements) score += 12;
+  if (components) score += 6;
+  if (category === 'PC' || category === 'Xbox') score += 6;
+  const tier = hasPreferredPlatform || multiplatform || requirements || components ? 2 : 1;
+
+  return {
+    deprioritized: false,
+    tier,
+    score,
+    platforms,
+    hasPC,
+    hasXbox,
+    hasNintendo,
+    hasPlayStation,
+    steam,
+    requirements,
+    components
+  };
 }
 
 export function sanitizeJsonControlChars(text) {
