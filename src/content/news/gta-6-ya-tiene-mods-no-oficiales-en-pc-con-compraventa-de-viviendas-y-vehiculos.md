@@ -9,7 +9,7 @@ platforms:
   - "PlayStation 5"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Aunque Grand Theft Auto 6 no ha sido lanzado oficialmente en PC, ya hay versiones no oficiales que permiten a los jugadores disfrutar del juego en esta plataforma. Gracias a la filtración de una versión de Xbox, los modders han podido crear versiones no oficiales del juego que incluyen características como la compraventa de viviendas y la adopción de mascotas.
