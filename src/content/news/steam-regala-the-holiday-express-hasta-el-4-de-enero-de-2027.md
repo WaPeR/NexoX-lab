@@ -6,7 +6,7 @@ featured: false
 image: "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/06/polygon-steam-stock-art-space.jpg"
 imageAlt: ""
 platforms:
-  - "Steam Deck"
+  - "PC"
 youtube: ""
 draft: false
 ---
