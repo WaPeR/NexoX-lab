@@ -1,12 +1,13 @@
 ---
-title: "Dean Hall lanza Torpedia, un juego de gestión de submarinos"
-description: "Desarrollado en nueve años, Torpedia sale en acceso temprano en la plataforma Ahwoo, con un modelo de revenue distinto"
+title: Dean Hall lanza Torpedia, un juego de gestión de submarinos
+description: Desarrollado en nueve años, Torpedia sale en acceso temprano en la
+  plataforma Ahwoo, con un modelo de revenue distinto
 date: 2026-12-19T00:11:02.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/torpedia.webp
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
 draft: false
 ---
