@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, en la semana previa a Navidad, el número de lanzamientos de juegos es menor, pero en este caso, hay nueve juegos que llegarán a Xbox entre el 21 y el 25 de diciembre. Estos juegos ofrecen una variedad de opciones para los jugadores, desde estrategia hasta aventuras.
