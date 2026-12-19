@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildPublishQueue,
   detectPlatforms,
+  duePublishItems,
   editorialRank,
   extractArticleText,
   extractJson,
@@ -14,6 +16,8 @@ import {
   isNearDuplicate,
   isPromotionalContent,
   isSameStory,
+  markArticlePublished,
+  nextPublishSlots,
   parseFrontmatter,
   recoverArticle,
   renderDraft,
@@ -782,4 +786,82 @@ test('la línea editorial permite multiplataforma que también salen en PlayStat
   assert.equal(pcAndSwitch.deprioritized, false);
   assert.equal(pcAndPlayStation.hasPC, true);
   assert.equal(pcAndSwitch.hasPC, true);
+});
+
+test('nextPublishSlots reparte 4 noticias en las franjas de manana y de tarde', () => {
+  // 07:30 en Madrid (CET, UTC+1) -> 08:00, 10:00, 12:00 y 14:00.
+  assert.deepEqual(nextPublishSlots(new Date('2026-12-19T06:30:00.000Z'), 4), [
+    '2026-12-19T07:00:00.000Z',
+    '2026-12-19T09:00:00.000Z',
+    '2026-12-19T11:00:00.000Z',
+    '2026-12-19T13:00:00.000Z'
+  ]);
+  // 15:30 en Madrid -> 16:00, 18:00, 20:00 y 22:00.
+  assert.deepEqual(nextPublishSlots(new Date('2026-12-19T14:30:00.000Z'), 4), [
+    '2026-12-19T15:00:00.000Z',
+    '2026-12-19T17:00:00.000Z',
+    '2026-12-19T19:00:00.000Z',
+    '2026-12-19T21:00:00.000Z'
+  ]);
+  // Horario de verano (CEST, UTC+2): 07:30 -> 08:00 es 06:00 UTC.
+  assert.deepEqual(nextPublishSlots(new Date('2027-07-01T05:30:00.000Z'), 2), [
+    '2027-07-01T06:00:00.000Z',
+    '2027-07-01T08:00:00.000Z'
+  ]);
+  // Si se acaban las franjas del dia, continua al dia siguiente.
+  assert.deepEqual(nextPublishSlots(new Date('2026-12-19T20:30:00.000Z'), 2), [
+    '2026-12-19T21:00:00.000Z',
+    '2026-12-20T07:00:00.000Z'
+  ]);
+  assert.deepEqual(nextPublishSlots(new Date('2026-12-19T06:30:00.000Z'), 0), []);
+});
+
+test('duePublishItems devuelve solo las noticias programadas cuya hora ya llego', () => {
+  const queue = [
+    { slug: 'tercera', publishAt: '2026-12-19T11:00:00.000Z' },
+    { slug: 'primera', publishAt: '2026-12-19T07:00:00.000Z' },
+    { slug: 'segunda', publishAt: '2026-12-19T09:00:00.000Z' }
+  ];
+  const due = duePublishItems(queue, new Date('2026-12-19T09:00:30.000Z'));
+  assert.deepEqual(due.map((item) => item.slug), ['primera', 'segunda']);
+  assert.deepEqual(duePublishItems(queue, new Date('2026-12-19T06:59:00.000Z')), []);
+  assert.deepEqual(duePublishItems([], new Date()), []);
+});
+
+test('buildPublishQueue ordena, deduplica y descarta entradas invalidas', () => {
+  const queue = buildPublishQueue(
+    [
+      { slug: 'b', publishAt: '2026-12-19T09:00:00.000Z' },
+      { slug: 'a', publishAt: '2026-12-19T09:00:00.000Z' },
+      { slug: 'b', publishAt: '2026-12-19T09:00:00.000Z' },
+      { slug: '', publishAt: '2026-12-19T09:00:00.000Z' },
+      { slug: 'c', publishAt: 'no-es-una-fecha' }
+    ],
+    new Date('2026-12-19T06:30:00.000Z')
+  );
+  assert.equal(queue.version, 1);
+  assert.deepEqual(queue.items, [
+    { slug: 'a', publishAt: '2026-12-19T09:00:00.000Z' },
+    { slug: 'b', publishAt: '2026-12-19T09:00:00.000Z' }
+  ]);
+});
+
+test('markArticlePublished pasa el borrador a publicado sin tocar el cuerpo', () => {
+  const draft = renderDraft({
+    title: 'Titulo de prueba',
+    description: 'Descripcion de prueba con datos.',
+    date: '2026-12-19T06:30:00.000Z',
+    image: 'https://example.com/foto.jpg',
+    platforms: ['PC'],
+    body: 'Primer parrafo.\n\nSegundo parrafo.',
+    draft: true
+  });
+  const published = markArticlePublished(draft);
+  assert.ok(published);
+  assert.match(published, /\ndraft: false\n/);
+  assert.doesNotMatch(published, /\ndraft: true\n/);
+  assert.match(published, /Primer parrafo\.\n\nSegundo parrafo\.\n$/);
+  assert.equal(parseFrontmatter(published).draft, false);
+  assert.equal(markArticlePublished(published), published);
+  assert.equal(markArticlePublished('sin frontmatter'), null);
 });

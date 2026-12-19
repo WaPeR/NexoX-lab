@@ -706,3 +706,103 @@ export function parseFrontmatter(content) {
     sourceUrl: parseScalar(fields.sourceUrl)
   };
 }
+
+// Publicación programada: cada tanda de noticias se reparte en las franjas de
+// las 08:00 a las 14:00 o de las 16:00 a las 22:00 (hora de Madrid).
+const MADRID_TIME_ZONE = 'Europe/Madrid';
+const PUBLISH_SLOT_MINUTES = [480, 600, 720, 840, 960, 1080, 1200, 1320];
+
+function madridWallClock(date) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: MADRID_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).formatToParts(date);
+  const read = (type) => Number(parts.find((part) => part.type === type)?.value ?? 0);
+  return { year: read('year'), month: read('month'), day: read('day'), hour: read('hour'), minute: read('minute') };
+}
+
+function madridLocalToUtc(year, month, day, hour, minute) {
+  const target = Date.UTC(year, month - 1, day, hour, minute);
+  let timestamp = target;
+  for (let i = 0; i < 2; i += 1) {
+    const wall = madridWallClock(new Date(timestamp));
+    const rendered = Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute);
+    timestamp += target - rendered;
+  }
+  return new Date(timestamp);
+}
+
+export function nextPublishSlots(now = new Date(), count = 4) {
+  const total = Math.max(0, Math.trunc(Number(count) || 0));
+  const slots = [];
+  if (total === 0) return slots;
+  const start = now instanceof Date ? now : new Date(now);
+  if (!Number.isFinite(start.getTime())) return slots;
+
+  const wall = madridWallClock(start);
+  const startMinutes = wall.hour * 60 + wall.minute;
+  const startDay = Date.UTC(wall.year, wall.month - 1, wall.day);
+
+  for (let dayOffset = 0; slots.length < total && dayOffset < 60; dayOffset += 1) {
+    const day = new Date(startDay + dayOffset * 24 * 60 * 60 * 1000);
+    for (const slotMinutes of PUBLISH_SLOT_MINUTES) {
+      if (dayOffset === 0 && slotMinutes <= startMinutes) continue;
+      const slot = madridLocalToUtc(
+        day.getUTCFullYear(),
+        day.getUTCMonth() + 1,
+        day.getUTCDate(),
+        Math.floor(slotMinutes / 60),
+        slotMinutes % 60
+      );
+      if (slot.getTime() > start.getTime()) {
+        slots.push(slot.toISOString());
+        if (slots.length >= total) break;
+      }
+    }
+  }
+
+  return slots;
+}
+
+export function buildPublishQueue(items, now = new Date()) {
+  const unique = new Map();
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || typeof item.slug !== 'string' || !item.slug.trim()) continue;
+    const dueAt = Date.parse(item.publishAt);
+    if (!Number.isFinite(dueAt)) continue;
+    unique.set(item.slug, { slug: item.slug, publishAt: new Date(dueAt).toISOString() });
+  }
+  const sorted = [...unique.values()].sort(
+    (a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt) || a.slug.localeCompare(b.slug)
+  );
+  const stamp = now instanceof Date ? now : new Date(now);
+  return {
+    version: 1,
+    updatedAt: Number.isFinite(stamp.getTime()) ? stamp.toISOString() : new Date().toISOString(),
+    items: sorted
+  };
+}
+
+export function duePublishItems(items, now = new Date()) {
+  const limit = (now instanceof Date ? now : new Date(now)).getTime();
+  if (!Number.isFinite(limit)) return [];
+  return buildPublishQueue(items, now)
+    .items.filter((item) => Date.parse(item.publishAt) <= limit);
+}
+
+export function markArticlePublished(markdown) {
+  const text = String(markdown ?? '');
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return null;
+  if (/^draft:\s*true\s*$/m.test(match[1])) {
+    const frontmatter = match[1].replace(/^draft:\s*true\s*$/m, 'draft: false');
+    return `---\n${frontmatter}\n---${text.slice(match[0].length)}`;
+  }
+  if (/^draft:\s*false\s*$/m.test(match[1])) return text;
+  return null;
+}

@@ -2,6 +2,7 @@ import { writeFile, readFile, readdir, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {
+  buildPublishQueue,
   decodeHtmlEntities,
   detectPlatforms,
   editorialRank,
@@ -12,6 +13,7 @@ import {
   isBlockedCommercialTopic,
   isFresh,
   isNearDuplicate,
+  nextPublishSlots,
   parseFrontmatter,
   renderDraft,
   slugify,
@@ -24,10 +26,14 @@ const FEED_URL = process.env.NEWS_FEED_URL || 'https://gamebeeper.gg/feed.json';
 const NEWS_DIR = path.resolve('src/content/news');
 const PROCESSED_FILE = path.resolve('scripts/processed-news.json');
 const LAST_RUN_FILE = path.resolve('scripts/last-run.json');
+const QUEUE_FILE = path.resolve('scripts/publish-queue.json');
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const PUBLISH = ['1', 'true', 'yes'].includes(String(process.env.PUBLISH ?? '').toLowerCase());
-const MAX_DRAFTS = positiveInt(process.env.MAX_DRAFTS, 5);
+// Tanda automática: crea las noticias como borradores y las reparte en las
+// próximas franjas de publicación (08:00, 10:00, 12:00 y 14:00 o las de tarde).
+const QUEUED = ['1', 'true', 'yes'].includes(String(process.env.QUEUED ?? '').toLowerCase());
+const MAX_DRAFTS = positiveInt(process.env.MAX_DRAFTS, 4);
 const MAX_AGE_DAYS = positiveInt(process.env.MAX_AGE_DAYS, 5);
 const MAX_PER_SOURCE = positiveInt(process.env.MAX_PER_SOURCE, 2);
 const MAX_PER_CATEGORY = positiveInt(process.env.MAX_PER_CATEGORY, 3);
@@ -181,6 +187,22 @@ async function loadProcessedState() {
   }
 
   return { ...state, existingSlugs };
+}
+
+async function loadPublishQueue() {
+  if (!existsSync(QUEUE_FILE)) return [];
+  try {
+    const raw = await readFile(QUEUE_FILE, 'utf8');
+    const data = JSON.parse(raw.replace(/^\uFEFF/, ''));
+    return Array.isArray(data?.items) ? data.items : [];
+  } catch (error) {
+    console.warn(`No se pudo leer ${QUEUE_FILE}: ${error.message}`);
+    return [];
+  }
+}
+
+async function savePublishQueue(items, now) {
+  await writeFile(QUEUE_FILE, `${JSON.stringify(buildPublishQueue(items, now), null, 2)}\n`, 'utf8');
 }
 
 async function saveProcessedState(state) {
@@ -371,6 +393,8 @@ function pickImage(item) {
 async function main() {
   const now = Date.now();
   const state = await loadProcessedState();
+  const queuedSlots = QUEUED ? nextPublishSlots(new Date(now), MAX_DRAFTS) : [];
+  const queuedItems = [];
 
   console.log(`URLs ya procesadas: ${state.processedUrls.size}`);
   console.log(`Títulos de referencia: ${state.processedTitles.length}`);
@@ -460,7 +484,7 @@ async function main() {
         continue;
       }
 
-      const draft = !PUBLISH;
+      const draft = QUEUED || !PUBLISH;
       const slug = uniqueSlug(slugify(article.title), state.existingSlugs);
       const platforms = detectPlatforms(
         `${originalTitle} ${cleanText(item.summary)} ${cleanText(item.category)} ${articleText}`
@@ -484,6 +508,11 @@ async function main() {
       state.recentStories.push({ slug, title: article.title, description: article.description, date: articleDate, draft });
       created.push(slug);
 
+      if (QUEUED) {
+        const publishAt = queuedSlots[created.length - 1];
+        if (publishAt) queuedItems.push({ slug, publishAt });
+      }
+
       console.log(`${draft ? 'Creado (borrador)' : 'Publicada'}: ${slug}`);
 
       if (created.length < MAX_DRAFTS && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS);
@@ -496,14 +525,23 @@ async function main() {
   const summary = {
     at: new Date().toISOString(),
     requested: MAX_DRAFTS,
-    published: PUBLISH,
+    published: !QUEUED && PUBLISH,
     feedArticles: articles.length,
     candidates: candidates.length,
     created,
+    scheduled: queuedItems,
     duplicates,
     failures: failures.map((failure) => ({ title: failure.title, error: failure.error }))
   };
   await writeFile(LAST_RUN_FILE, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
+
+  if (queuedItems.length > 0) {
+    const existingQueue = await loadPublishQueue();
+    await savePublishQueue([...existingQueue, ...queuedItems], new Date());
+    for (const entry of queuedItems) {
+      console.log(`Programada: ${entry.slug} → ${entry.publishAt}`);
+    }
+  }
 
   if (created.length > 0 || duplicates.length > 0) {
     await saveProcessedState(state);
