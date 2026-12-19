@@ -1,14 +1,18 @@
 {
-  "at": "2026-12-19T07:27:12.653Z",
+  "at": "2026-12-19T08:57:21.744Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 392,
+  "feedArticles": 396,
   "candidates": 8,
   "created": [
-    "dean-hall-lanza-torpedia-un-juego-de-gestion-de-submarinos"
+    "valve-cancela-steam-next-fest-y-rechaza-eventos-alternativos"
   ],
   "duplicates": [],
   "failures": [
+    {
+      "title": "What are we all playing this weekend?",
+      "error": "Cuerpo con menos de 4 párrafos"
+    },
     {
       "title": "5 Perfect PS Vita Games That Slipped Out of Everyone’s Memory",
       "error": "Titular demasiado genérico"
