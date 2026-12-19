@@ -1,21 +1,36 @@
 {
-  "at": "2026-12-19T08:57:21.744Z",
+  "at": "2026-12-19T10:28:39.207Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 396,
+  "feedArticles": 394,
   "candidates": 8,
   "created": [
-    "valve-cancela-steam-next-fest-y-rechaza-eventos-alternativos"
+    "outbreak-vengeance-ya-esta-disponible-en-xbox-series-x-s"
   ],
-  "duplicates": [],
+  "duplicates": [
+    {
+      "url": "https://www.ign.com/articles/vampire-survivors-developer-poncle-suddenly-releases-vampire-party-for-free-on-steam",
+      "title": "Poncle lanza Vampire Party de forma gratuita en Steam",
+      "similarTo": "Poncle lanza Vampire Party, un juego de fiesta para cuatro jugadores en PC",
+      "similarToSlug": "poncle-lanza-vampire-party-un-juego-de-fiesta-para-cuatro-jugadores-en-pc"
+    }
+  ],
   "failures": [
     {
       "title": "What are we all playing this weekend?",
-      "error": "Cuerpo con menos de 4 párrafos"
+      "error": "Titular duplicado tras la traducción"
     },
     {
       "title": "5 Perfect PS Vita Games That Slipped Out of Everyone’s Memory",
       "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Dumpster Gang on PC: “Trash Talking” With Creators of the Viral Raccoon Game",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Steam won't allow third-party events to fill in for the cancelled Next Fest because of the same 'build review process and backlog' that caused the Next Fest to be cancelled in the first place",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     }
   ]
 }
