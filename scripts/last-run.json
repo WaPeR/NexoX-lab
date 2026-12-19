@@ -1,20 +1,16 @@
 {
-  "at": "2026-12-18T19:58:09.306Z",
+  "at": "2026-12-19T05:56:59.330Z",
   "requested": 1,
   "published": true,
-  "feedArticles": 391,
+  "feedArticles": 392,
   "candidates": 8,
   "created": [
-    "epic-elimina-palworld-de-su-tienda-tras-solo-3-dias"
+    "steam-regala-the-holiday-express-hasta-el-4-de-enero-de-2027"
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "200+ Xbox Games Are Reduced By 90-95% In The Xbox Countdown Sale 2026",
-      "error": "Titular cortado a mitad de frase"
-    },
-    {
-      "title": "GTA 6′s Unofficial PC Ports Already Have Mods Adding Home Ownership, Star Wars Vehicles, And More",
+      "title": "5 Perfect PS Vita Games That Slipped Out of Everyone’s Memory",
       "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     }
   ]
