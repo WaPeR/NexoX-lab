@@ -309,9 +309,26 @@ export function isRewardLinkContent(text) {
   return REWARD_LINK_CONTENT.test(String(text ?? ''));
 }
 
+// Regalos, juegos gratis por tiempo limitado y rebajas: contenido promocional,
+// no una noticia. No debe confundirse con una actualización o demo gratuita ni
+// con el lanzamiento de un juego free-to-play.
+const GIVEAWAY_DISCOUNT_CONTENT =
+  /\b(?:steam|epic(?: games)?|gog|prime gaming|tienda)\s+regala(?:n)?\b|\bregala(?:n)?\b[\s\S]{0,160}\b(?:gratis|gratuit[oa]s?)\b|\b(?:reclama(?:r|d[oa]s?)?|obt[eé]n|obtener|consigue|conseguir|descarga(?:r|d[oa]s?)?|canjea(?:r|d[oa]s?)?)\b[\s\S]{0,60}\b(?:gratis|gratuit[oa]s?)\b|\bgratis\b[\s\S]{0,40}\b(?:en|para|hasta)\s+(?:steam|epic games(?: store)?|gog(?:\.com)?|prime gaming|playstation plus|xbox game pass)\b|\b(?:free (?:game|games|giveaway|copy|copies|weekend|download|dlc|bundle|to keep)|free-to-keep|game giveaway|giveaway)\b|\b(?:claim|grab|get|download)\b[\s\S]{0,40}\bfor free\b|\b(?:is|are|now)\s+free\s+(?:on|at|for|to (?:keep|claim))\b|\b(?:descuentos?|rebajas?|ofertas?|promoci[oó]n(?:es)?)\b[\s\S]{0,30}\b\d+\s*%|\b\d+\s*%\s*(?:de\s+descuento|off)\b|\b(?:descuentos?|rebajas?|ofertas?)\b[\s\S]{0,30}\b(?:de\s+steam|en\s+steam)\b|\b(?:steam|epic|gog|winter|summer|spring|autumn|holiday|seasonal)\s+(?:sale|sales|rebajas?)\b|\bventa\s+de\s+(?:invierno|verano|primavera|otoño)\b|\brebajas?\s+de\s+steam\b/i;
+
+export function isGiveawayOrDiscountContent(text) {
+  return GIVEAWAY_DISCOUNT_CONTENT.test(String(text ?? ''));
+}
+
 export function isBlockedCommercialTopic({ title = '', summary = '', link = '' } = {}) {
   const meta = `${title} ${summary} ${link}`;
-  if (hasSponsoredMarker(meta) || isPromotionalContent(meta) || isRewardLinkContent(meta)) return true;
+  if (
+    hasSponsoredMarker(meta) ||
+    isPromotionalContent(meta) ||
+    isRewardLinkContent(meta) ||
+    isGiveawayOrDiscountContent(meta)
+  ) {
+    return true;
+  }
   // El hardware y los requisitos se detectan en el titular: los resúmenes de
   // noticias de juegos mencionan CPU, GPU o SSD de pasada y no deben bloquear.
   if (!isPcHardwareTopic(title)) return false;

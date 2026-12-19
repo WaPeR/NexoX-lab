@@ -637,6 +637,61 @@ test('bloquea noticias de enlaces, códigos y recompensas gratuitas', () => {
   assert.equal(commercialBlocked('La demo gratuita ya está disponible en Steam'), false);
 });
 
+test('bloquea regalos, juegos gratis por tiempo limitado y rebajas', () => {
+  assert.equal(
+    commercialBlocked(
+      'Steam regala The Holiday Express hasta el 4 de enero de 2027',
+      'Disfruta de un simulador de trenes navideño de 2013 gratis en Steam hasta el 4 de enero de 2027, sin necesidad de comprar el juego base Train Simulator Classic'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked(
+      'Epic Games regala un juego misterioso esta semana',
+      'Reclama gratis el título hasta el jueves.'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked('Steam regala un juego de puzles este fin de semana'),
+    true
+  );
+  assert.equal(
+    commercialBlocked(
+      'Epic Games Store has a new free game to claim',
+      'Grab it for free until next Thursday.'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked(
+      'Las rebajas de invierno de Steam ya están activas',
+      'Descuentos de hasta el 80% en miles de juegos.'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked('El juego está gratis en Steam hasta el 10 de enero'),
+    true
+  );
+  assert.equal(
+    commercialBlocked('Steam Next Fest anuncia su próxima edición para febrero'),
+    false
+  );
+  assert.equal(
+    commercialBlocked('El juego recibe una expansión gratuita con nuevas misiones'),
+    false
+  );
+  assert.equal(
+    commercialBlocked('Nuevo juego free-to-play llega a PC el próximo mes'),
+    false
+  );
+  assert.equal(
+    commercialBlocked('Xbox Game Pass añade cinco juegos en enero'),
+    false
+  );
+});
+
 test('detecta los requisitos de un juego sin confundirlos con hardware', () => {
   assert.equal(isGameRequirements('Requisitos de PC de GTA 6: 16 GB de RAM y 150 GB de SSD'), true);
   assert.equal(isGameRequirements('Samsung 990 Pro SSD review'), false);
