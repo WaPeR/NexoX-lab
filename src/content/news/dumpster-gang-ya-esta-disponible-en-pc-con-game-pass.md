@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 En este juego de mundo abierto y cooperativo, los jugadores pueden controlar a un grupo de mapaches traviesos que causan estragos en el mundo humano.
