@@ -11,7 +11,7 @@ platforms:
   - "Xbox Series X|S"
   - "Xbox One"
   - "Nintendo Switch 2"
-  - "Steam Deck"
+  - "PC"
   - "PC"
   - "Android"
   - "iOS"

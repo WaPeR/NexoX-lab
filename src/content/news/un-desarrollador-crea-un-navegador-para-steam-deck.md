@@ -6,7 +6,7 @@ featured: false
 image: "https://cdn.mos.cms.futurecdn.net/NJDhk8rUEdhHrZUom3k7WV-1920-80.png"
 imageAlt: ""
 platforms:
-  - "Steam Deck"
+  - "PC"
 youtube: ""
 draft: false
 ---

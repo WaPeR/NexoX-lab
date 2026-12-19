@@ -6,7 +6,8 @@ featured: false
 image: "https://assetsio.gnwcdn.com/TGA-GTA.jpg?width=690&quality=85&format=jpg&auto=webp"
 imageAlt: ""
 platforms:
-  - "VR"
+  - "PlayStation 5"
+  - "Xbox Series X|S"
 youtube: ""
 draft: false
 ---

@@ -24,8 +24,8 @@ const PLATFORM_RULES = [
   [/\bxbox\s*one\b/i, 'Xbox One'],
   [/\bnintendo\s*switch\s*2\b|\bswitch\s*2\b/i, 'Nintendo Switch 2'],
   [/\bnintendo\s*switch\b|\bswitch\b/i, 'Nintendo Switch'],
-  [/\bsteam\s*deck\b/i, 'Steam Deck'],
-  [/\bmeta\s*quest\b|\boculus\b|\bvr\b/i, 'VR'],
+  // Steam Deck es un PC y no tiene ficha propia en la taxonomía del sitio.
+  [/\bsteam\s*deck\b/i, 'PC'],
   // «World of Steam» es parte de un título de juego, no la plataforma.
   [/(?<!of )\bpc\b|(?<!of )\bsteam\b|\bwindows\b/i, 'PC'],
   [/\bandroid\b/i, 'Android'],
@@ -225,9 +225,6 @@ export function detectPlatforms(text) {
   if (found.includes('Nintendo Switch 2')) {
     return found.filter((label) => label !== 'Nintendo Switch');
   }
-  if (found.includes('Steam Deck')) {
-    return found.filter((label) => label !== 'PC');
-  }
   return found;
 }
 
@@ -343,7 +340,7 @@ export function editorialRank({ title = '', summary = '', category = '' } = {}) 
     category === 'Xbox' ||
     /\bxbox\b/i.test(meta);
   const hasPC =
-    platforms.some((label) => label === 'PC' || label === 'Steam Deck') ||
+    platforms.some((label) => label === 'PC') ||
     category === 'PC' ||
     /\b(pc|windows|epic games store|gog)\b/i.test(meta);
   const hasOtherPlatform = platforms.some((label) => !isNintendo(label) && !isPlayStation(label));
@@ -357,7 +354,7 @@ export function editorialRank({ title = '', summary = '', category = '' } = {}) 
     NINTENDO_BRAND.test(title) ||
     PLAYSTATION_BRAND.test(title);
   const titlePreferredPlatform =
-    titlePlatforms.some((label) => label === 'PC' || label === 'Steam Deck' || label.startsWith('Xbox')) ||
+    titlePlatforms.some((label) => label === 'PC' || label.startsWith('Xbox')) ||
     /\b(pc|windows|epic games store|gog|xbox)\b/i.test(title);
   const explicitConsoleTitle = titleConsoleBrand && !titlePreferredPlatform;
   const consoleExclusive =

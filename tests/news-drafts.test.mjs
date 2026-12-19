@@ -41,10 +41,11 @@ test('detectPlatforms reconoce plataformas y evita duplicados', () => {
   );
   assert.deepEqual(
     detectPlatforms('La versión de Steam Deck funciona mejor que en PC'),
-    ['Steam Deck']
+    ['PC']
   );
   assert.deepEqual(detectPlatforms('Professor Layton and the New World of Steam'), []);
   assert.deepEqual(detectPlatforms('El juego ya está disponible en Steam'), ['PC']);
+  assert.deepEqual(detectPlatforms('El juego se podrá jugar en VR y en PC'), ['PC']);
   assert.deepEqual(detectPlatforms('Una noticia sin plataformas'), []);
 });
 
