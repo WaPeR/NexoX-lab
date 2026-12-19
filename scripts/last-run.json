@@ -1,17 +1,17 @@
 {
-  "at": "2026-12-19T05:56:59.330Z",
+  "at": "2026-12-19T07:27:12.653Z",
   "requested": 1,
   "published": true,
   "feedArticles": 392,
   "candidates": 8,
   "created": [
-    "steam-regala-the-holiday-express-hasta-el-4-de-enero-de-2027"
+    "dean-hall-lanza-torpedia-un-juego-de-gestion-de-submarinos"
   ],
   "duplicates": [],
   "failures": [
     {
       "title": "5 Perfect PS Vita Games That Slipped Out of Everyone’s Memory",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+      "error": "Titular demasiado genérico"
     }
   ]
 }
