@@ -8,6 +8,7 @@ import { getHomeFeed, HOME_PAGE_SIZE } from '../lib/home-feed.js';
 import { contentPath, getContentType } from '../lib/content-types.js';
 import { getGameGroups, getPlatformGroups } from '../lib/taxonomy.js';
 import { buildWebsite, graph } from '../lib/jsonld.js';
+import { formatPublicationDate } from '../lib/publication-date.js';
 
 const { pageNumber = 1 } = Astro.props;
 const [reviews, news, previews] = await Promise.all([
@@ -87,12 +88,7 @@ const jsonld = graph(buildWebsite(Astro.site));
           <span class="eyebrow">{featuredType?.singular}</span>
           <p class="meta">
             <time datetime={featured.entry.data.date.toISOString()}>
-              {featured.entry.data.date.toLocaleDateString('es-ES', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-                timeZone: 'UTC'
-              })}
+              {formatPublicationDate(featured.entry.data.date)}
             </time>
           </p>
           <h3>{featured.entry.data.title}</h3>

@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../lib/paths';
 import { AUTHOR_NAME, AUTHOR_URL } from '../lib/jsonld.js';
+import { formatPublicationDate } from '../lib/publication-date.js';
 
 interface Props {
   date: Date;
@@ -9,12 +10,7 @@ interface Props {
 }
 
 const { date, readingTime, author = AUTHOR_NAME } = Astro.props;
-const dateLabel = date.toLocaleDateString('es-ES', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC'
-});
+const dateLabel = formatPublicationDate(date);
 ---
 
 <p class="meta article-byline">

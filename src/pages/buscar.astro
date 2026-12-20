@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import { withBase } from '../lib/paths';
 import { contentPath } from '../lib/content-types.js';
 import { paginationTokens } from '../lib/pagination.js';
+import { formatPublicationDate } from '../lib/publication-date.js';
 const [reviews, news, previews] = await Promise.all([
   getCollection('reviews', ({ data }) => !data.draft),
   getCollection('news', ({ data }) => !data.draft),
@@ -21,7 +22,7 @@ const entries = [
   type,
   href: withBase(contentPath(type, id)),
   date: data.date.toISOString(),
-  dateLabel: data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  dateLabel: formatPublicationDate(data.date),
   image: data.image ? withBase(data.image) : '',
   imageAlt: data.imageAlt?.trim() || '',
   platforms: data.platforms
