@@ -1,9 +1,11 @@
 ---
-title: "Conoce las combinaciones de cría de los jefes de torre en Palworld"
-description: "La actualización Side by Side de Palworld permite criar a los jefes de torre como compañeros, con 6 combinaciones de cría disponibles, según la guía de Destructoid"
+title: Conoce las combinaciones de cría de los jefes de torre en Palworld
+description: La actualización Side by Side de Palworld permite criar a los jefes
+  de torre como compañeros, con 6 combinaciones de cría disponibles, según la
+  guía de Destructoid
 date: 2026-12-17T08:44:03.000Z
 featured: false
-image: ""
+image: /images/uploads/palworld.webp
 imageAlt: ""
 platforms: []
 youtube: ""
