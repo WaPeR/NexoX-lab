@@ -1,12 +1,13 @@
 ---
-title: "Persona 4 Revival requiere una NVIDIA GeForce RTX 3070Ti"
-description: "El juego llega el 18 de febrero con requisitos mínimos de una GTX 1070, en PC vía Steam, con 65 GB de espacio necesario"
-date: 2026-12-19T22:41:42.000Z
+title: Persona 4 Revival requiere una NVIDIA GeForce RTX 3070Ti
+description: El juego llega el 18 de febrero con requisitos mínimos de una GTX
+  1070, en PC vía Steam, con 65 GB de espacio necesario
+date: 2026-12-20T12:19:00.000+01:00
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/img_3226.webp
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
 draft: false
 ---
