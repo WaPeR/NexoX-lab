@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "Xbox Series X|S"
 youtube: ""
-draft: true
+draft: false
 ---
 
 CarX Street ha recibido una actualización importante llamada Beyond the Limits, que introduce nuevas formas de competir, explorar y personalizar vehículos en Sunset City. Una de las novedades más destacadas es la llegada de los torneos Elite, que ofrecen un nuevo sistema de competición y progresión.
