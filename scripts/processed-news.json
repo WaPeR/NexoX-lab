@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T06:28:13.370Z",
+  "updatedAt": "2026-12-20T14:30:40.416Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -13,6 +13,7 @@
     "https://kotaku.com/the-duskbloods-will-be-a-game-key-card-but-at-least-the-special-edition-switch-2-looks-cool-2001007493",
     "https://kotaku.com/the-head-of-the-like-a-dragon-series-is-totally-cool-if-all-us-women-left-the-fandom-as-long-as-men-replaced-us-2001010367",
     "https://news.xbox.com/en-us/2026/12/07/xbox-sign-in-faster-simpler-apple-google/",
+    "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
     "https://news.xbox.com/en-us/2026/12/18/dumpster-gang-on-pc/",
     "https://news.xbox.com/en-us/2026/12/18/take-on-the-horde-in-arcade-slay-em-up-outbreak-vengeance/",
     "https://nintendoeverything.com/famitsus-most-wanted-games-december-13-2026/",
@@ -105,6 +106,7 @@
     "https://www.polygon.com/steam-holiday-express-train-simulator-free-december-2026/",
     "https://www.polygon.com/the-witcher-4-lady-gaga-aurelia-interview-cdpr/",
     "https://www.purexbox.com/features/talking-point-what-are-you-playing-this-weekend-december-19-20",
+    "https://www.purexbox.com/features/three-xbox-games-weve-given-outstanding-1010-scores-to-in-2026",
     "https://www.purexbox.com/news/2026/12/bethesda-grants-ill-fan-an-early-playtest-of-the-elder-scrolls-6",
     "https://www.purexbox.com/news/2026/12/heres-what-the-new-ancestors-upgrade-looks-like-on-xbox-series-xs",
     "https://www.purexbox.com/news/2026/12/itll-make-people-afraid-of-the-sound-of-knocking-hideo-kojima-says-od-is-entering-polishing-phase",
@@ -130,12 +132,14 @@
     "https://www.rockpapershotgun.com/vampire-party-is-the-latest-vampire-survivors-spin-off-that-is-seemingly-of-all-things-an-homage-to-a-ps1-party-game-from-konami-you-probably-havent-heard-of",
     "https://www.rockpapershotgun.com/what-are-we-all-playing-this-weekend-412",
     "https://www.siliconera.com/ace-combat-8-demo-debuts/",
+    "https://www.siliconera.com/magical-girl-witch-trials-english-localization-implementation-delayed/",
     "https://www.siliconera.com/stranger-than-heaven-spotlight-will-be-online-and-at-alamo-drafthouse/",
     "https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview",
     "https://www.tomshardware.com/desktops/gaming-pcs/save-usd1-500-on-this-rtx-5090-gaming-pc-with-a-9800x3d-just-14-percent-more-than-the-gpus-standalone-cost-liquid-cooled-skytech-machine-ships-with-32gb-ddr5-and-a-2tb-ssd",
     "https://www.tomshardware.com/pc-components/cpus/hp-confirms-next-gen-amd-zen-6-mobile-processors-will-arrive-by-summer-next-year-elitebook-x-g3-launches-with-amd-and-intel-nova-lake-in-2027",
     "https://www.tomshardware.com/pc-components/dram/huawei-to-detail-new-64-channel-4-096-bit-custom-hbm-at-trade-show-5-layer-hybrid-bonded-design-doubles-hbm4-width-to-bypass-chinas-process-limits",
     "https://www.tomshardware.com/tech-industry/cyber-security/ai-hacking-agents-burn-hours-playing-tetris-pong-and-frogger-traps-during-aws-cyberattacks-giving-defenders-time-to-respond-fake-admin-keys-slow-attacks-2-5x-and-cut-success-by-21-percent",
+    "https://www.tomshardware.com/video-games/pc-gaming/unofficial-gta-6-linux-port-clears-30-fps-could-let-gamers-play-the-game-on-handhelds-before-the-official-rockstar-release-project-marked-97-2-percent-playable",
     "https://www.videogameschronicle.com/news/sony-gives-game-publishers-their-final-deadline-date-for-ordering-new-playstation-game-discs/",
     "https://www.videogameschronicle.com/news/xbox-says-players-are-being-incorrectly-suspended-after-earning-gta-6-achievement-with-swearing-in-its-title/"
   ],
@@ -294,6 +298,10 @@
     "Vampire Party, el nuevo spin-off de Vampire Survivors inspirado en un juego de Konami",
     "Persona 4 Revival requiere una NVIDIA GeForce RTX 3070Ti",
     "Warframe bate récords financieros en 2026 pese a imperfecciones",
-    "Ace Combat 8 lanza demo en PS5, Xbox Series X y PC"
+    "Ace Combat 8 lanza demo en PS5, Xbox Series X y PC",
+    "Desarrollador logra ejecutar GTA 6 en Linux a más de 30 fps",
+    "Pure Xbox otorga puntuaciones perfectas a tres juegos de Xbox en 2026",
+    "CarX Street recibe la actualización Beyond the Limits con torneos Elite",
+    "Magical Girl Witch Trials retrasa su localización al español"
   ]
 }

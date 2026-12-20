@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T12:56:09.425Z",
+  "updatedAt": "2026-12-20T14:30:40.415Z",
   "items": [
     {
       "slug": "ace-combat-8-lanza-demo-en-ps5-xbox-series-x-y-pc",
       "publishAt": "2026-12-20T13:00:00.000Z"
+    },
+    {
+      "slug": "desarrollador-logra-ejecutar-gta-6-en-linux-a-mas-de-30-fps",
+      "publishAt": "2026-12-20T15:00:00.000Z"
+    },
+    {
+      "slug": "pure-xbox-otorga-puntuaciones-perfectas-a-tres-juegos-de-xbox-en-2026",
+      "publishAt": "2026-12-20T17:00:00.000Z"
+    },
+    {
+      "slug": "carx-street-recibe-la-actualizacion-beyond-the-limits-con-torneos-elite",
+      "publishAt": "2026-12-20T19:00:00.000Z"
+    },
+    {
+      "slug": "magical-girl-witch-trials-retrasa-su-localizacion-al-espanol",
+      "publishAt": "2026-12-20T21:00:00.000Z"
     }
   ]
 }
