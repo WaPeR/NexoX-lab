@@ -1,13 +1,14 @@
 ---
-title: "Outbreak Vengeance ya está disponible en Xbox Series X|S"
-description: "Llega a Xbox Series X|S y Xbox Play Anywhere con dos juegos y cross-progression, incluyendo un modo de supervivencia y un shooter con controles de twin-stick"
+title: Outbreak Vengeance ya está disponible en Xbox Series X|S
+description: Llega a Xbox Series X|S y Xbox Play Anywhere con dos juegos y
+  cross-progression, incluyendo un modo de supervivencia y un shooter con
+  controles de twin-stick
 date: 2026-12-18T20:30:00.000Z
 featured: false
-image: "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot1-491b49d8e2d21cb82765.jpg"
+image: https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/OVScreenshot1-491b49d8e2d21cb82765.jpg
 imageAlt: ""
 platforms:
-  - "Xbox Series X|S"
-  - "Nintendo Switch"
+  - Xbox Series X|S
 youtube: ""
 draft: false
 ---
