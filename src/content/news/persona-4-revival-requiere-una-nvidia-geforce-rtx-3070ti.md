@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de rol japonés no suelen ser muy exigentes en cuanto a requisitos del sistema. Sin embargo, Persona 4 Revival parece romper con esta tendencia, ya que requiere una tarjeta gráfica NVIDIA GeForce RTX 3070Ti o AMD Radeon RX 6750 XT para alcanzar 60 fps a 1080p con ajustes de calidad.
