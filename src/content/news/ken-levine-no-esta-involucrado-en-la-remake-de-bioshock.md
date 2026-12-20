@@ -1,12 +1,14 @@
 ---
-title: "Ken Levine no está involucrado en la remake de BioShock"
-description: "El creador de la serie BioShock ha comentado que no está involucrado en la remake del juego, a pesar de que se le preguntó sobre posibles mejoras, y que está ansioso por ver el resultado"
+title: Ken Levine no está involucrado en la remake de BioShock
+description: El creador de la serie BioShock ha comentado que no está
+  involucrado en la remake del juego, a pesar de que se le preguntó sobre
+  posibles mejoras, y que está ansioso por ver el resultado
 date: 2026-12-20T00:19:38.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/img_3223.webp
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
 draft: false
 ---
