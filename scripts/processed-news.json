@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-19T14:32:43.051Z",
+  "updatedAt": "2026-12-20T06:28:13.370Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -22,6 +22,7 @@
     "https://nintendoeverything.com/stellar-blade-1-0-4-update-out-now-on-nintendo-switch-2-patch-notes-new-graphics-modes-docked-vrr-support-more/",
     "https://nintendoeverything.com/tiny-harbor-announced-for-nintendo-switch-2-and-switch/",
     "https://nintendoeverything.com/xplorite-heading-to-nintendo-switch/",
+    "https://www.destructoid.com/2026-warframe-biggest-financial-year-rebecca-ford/",
     "https://www.destructoid.com/afterworld-interview-1/",
     "https://www.destructoid.com/all-20-polarizer-locations-in-the-division-2-polar-light-event/",
     "https://www.destructoid.com/all-conquerors-of-wraeclast-challenges-and-rewards-in-path-of-exile-2/",
@@ -77,10 +78,12 @@
     "https://www.pcgamer.com/games/action/a-first-light-sequel-is-in-the-works-and-io-interactive-is-making-it/",
     "https://www.pcgamer.com/games/action/onimusha-way-of-the-sword-has-sold-2-million-copies-within-just-3-months-and-the-devs-are-astounded-that-so-many-of-you-are-still-playing/",
     "https://www.pcgamer.com/games/action/spyro-a-realm-beyond-was-made-in-2-years-without-generative-ai-we-move-like-a-speedboat/",
+    "https://www.pcgamer.com/games/fps/ken-levine-says-hes-not-meaningfully-involved-with-the-bioshock-remake-but-im-psyched-to-check-it-out/",
     "https://www.pcgamer.com/games/fps/marathons-fantastic-symbiosis-update-sets-the-stage-for-a-true-bungie-comeback/",
     "https://www.pcgamer.com/games/life-sim/mandrake-is-the-only-rural-life-sim-in-which-the-rivers-will-loudly-object-to-overfishing-it-rather-resents-the-whole-affair/",
     "https://www.pcgamer.com/games/mass-effect/mass-effect-actor-mark-meer-hasnt-finished-the-series-because-he-left-his-saves-at-bioware-i-will-do-a-complete-trilogy-playthrough-when-i-have-300-hours-to-spare/",
     "https://www.pcgamer.com/games/rpg/as-we-wait-the-elder-scrolls-6-the-developers-of-skyrims-best-imitator-have-knocked-out-a-whole-new-game/",
+    "https://www.pcgamer.com/games/rpg/persona-4-revivals-new-graphics-come-with-some-beefy-recommended-hardware/",
     "https://www.pcgamer.com/games/sim/if-youre-having-trouble-navigating-thief-remastered-one-modder-already-has-a-great-qol-compass-mod/",
     "https://www.pcgamer.com/games/survival-crafting/dean-hall-has-a-new-submarine-management-game-out-and-a-new-games-platform-to-launch-it-on/",
     "https://www.pcgamer.com/hardware/handheld-gaming-pcs/a-redditor-is-building-a-browser-for-the-steam-deck-on-their-steam-deck-and-it-allows-for-picture-in-picture-while-you-play/",
@@ -124,7 +127,9 @@
     "https://www.rockpapershotgun.com/the-sunday-papers-840",
     "https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead",
     "https://www.rockpapershotgun.com/ubisoft-have-brought-aboard-a-former-head-of-total-war-to-oversee-the-likes-of-rayman-beyond-good-evil-and-prince-of-persia",
+    "https://www.rockpapershotgun.com/vampire-party-is-the-latest-vampire-survivors-spin-off-that-is-seemingly-of-all-things-an-homage-to-a-ps1-party-game-from-konami-you-probably-havent-heard-of",
     "https://www.rockpapershotgun.com/what-are-we-all-playing-this-weekend-412",
+    "https://www.siliconera.com/ace-combat-8-demo-debuts/",
     "https://www.siliconera.com/stranger-than-heaven-spotlight-will-be-online-and-at-alamo-drafthouse/",
     "https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview",
     "https://www.tomshardware.com/desktops/gaming-pcs/save-usd1-500-on-this-rtx-5090-gaming-pc-with-a-9800x3d-just-14-percent-more-than-the-gpus-standalone-cost-liquid-cooled-skytech-machine-ships-with-32gb-ddr5-and-a-2tb-ssd",
@@ -284,6 +289,11 @@
     "Jugadores comparten sus planes de juego para el fin de semana",
     "Dumpster Gang ya está disponible en PC con Game Pass",
     "GTA 6 ya tiene mods no oficiales en PC con compraventa de viviendas y vehículos de Star Wars",
-    "The Prying Glass explora los oscuros rincones de internet"
+    "The Prying Glass explora los oscuros rincones de internet",
+    "Ken Levine no está involucrado en la remake de BioShock",
+    "Vampire Party, el nuevo spin-off de Vampire Survivors inspirado en un juego de Konami",
+    "Persona 4 Revival requiere una NVIDIA GeForce RTX 3070Ti",
+    "Warframe bate récords financieros en 2026 pese a imperfecciones",
+    "Ace Combat 8 lanza demo en PS5, Xbox Series X y PC"
   ]
 }
