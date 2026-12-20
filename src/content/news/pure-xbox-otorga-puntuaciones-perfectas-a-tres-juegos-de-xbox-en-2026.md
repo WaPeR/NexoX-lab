@@ -7,7 +7,7 @@ image: "https://images.purexbox.com/ec4065a6c1a49/large.jpg"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, cada año en el mundo de Xbox, se lanzan varios títulos destacados que merecen una puntuación perfecta, y 2026 no ha sido una excepción. Pure Xbox ha otorgado puntuaciones de 10 sobre 10 a tres juegos de Xbox en este año, lo que demuestra la alta calidad de estos títulos.
