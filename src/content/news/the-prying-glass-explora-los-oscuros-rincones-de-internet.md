@@ -7,7 +7,7 @@ image: "https://s3-igpbucket.s3.eu-west-2.amazonaws.com/wp-content/uploads/2026/
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los videojuegos suelen centrarse en la acción o la aventura, pero The Prying Glass se adentra en un tema más profundo y perturbador.
