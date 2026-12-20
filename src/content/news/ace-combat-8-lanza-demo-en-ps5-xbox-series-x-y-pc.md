@@ -10,7 +10,7 @@ platforms:
   - "Xbox Series X|S"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Ace Combat 8: Wings of Theve ha lanzado una demo para que los jugadores puedan probar el juego antes de comprarlo. La demo está disponible en PS5, Xbox Series X y PC, lo que permite a los jugadores experimentar el simulador de vuelo en estas plataformas.
