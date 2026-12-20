@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Ken Levine, el creador de la serie BioShock, ha declarado que no está involucrado de manera significativa en la remake del juego original. En una entrevista con IGN, Levine explicó que aunque se le preguntó sobre posibles mejoras que podría haber hecho en el juego original, su participación se limitó a una conversación de media hora con algunos representantes de 2K.
