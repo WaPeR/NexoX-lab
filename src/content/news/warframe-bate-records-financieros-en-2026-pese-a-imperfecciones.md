@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Warframe ha alcanzado su mejor año financiero en 2026, según informes recientes. La reciente salida de Tau ha contribuido a este éxito, llegando casi a batir los registros de jugadores concurrentes en Steam.
