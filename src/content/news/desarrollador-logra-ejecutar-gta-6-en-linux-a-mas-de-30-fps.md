@@ -11,7 +11,7 @@ platforms:
   - "Android"
   - "iOS"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de gran éxito como GTA 6 tardan en llegar a todas las plataformas, pero gracias a los esfuerzos de la comunidad, ya se puede jugar en Linux. Un desarrollador ha logrado ejecutar el juego en este sistema operativo a más de 30 fps, lo que es un gran avance para los jugadores que prefieren esta plataforma.
