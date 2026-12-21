@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de la serie Witcher han ofrecido un elenco coral con personajes interesantes que acompañan al protagonista en su aventura. En el caso de Witcher 4, el director Sebastian Kalemba ha hablado sobre la promesa detrás de la relación entre Ciri y Zayin, un nuevo personaje que se une a la historia.
