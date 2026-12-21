@@ -7,7 +7,7 @@ image: "https://assets-prd.ignimgs.com/2026/12/16/lookback-lookforward-newconsol
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, el año 2026 ha sido complicado para el hardware de juegos, con problemas en varias plataformas. En 2027, se prevé la llegada de nuevas consolas, como la PS6 y la Xbox Helix, aunque es probable que tengan un precio alto.
