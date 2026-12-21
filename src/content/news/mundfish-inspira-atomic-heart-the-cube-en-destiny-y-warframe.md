@@ -1,14 +1,14 @@
 ---
 title: "Mundfish inspira Atomic Heart: The Cube en Destiny y Warframe"
 description: "El juego de disparos en primera persona se centra en aventuras cooperativas y exploración, con un mundo de ciencia ficción y un enfoque en PvE, según Rob Bagratuni, CEO de Mundfish, en PCGamesN"
-date: 2026-12-21T11:44:52.000Z
+date: 2026-12-21T21:00:00.000Z
 featured: false
 image: "https://www.pcgamesn.com/wp-content/sites/pcgamesn/2026/12/atomic-heart-the-cube-tractor-giant-team-firefight.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de disparos en primera persona suelen centrarse en la competición entre jugadores, pero Atomic Heart: The Cube parece tomar un camino diferente. Según Rob Bagratuni, CEO de Mundfish, el juego se inspira en títulos como Destiny y Warframe, lo que sugiere un enfoque en la exploración y las aventuras cooperativas.
