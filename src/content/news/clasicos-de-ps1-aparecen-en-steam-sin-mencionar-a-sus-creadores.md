@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, la aparición de clásicos de videojuegos en plataformas modernas es recibida con entusiasmo por los jugadores, pero en el caso de los juegos de PS1 Alundra y Team Buddies, la situación es diferente. Estos juegos han aparecido en Steam sin que se mencione a sus creadores originales, lo que ha generado críticas y sospechas sobre la calidad de las versiones disponibles.
