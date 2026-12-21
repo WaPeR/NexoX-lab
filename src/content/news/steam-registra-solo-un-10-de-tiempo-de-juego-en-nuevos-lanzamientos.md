@@ -8,7 +8,7 @@ imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los jugadores de Steam dedican la mayor parte de su tiempo a juegos que ya han estado disponibles durante un tiempo. Según los cálculos de Steam, en 2026 solo el 10% del tiempo de juego se dedicó a juegos lanzados ese mismo año.
