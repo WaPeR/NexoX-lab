@@ -1,7 +1,7 @@
 ---
 title: "Xbox Elite Series 3: se filtran placas personalizables"
 description: "Se han filtrado renders oficiales de placas personalizables para el mando Xbox Elite Series 3, basadas en la 25 aniversario de Xbox, Fable y Halo, lo que sugiere un anuncio inminente"
-date: 2026-12-21T12:00:00.000Z
+date: 2026-12-21T19:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/09bd4649cca99/large.jpg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Xbox Series X|S"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 La espera por el mando Xbox Elite Series 3 ha sido larga, y a lo largo de 2026, el dispositivo ha sido filtrado en numerosas ocasiones, incluyendo prototipos que están en el mercado. La última filtración ha llegado hoy, con tres renders supuestamente oficiales de placas personalizables que estarán disponibles con el mando.
