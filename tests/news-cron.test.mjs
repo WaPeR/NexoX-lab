@@ -15,10 +15,14 @@ test('slotFor asigna cada franja a generar o publicar', () => {
   assert.equal(slotFor(1320)?.action, 'publish'); // 22:00
 });
 
-test('slotFor admite la tolerancia de 6 minutos y descarta el resto', () => {
-  assert.equal(slotFor(444)?.action, 'generate');
+test('slotFor admite hasta 6 minutos de retraso y nunca dispara antes de la franja', () => {
+  assert.equal(slotFor(444), null);
+  assert.equal(slotFor(449), null);
+  assert.equal(slotFor(450)?.action, 'generate');
   assert.equal(slotFor(456)?.action, 'generate');
   assert.equal(slotFor(457), null);
+  assert.equal(slotFor(599), null);
+  assert.equal(slotFor(600)?.action, 'publish');
   assert.equal(slotFor(606)?.action, 'publish');
   assert.equal(slotFor(607), null);
   assert.equal(slotFor(0), null);

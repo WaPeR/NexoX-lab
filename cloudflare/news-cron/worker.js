@@ -33,7 +33,7 @@ function madridMinutes(date) {
 }
 
 function slotFor(minutes) {
-  return SLOTS.find((slot) => Math.abs(minutes - slot.at) <= TOLERANCE_MINUTES) ?? null;
+  return SLOTS.find((slot) => minutes >= slot.at && minutes - slot.at <= TOLERANCE_MINUTES) ?? null;
 }
 
 function githubHeaders(env) {

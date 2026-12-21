@@ -865,3 +865,22 @@ test('markArticlePublished pasa el borrador a publicado sin tocar el cuerpo', ()
   assert.equal(markArticlePublished(published), published);
   assert.equal(markArticlePublished('sin frontmatter'), null);
 });
+
+test('markArticlePublished fija la fecha de la franja al publicar', () => {
+  const draft = renderDraft({
+    title: 'Titulo de prueba',
+    description: 'Descripcion de prueba con datos.',
+    date: '2026-12-19T06:30:00.000Z',
+    image: '',
+    platforms: ['PC'],
+    body: 'Primer parrafo.\n\nSegundo parrafo.',
+    draft: true
+  });
+  const published = markArticlePublished(draft, '2026-12-19T07:00:00.000Z');
+  assert.ok(published);
+  assert.match(published, /\ndate: 2026-12-19T07:00:00\.000Z\n/);
+  assert.match(published, /\ndraft: false\n/);
+  assert.equal(parseFrontmatter(published).date, '2026-12-19T07:00:00.000Z');
+  assert.match(published, /Primer parrafo\.\n\nSegundo parrafo\.\n$/);
+  assert.equal(markArticlePublished(draft, 'fecha-invalida'), null);
+});

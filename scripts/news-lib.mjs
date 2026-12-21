@@ -795,14 +795,33 @@ export function duePublishItems(items, now = new Date()) {
     .items.filter((item) => Date.parse(item.publishAt) <= limit);
 }
 
-export function markArticlePublished(markdown) {
+export function markArticlePublished(markdown, publishedAt) {
   const text = String(markdown ?? '');
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return null;
-  if (/^draft:\s*true\s*$/m.test(match[1])) {
-    const frontmatter = match[1].replace(/^draft:\s*true\s*$/m, 'draft: false');
-    return `---\n${frontmatter}\n---${text.slice(match[0].length)}`;
+  let frontmatter = match[1];
+  const isDraft = /^draft:\s*true\s*$/m.test(frontmatter);
+  const isPublished = /^draft:\s*false\s*$/m.test(frontmatter);
+  if (!isDraft && !isPublished) return null;
+
+  let changed = false;
+  if (isDraft) {
+    frontmatter = frontmatter.replace(/^draft:\s*true\s*$/m, 'draft: false');
+    changed = true;
   }
-  if (/^draft:\s*false\s*$/m.test(match[1])) return text;
-  return null;
+
+  if (publishedAt !== undefined) {
+    const stamp = publishedAt instanceof Date ? publishedAt : new Date(publishedAt);
+    if (!Number.isFinite(stamp.getTime())) return null;
+    if (/^date:\s*.*$/m.test(frontmatter)) {
+      const withDate = frontmatter.replace(/^date:\s*.*$/m, `date: ${stamp.toISOString()}`);
+      if (withDate !== frontmatter) {
+        frontmatter = withDate;
+        changed = true;
+      }
+    }
+  }
+
+  if (!changed) return text;
+  return `---\n${frontmatter}\n---${text.slice(match[0].length)}`;
 }

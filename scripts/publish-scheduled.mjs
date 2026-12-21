@@ -49,7 +49,7 @@ async function main() {
       continue;
     }
 
-    const publishedMarkdown = markArticlePublished(markdown);
+    const publishedMarkdown = markArticlePublished(markdown, due.publishAt);
     if (!publishedMarkdown) {
       console.warn(`Se descarta de la cola «${due.slug}»: no se pudo leer el borrador.`);
       pending.delete(due.slug);
