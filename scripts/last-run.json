@@ -1,33 +1,50 @@
 {
-  "at": "2026-12-21T06:27:31.091Z",
+  "at": "2026-12-21T14:29:55.621Z",
   "requested": 4,
   "published": false,
-  "feedArticles": 380,
+  "feedArticles": 395,
   "candidates": 16,
   "created": [
-    "clasicos-de-ps1-aparecen-en-steam-sin-mencionar-a-sus-creadores",
-    "director-de-witcher-4-habla-sobre-la-promesa-detras-de-ciri",
-    "sony-y-microsoft-lanzaran-ps6-y-xbox-helix-en-2027",
-    "steam-registra-solo-un-10-de-tiempo-de-juego-en-nuevos-lanzamientos"
+    "microsoft-publica-cinco-demos-gratuitas-en-xbox-series-x-s",
+    "desarrolladores-logran-instalar-windows-en-hardware-de-ps4",
+    "xbox-elite-series-3-se-filtran-placas-personalizables",
+    "mundfish-inspira-atomic-heart-the-cube-en-destiny-y-warframe"
   ],
   "scheduled": [
     {
-      "slug": "clasicos-de-ps1-aparecen-en-steam-sin-mencionar-a-sus-creadores",
-      "publishAt": "2026-12-21T07:00:00.000Z"
+      "slug": "microsoft-publica-cinco-demos-gratuitas-en-xbox-series-x-s",
+      "publishAt": "2026-12-21T15:00:00.000Z"
     },
     {
-      "slug": "director-de-witcher-4-habla-sobre-la-promesa-detras-de-ciri",
-      "publishAt": "2026-12-21T09:00:00.000Z"
+      "slug": "desarrolladores-logran-instalar-windows-en-hardware-de-ps4",
+      "publishAt": "2026-12-21T17:00:00.000Z"
     },
     {
-      "slug": "sony-y-microsoft-lanzaran-ps6-y-xbox-helix-en-2027",
-      "publishAt": "2026-12-21T11:00:00.000Z"
+      "slug": "xbox-elite-series-3-se-filtran-placas-personalizables",
+      "publishAt": "2026-12-21T19:00:00.000Z"
     },
     {
-      "slug": "steam-registra-solo-un-10-de-tiempo-de-juego-en-nuevos-lanzamientos",
-      "publishAt": "2026-12-21T13:00:00.000Z"
+      "slug": "mundfish-inspira-atomic-heart-the-cube-en-destiny-y-warframe",
+      "publishAt": "2026-12-21T21:00:00.000Z"
     }
   ],
   "duplicates": [],
-  "failures": []
+  "failures": [
+    {
+      "title": "Four Generations of XBOX, One Game Pass Subscription, and Countless Ways to Play This Holiday",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "New 3D printer remote controlled to produce Christmas tat, Santa’s elves sought for questioning",
+      "error": "Descripción demasiado larga (máximo 220 caracteres)"
+    },
+    {
+      "title": "Zero Parades is this year's best videogame bazaar",
+      "error": "Titular cortado a mitad de frase"
+    },
+    {
+      "title": "Two of PlayStation's most pre-ordered 2027 games come from Xbox",
+      "error": "Titular demasiado genérico"
+    }
+  ]
 }
