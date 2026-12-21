@@ -9,7 +9,7 @@ platforms:
   - "Nintendo Switch"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Magical Girl Witch Trials, el juego indie de Acacia, ha retrasado su localización al español y otros idiomas. La compañía ha ofrecido una nueva ventana de lanzamiento para las versiones en inglés, francés, coreano y español del juego.
