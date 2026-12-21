@@ -1,66 +1,33 @@
 {
-  "at": "2026-12-20T14:30:40.414Z",
+  "at": "2026-12-21T06:27:31.091Z",
   "requested": 4,
   "published": false,
-  "feedArticles": 396,
+  "feedArticles": 380,
   "candidates": 16,
   "created": [
-    "desarrollador-logra-ejecutar-gta-6-en-linux-a-mas-de-30-fps",
-    "pure-xbox-otorga-puntuaciones-perfectas-a-tres-juegos-de-xbox-en-2026",
-    "carx-street-recibe-la-actualizacion-beyond-the-limits-con-torneos-elite",
-    "magical-girl-witch-trials-retrasa-su-localizacion-al-espanol"
+    "clasicos-de-ps1-aparecen-en-steam-sin-mencionar-a-sus-creadores",
+    "director-de-witcher-4-habla-sobre-la-promesa-detras-de-ciri",
+    "sony-y-microsoft-lanzaran-ps6-y-xbox-helix-en-2027",
+    "steam-registra-solo-un-10-de-tiempo-de-juego-en-nuevos-lanzamientos"
   ],
   "scheduled": [
     {
-      "slug": "desarrollador-logra-ejecutar-gta-6-en-linux-a-mas-de-30-fps",
-      "publishAt": "2026-12-20T15:00:00.000Z"
+      "slug": "clasicos-de-ps1-aparecen-en-steam-sin-mencionar-a-sus-creadores",
+      "publishAt": "2026-12-21T07:00:00.000Z"
     },
     {
-      "slug": "pure-xbox-otorga-puntuaciones-perfectas-a-tres-juegos-de-xbox-en-2026",
-      "publishAt": "2026-12-20T17:00:00.000Z"
+      "slug": "director-de-witcher-4-habla-sobre-la-promesa-detras-de-ciri",
+      "publishAt": "2026-12-21T09:00:00.000Z"
     },
     {
-      "slug": "carx-street-recibe-la-actualizacion-beyond-the-limits-con-torneos-elite",
-      "publishAt": "2026-12-20T19:00:00.000Z"
+      "slug": "sony-y-microsoft-lanzaran-ps6-y-xbox-helix-en-2027",
+      "publishAt": "2026-12-21T11:00:00.000Z"
     },
     {
-      "slug": "magical-girl-witch-trials-retrasa-su-localizacion-al-espanol",
-      "publishAt": "2026-12-20T21:00:00.000Z"
+      "slug": "steam-registra-solo-un-10-de-tiempo-de-juego-en-nuevos-lanzamientos",
+      "publishAt": "2026-12-21T13:00:00.000Z"
     }
   ],
   "duplicates": [],
-  "failures": [
-    {
-      "title": "Megabonk's secretive creator revealed to be YouTuber DaniDev, who made the action roguelike to prove that his games aren't popular because he is",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "The Hitman influences helped, but 007 First Light was a spy story all of Bond's own",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Arrowhead Games is finally addressing Helldivers 2's most annoying pair of problems: 'these systems were starting to crumble under their own weight'",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "The Vampire Survivors Go 3D In Free Surprise Party Game On Steam",
-      "error": "Titular duplicado tras la traducción"
-    },
-    {
-      "title": "Valve doesn’t want to let anyone replace Next Fest, but still won’t say why it was canceled",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Nvidia’s new rules force AI clouds to track who really rents their AI GPUs",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Valve Won’t Approve Third-Party Steam Events Trying To Fill The Gap Left By The Cancellation Of Next Fest",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "200+ Xbox Games Are Reduced By 90-95% In The Xbox Countdown Sale 2026",
-      "error": "Titular cortado a mitad de frase"
-    }
-  ]
+  "failures": []
 }

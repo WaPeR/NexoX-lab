@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T14:30:40.416Z",
+  "updatedAt": "2026-12-21T06:27:31.093Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -37,6 +37,7 @@
     "https://www.eurogamer.net/final-fantasy-7-revelation-specs-250gb-or-more-ssd-gta-6",
     "https://www.eurogamer.net/fire-emblem-fortunes-weave-expansion-pass-gods-restrictions",
     "https://www.eurogamer.net/nioh-4-interview-fresh-perspective-team-ninja",
+    "https://www.eurogamer.net/steam-replay-2026-new-releases-10-percent-playtime",
     "https://www.eurogamer.net/the-game-awards-2026-gta-6-award-winners",
     "https://www.eurogamer.net/vampire-survivors-final-update-expansion-details",
     "https://www.gamespot.com/articles/after-ai-controversy-divinity-dev-promises-a-big-gameplay-reveal-and-so-many-new-ideas/",
@@ -61,6 +62,7 @@
     "https://www.gematsu.com/2026/12/village-in-the-shade-dlc-invasive-species-announced",
     "https://www.ign.com/articles/microsoft-issues-statement-after-ai-moderation-incorrectly-banned-xbox-users-for-unlocking-profanity-riddled-gta-6-achievement",
     "https://www.ign.com/articles/vampire-survivors-developer-poncle-suddenly-releases-vampire-party-for-free-on-steam",
+    "https://www.ign.com/articles/you-might-see-the-ps6-and-xbox-helix-in-2027-but-youll-absolutely-hate-the-price",
     "https://www.nintendolife.com/news/2026/12/cyberpunk-2077-update-improves-switch-2-performance-here-are-the-full-patch-notes",
     "https://www.nintendolife.com/news/2026/12/duskfade-the-beautiful-kingdom-hearts-esque-3d-platformer-is-getting-free-dlc",
     "https://www.nintendolife.com/news/2026/12/koei-tecmo-announces-romance-of-the-three-kingdoms-xv",
@@ -87,10 +89,12 @@
     "https://www.pcgamer.com/games/rpg/persona-4-revivals-new-graphics-come-with-some-beefy-recommended-hardware/",
     "https://www.pcgamer.com/games/sim/if-youre-having-trouble-navigating-thief-remastered-one-modder-already-has-a-great-qol-compass-mod/",
     "https://www.pcgamer.com/games/survival-crafting/dean-hall-has-a-new-submarine-management-game-out-and-a-new-games-platform-to-launch-it-on/",
+    "https://www.pcgamer.com/games/the-witcher/witcher-4-director-says-there-is-a-promise-to-the-shot-of-ciri-fighting-alongside-newcomer-zayin-there-is-some-light-and-hope-in-the-people-that-we-are-coping-with/",
     "https://www.pcgamer.com/hardware/handheld-gaming-pcs/a-redditor-is-building-a-browser-for-the-steam-deck-on-their-steam-deck-and-it-allows-for-picture-in-picture-while-you-play/",
     "https://www.pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon/",
     "https://www.pcgamer.com/movies-tv/frank-miller-creator-of-batman-the-dark-knight-returns-has-died/",
     "https://www.pcgamer.com/software/ai/ea-says-its-iron-man-game-may-have-used-generative-ai-and-im-pretty-sure-that-means-it-did/",
+    "https://www.pcgamer.com/software/ai/ps1-classics-show-up-on-steam-without-mention-of-their-original-creators-players-accuse-them-of-being-low-effort-vibe-coded-ports/",
     "https://www.pcgamer.com/software/platforms/we-messed-something-up-epic-says-as-it-removes-palworld-from-its-store-just-3-days-after-launch-and-cancels-a-planned-fortnite-crossover/",
     "https://www.pcgamesn.com/monopoly-go/dice-links-free",
     "https://www.pcgamesn.com/path-of-exile-2/1-0-launch-conquerors-league-maps-uniques",
@@ -302,6 +306,11 @@
     "Desarrollador logra ejecutar GTA 6 en Linux a más de 30 fps",
     "Pure Xbox otorga puntuaciones perfectas a tres juegos de Xbox en 2026",
     "CarX Street recibe la actualización Beyond the Limits con torneos Elite",
-    "Magical Girl Witch Trials retrasa su localización al español"
+    "Magical Girl Witch Trials retrasa su localización al español",
+    "Ken Levine no está involucrado en el remake de BioShock",
+    "Clásicos de PS1 aparecen en Steam sin mencionar a sus creadores",
+    "Director de Witcher 4 habla sobre la promesa detrás de Ciri",
+    "Sony y Microsoft lanzarán PS6 y Xbox Helix en 2027",
+    "Steam registra solo un 10% de tiempo de juego en nuevos lanzamientos"
   ]
 }

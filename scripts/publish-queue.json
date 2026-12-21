@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T20:56:08.963Z",
+  "updatedAt": "2026-12-21T06:27:31.092Z",
   "items": [
     {
       "slug": "magical-girl-witch-trials-retrasa-su-localizacion-al-espanol",
       "publishAt": "2026-12-20T21:00:00.000Z"
+    },
+    {
+      "slug": "clasicos-de-ps1-aparecen-en-steam-sin-mencionar-a-sus-creadores",
+      "publishAt": "2026-12-21T07:00:00.000Z"
+    },
+    {
+      "slug": "director-de-witcher-4-habla-sobre-la-promesa-detras-de-ciri",
+      "publishAt": "2026-12-21T09:00:00.000Z"
+    },
+    {
+      "slug": "sony-y-microsoft-lanzaran-ps6-y-xbox-helix-en-2027",
+      "publishAt": "2026-12-21T11:00:00.000Z"
+    },
+    {
+      "slug": "steam-registra-solo-un-10-de-tiempo-de-juego-en-nuevos-lanzamientos",
+      "publishAt": "2026-12-21T13:00:00.000Z"
     }
   ]
 }
