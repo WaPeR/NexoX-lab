@@ -1,14 +1,14 @@
 ---
 title: "Microsoft publica cinco demos gratuitas en Xbox Series X|S"
 description: "Disponibles desde hace unos días, destacan Exodus, Ace Combat 8 y Panzer Dragoon Zwei, con contenido variado para todos los gustos en Xbox"
-date: 2026-12-21T13:30:00.000Z
+date: 2026-12-21T15:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/d5580f041f867/large.jpg"
 imageAlt: ""
 platforms:
   - "Xbox Series X|S"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los jugadores de Xbox Series X|S buscan nuevas experiencias y Microsoft les ofrece ahora cinco demos gratuitas de juegos destacados. Estas demos permiten a los jugadores probar antes de comprar y explorar diferentes géneros y estilos de juego.
