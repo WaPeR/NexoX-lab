@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T14:29:55.623Z",
+  "updatedAt": "2026-12-22T06:33:40.251Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -16,6 +16,7 @@
     "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
     "https://news.xbox.com/en-us/2026/12/18/dumpster-gang-on-pc/",
     "https://news.xbox.com/en-us/2026/12/18/take-on-the-horde-in-arcade-slay-em-up-outbreak-vengeance/",
+    "https://news.xbox.com/en-us/2026/12/21/2026-xbox-console-experience-wrap-up-official-xbox-podcast/",
     "https://nintendoeverything.com/famitsus-most-wanted-games-december-13-2026/",
     "https://nintendoeverything.com/japanese-nintendo-switch-2-and-switch-releases-for-december-17-2026/",
     "https://nintendoeverything.com/mouse-work-review-for-nintendo-switch-2/",
@@ -34,6 +35,7 @@
     "https://www.destructoid.com/relax-geralt-wont-die-in-the-witcher-4/",
     "https://www.destructoid.com/ringing-in-the-new-year-with-a-new-pc-these-are-the-best-gigabyte-motherboards-to-start-2027/",
     "https://www.eurogamer.net/ali-a-fortnite-infinite-token-video-taken-down-epic",
+    "https://www.eurogamer.net/doom-studio-head-fallout-fps-perfect-dark",
     "https://www.eurogamer.net/final-fantasy-7-revelation-specs-250gb-or-more-ssd-gta-6",
     "https://www.eurogamer.net/fire-emblem-fortunes-weave-expansion-pass-gods-restrictions",
     "https://www.eurogamer.net/nioh-4-interview-fresh-perspective-team-ninja",
@@ -142,7 +144,9 @@
     "https://www.siliconera.com/magical-girl-witch-trials-english-localization-implementation-delayed/",
     "https://www.siliconera.com/stranger-than-heaven-spotlight-will-be-online-and-at-alamo-drafthouse/",
     "https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview",
+    "https://www.theverge.com/tech/1060564/linux-7-4-amd-hdmi-2-1",
     "https://www.tomshardware.com/desktops/gaming-pcs/save-usd1-500-on-this-rtx-5090-gaming-pc-with-a-9800x3d-just-14-percent-more-than-the-gpus-standalone-cost-liquid-cooled-skytech-machine-ships-with-32gb-ddr5-and-a-2tb-ssd",
+    "https://www.tomshardware.com/desktops/mini-pcs/acemagics-new-retro-5-mini-pc-is-already-usd200-off-at-amazon-solid-performance-in-a-nostalgic-shell",
     "https://www.tomshardware.com/pc-components/cpus/hp-confirms-next-gen-amd-zen-6-mobile-processors-will-arrive-by-summer-next-year-elitebook-x-g3-launches-with-amd-and-intel-nova-lake-in-2027",
     "https://www.tomshardware.com/pc-components/dram/huawei-to-detail-new-64-channel-4-096-bit-custom-hbm-at-trade-show-5-layer-hybrid-bonded-design-doubles-hbm4-width-to-bypass-chinas-process-limits",
     "https://www.tomshardware.com/tech-industry/cyber-security/ai-hacking-agents-burn-hours-playing-tetris-pong-and-frogger-traps-during-aws-cyberattacks-giving-defenders-time-to-respond-fake-admin-keys-slow-attacks-2-5x-and-cut-success-by-21-percent",
@@ -319,6 +323,10 @@
     "Microsoft publica cinco demos gratuitas en Xbox Series X|S",
     "Desarrolladores logran instalar Windows en hardware de PS4",
     "Xbox Elite Series 3: se filtran placas personalizables",
-    "Mundfish inspira Atomic Heart: The Cube en Destiny y Warframe"
+    "Mundfish inspira Atomic Heart: The Cube en Destiny y Warframe",
+    "Linux lanza la versión 7.4 con soporte para HDMI 2.1 en gráficos AMD",
+    "Id Software descarta un Fallout en primera persona y confirma ideas para Perfect Dark",
+    "Resumen de la experiencia de consola de Xbox en 2026",
+    "Acemagic ofrece un descuento de 200 dólares en su mini PC Retro 5"
   ]
 }

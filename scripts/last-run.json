@@ -1,50 +1,46 @@
 {
-  "at": "2026-12-21T14:29:55.621Z",
+  "at": "2026-12-22T06:33:40.250Z",
   "requested": 4,
   "published": false,
-  "feedArticles": 395,
-  "candidates": 16,
+  "feedArticles": 378,
+  "candidates": 17,
   "created": [
-    "microsoft-publica-cinco-demos-gratuitas-en-xbox-series-x-s",
-    "desarrolladores-logran-instalar-windows-en-hardware-de-ps4",
-    "xbox-elite-series-3-se-filtran-placas-personalizables",
-    "mundfish-inspira-atomic-heart-the-cube-en-destiny-y-warframe"
+    "linux-lanza-la-version-7-4-con-soporte-para-hdmi-2-1-en-graficos-amd",
+    "id-software-descarta-un-fallout-en-primera-persona-y-confirma-ideas-para-perfect",
+    "resumen-de-la-experiencia-de-consola-de-xbox-en-2026",
+    "acemagic-ofrece-un-descuento-de-200-dolares-en-su-mini-pc-retro-5"
   ],
   "scheduled": [
     {
-      "slug": "microsoft-publica-cinco-demos-gratuitas-en-xbox-series-x-s",
-      "publishAt": "2026-12-21T15:00:00.000Z"
+      "slug": "linux-lanza-la-version-7-4-con-soporte-para-hdmi-2-1-en-graficos-amd",
+      "publishAt": "2026-12-22T07:00:00.000Z"
     },
     {
-      "slug": "desarrolladores-logran-instalar-windows-en-hardware-de-ps4",
-      "publishAt": "2026-12-21T17:00:00.000Z"
+      "slug": "id-software-descarta-un-fallout-en-primera-persona-y-confirma-ideas-para-perfect",
+      "publishAt": "2026-12-22T09:00:00.000Z"
     },
     {
-      "slug": "xbox-elite-series-3-se-filtran-placas-personalizables",
-      "publishAt": "2026-12-21T19:00:00.000Z"
+      "slug": "resumen-de-la-experiencia-de-consola-de-xbox-en-2026",
+      "publishAt": "2026-12-22T11:00:00.000Z"
     },
     {
-      "slug": "mundfish-inspira-atomic-heart-the-cube-en-destiny-y-warframe",
-      "publishAt": "2026-12-21T21:00:00.000Z"
+      "slug": "acemagic-ofrece-un-descuento-de-200-dolares-en-su-mini-pc-retro-5",
+      "publishAt": "2026-12-22T13:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "Four Generations of XBOX, One Game Pass Subscription, and Countless Ways to Play This Holiday",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+      "title": "Monsterest launches in Early Access on February 16, 2027",
+      "error": "Descripción cortada a mitad de frase"
     },
     {
-      "title": "New 3D printer remote controlled to produce Christmas tat, Santa’s elves sought for questioning",
-      "error": "Descripción demasiado larga (máximo 220 caracteres)"
-    },
-    {
-      "title": "Zero Parades is this year's best videogame bazaar",
-      "error": "Titular cortado a mitad de frase"
-    },
-    {
-      "title": "Two of PlayStation's most pre-ordered 2027 games come from Xbox",
+      "title": "The Half-Life 3 subreddit has gone feral",
       "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "'Next year begins the journey to bring Destiny's future into reality,' Bungie head of product says, and he's pretty upbeat about Marathon too",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     }
   ]
 }
