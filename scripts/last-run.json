@@ -1,46 +1,69 @@
 {
-  "at": "2026-12-22T06:33:40.250Z",
+  "at": "2026-12-22T14:36:03.512Z",
   "requested": 4,
   "published": false,
-  "feedArticles": 378,
-  "candidates": 17,
+  "feedArticles": 396,
+  "candidates": 16,
   "created": [
-    "linux-lanza-la-version-7-4-con-soporte-para-hdmi-2-1-en-graficos-amd",
-    "id-software-descarta-un-fallout-en-primera-persona-y-confirma-ideas-para-perfect",
-    "resumen-de-la-experiencia-de-consola-de-xbox-en-2026",
-    "acemagic-ofrece-un-descuento-de-200-dolares-en-su-mini-pc-retro-5"
+    "xbox-sufre-una-caida-que-impide-a-los-usuarios-iniciar-sesion",
+    "resident-evil-requiem-presenta-a-su-aterradora-enemiga",
+    "white-album2-visual-enhanced-llega-a-switch-y-pc-el-25-de-marzo-de-2027",
+    "spry-fox-presenta-spirit-crossing-con-raices-en-cozy-grove"
   ],
   "scheduled": [
     {
-      "slug": "linux-lanza-la-version-7-4-con-soporte-para-hdmi-2-1-en-graficos-amd",
-      "publishAt": "2026-12-22T07:00:00.000Z"
+      "slug": "xbox-sufre-una-caida-que-impide-a-los-usuarios-iniciar-sesion",
+      "publishAt": "2026-12-22T15:00:00.000Z"
     },
     {
-      "slug": "id-software-descarta-un-fallout-en-primera-persona-y-confirma-ideas-para-perfect",
-      "publishAt": "2026-12-22T09:00:00.000Z"
+      "slug": "resident-evil-requiem-presenta-a-su-aterradora-enemiga",
+      "publishAt": "2026-12-22T17:00:00.000Z"
     },
     {
-      "slug": "resumen-de-la-experiencia-de-consola-de-xbox-en-2026",
-      "publishAt": "2026-12-22T11:00:00.000Z"
+      "slug": "white-album2-visual-enhanced-llega-a-switch-y-pc-el-25-de-marzo-de-2027",
+      "publishAt": "2026-12-22T19:00:00.000Z"
     },
     {
-      "slug": "acemagic-ofrece-un-descuento-de-200-dolares-en-su-mini-pc-retro-5",
-      "publishAt": "2026-12-22T13:00:00.000Z"
+      "slug": "spry-fox-presenta-spirit-crossing-con-raices-en-cozy-grove",
+      "publishAt": "2026-12-22T21:00:00.000Z"
     }
   ],
-  "duplicates": [],
+  "duplicates": [
+    {
+      "url": "https://kotaku.com/xbox-live-is-down-along-with-most-of-microsoft-services-360-2001012157",
+      "title": "Xbox Live sufre una caída que deja a los jugadores sin acceso a sus cuentas",
+      "similarTo": "Xbox sufre una caída que impide a los usuarios iniciar sesión",
+      "similarToSlug": "xbox-sufre-una-caida-que-impide-a-los-usuarios-iniciar-sesion"
+    }
+  ],
   "failures": [
     {
-      "title": "Monsterest launches in Early Access on February 16, 2027",
-      "error": "Descripción cortada a mitad de frase"
+      "title": "Redditor builds $5 board that wakes their PC and TV with just the Steam Controller, and you can build it too",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     },
     {
-      "title": "The Half-Life 3 subreddit has gone feral",
+      "title": "Relaxing gem cutting game Abyssal Lapidary reminds me of Hardspace Shipbreaker, another game where you become expert in skills you'll never need in real life",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "'Next year begins the journey to bring Destiny's future into reality,' Bungie head of product says, and he's pretty upbeat about Marathon too",
+      "title": "Xbox online services are down in widespread outage but Microsoft is \"working on the issue\"",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Twitch Streamer xQc Accused Of Vibe-Coding Rip-Off Of Unreleased Indie Game After Playing Its Steam Demo",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Where are you in GTA 6? Only a fraction of players have managed to finish the game, and most are apparently in Chapter 3",
       "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "Touhou Project fighting game Touhou Niku Danmaku announced for PC",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Everholm coming to PS5, Xbox Series, and Switch on January 7, 2027",
+      "error": "Titular duplicado tras la traducción"
     }
   ]
 }

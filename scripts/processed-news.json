@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T06:33:40.251Z",
+  "updatedAt": "2026-12-22T14:36:03.515Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -12,6 +12,7 @@
     "https://kotaku.com/sonic-the-hedgehog-4-movie-trailer-amy-shadow-eggman-2001006625",
     "https://kotaku.com/the-duskbloods-will-be-a-game-key-card-but-at-least-the-special-edition-switch-2-looks-cool-2001007493",
     "https://kotaku.com/the-head-of-the-like-a-dragon-series-is-totally-cool-if-all-us-women-left-the-fandom-as-long-as-men-replaced-us-2001010367",
+    "https://kotaku.com/xbox-live-is-down-along-with-most-of-microsoft-services-360-2001012157",
     "https://news.xbox.com/en-us/2026/12/07/xbox-sign-in-faster-simpler-apple-google/",
     "https://news.xbox.com/en-us/2026/12/18/carx-street-beyond-the-limits-arrives-with-elite-tournaments/",
     "https://news.xbox.com/en-us/2026/12/18/dumpster-gang-on-pc/",
@@ -62,6 +63,7 @@
     "https://www.gematsu.com/2026/12/star-wars-knights-of-the-old-republic-remake-microsoft-store-page-appears-with-trailer-screenshots",
     "https://www.gematsu.com/2026/12/this-weeks-japanese-game-releases-silver-palace-sunsoft-is-back-retro-game-selection-2-more",
     "https://www.gematsu.com/2026/12/village-in-the-shade-dlc-invasive-species-announced",
+    "https://www.gematsu.com/2026/12/white-album2-visual-enhanced-announced-for-switch-pc",
     "https://www.ign.com/articles/microsoft-issues-statement-after-ai-moderation-incorrectly-banned-xbox-users-for-unlocking-profanity-riddled-gta-6-achievement",
     "https://www.ign.com/articles/vampire-survivors-developer-poncle-suddenly-releases-vampire-party-for-free-on-steam",
     "https://www.ign.com/articles/you-might-see-the-ps6-and-xbox-helix-in-2027-but-youll-absolutely-hate-the-price",
@@ -133,6 +135,7 @@
     "https://www.pushsquare.com/news/2026/12/stranger-than-heaven-ps5-demo-seemingly-incoming-major-announcement-planned-for-17th-december",
     "https://www.rockpapershotgun.com/all-hope-is-not-lost-for-wild-arms-successor-armed-fantasia-despite-its-apparent-cancellation-as-its-devs-share-their-intent-to-get-it-made",
     "https://www.rockpapershotgun.com/dave-the-diver-is-getting-official-mod-support-in-2027-though-the-chaser-to-that-shot-is-the-like-a-dragon-and-godzilla-dlcs-being-delisted-this-month",
+    "https://www.rockpapershotgun.com/resident-evil-requiem-unleashes-the-spookiest-stalker-i-faced-this-year-and-shes-proof-capcoms-still-got-it",
     "https://www.rockpapershotgun.com/rizz-dungeon-skeleton-key-to-my-hearts-name-still-makes-my-millenial-heart-cringe-but-with-its-release-date-now-in-sight-im-still-looking-forward-to-it",
     "https://www.rockpapershotgun.com/sea-of-sorrow-is-an-excitingly-unorthodox-side-voyage-for-hollow-knight-silksong-despite-serving-the-tyranny-of-fishing-minigames",
     "https://www.rockpapershotgun.com/the-sunday-papers-840",
@@ -142,8 +145,10 @@
     "https://www.rockpapershotgun.com/what-are-we-all-playing-this-weekend-412",
     "https://www.siliconera.com/ace-combat-8-demo-debuts/",
     "https://www.siliconera.com/magical-girl-witch-trials-english-localization-implementation-delayed/",
+    "https://www.siliconera.com/review-you-can-see-cozy-groves-roots-in-spirit-crossing/",
     "https://www.siliconera.com/stranger-than-heaven-spotlight-will-be-online-and-at-alamo-drafthouse/",
     "https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview",
+    "https://www.theverge.com/games/1060896/xbox-live-down-outage-sign-in-issues",
     "https://www.theverge.com/tech/1060564/linux-7-4-amd-hdmi-2-1",
     "https://www.tomshardware.com/desktops/gaming-pcs/save-usd1-500-on-this-rtx-5090-gaming-pc-with-a-9800x3d-just-14-percent-more-than-the-gpus-standalone-cost-liquid-cooled-skytech-machine-ships-with-32gb-ddr5-and-a-2tb-ssd",
     "https://www.tomshardware.com/desktops/mini-pcs/acemagics-new-retro-5-mini-pc-is-already-usd200-off-at-amazon-solid-performance-in-a-nostalgic-shell",
@@ -327,6 +332,11 @@
     "Linux lanza la versión 7.4 con soporte para HDMI 2.1 en gráficos AMD",
     "Id Software descarta un Fallout en primera persona y confirma ideas para Perfect Dark",
     "Resumen de la experiencia de consola de Xbox en 2026",
-    "Acemagic ofrece un descuento de 200 dólares en su mini PC Retro 5"
+    "Acemagic ofrece un descuento de 200 dólares en su mini PC Retro 5",
+    "Xbox sufre una caída que impide a los usuarios iniciar sesión",
+    "Xbox Live sufre una caída que deja a los jugadores sin acceso a sus cuentas",
+    "Resident Evil Requiem presenta a su aterradora enemiga",
+    "WHITE ALBUM2 Visual Enhanced llega a Switch y PC el 25 de marzo de 2027",
+    "Spry Fox presenta Spirit Crossing con raíces en Cozy Grove"
   ]
 }
