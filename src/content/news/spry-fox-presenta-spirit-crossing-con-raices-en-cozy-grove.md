@@ -1,13 +1,13 @@
 ---
 title: "Spry Fox presenta Spirit Crossing con raíces en Cozy Grove"
 description: "El estudio Spry Fox lanza Spirit Crossing, un MMO con similitudes a Cozy Grove, con escritura acogedora y osos en forma de cuadrado, disponible en plataformas digitales"
-date: 2026-12-22T14:00:00.000Z
+date: 2026-12-22T21:00:00.000Z
 featured: false
 image: "https://www.siliconera.com/wp-content/uploads/2026/11/20261123222509-01m7y0vss3kxq9jgagygf62enf.jpg?resize=1200%2C675"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de Spry Fox presentan dos características destacadas. Por un lado, los osos en forma de cuadrado son una constante en sus títulos. Por otro, la escritura es siempre inteligente y acogedora. Ambas características están presentes en Spirit Crossing, un MMO de simulación que puede ser jugado de manera relajada.
