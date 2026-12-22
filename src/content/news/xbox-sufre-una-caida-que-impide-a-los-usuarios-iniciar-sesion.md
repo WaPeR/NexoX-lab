@@ -1,13 +1,13 @@
 ---
 title: "Xbox sufre una caída que impide a los usuarios iniciar sesión"
 description: "La plataforma de Microsoft experimenta una interrupción global, afectando a juegos y aplicaciones, desde las 5:30 AM ET"
-date: 2026-12-22T13:07:33.000Z
+date: 2026-12-22T15:00:00.000Z
 featured: false
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STK048_XBOX_3_C.jpg?quality=90&"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, las plataformas de juegos en línea como Xbox Live funcionan sin problemas, pero en ocasiones se producen caídas que afectan a los usuarios. Xbox sufre una caída que impide a los usuarios iniciar sesión y jugar a juegos, según informan los usuarios en las redes sociales y en la página de soporte de Xbox.
