@@ -1,7 +1,7 @@
 ---
 title: "WHITE ALBUM2 Visual Enhanced llega a Switch y PC el 25 de marzo de 2027"
 description: "AQUAPLUS anuncia una versión actualizada de su novela visual con nuevos visuales y contenido adicional, que se lanzará en Japón y mundialmente vía Steam"
-date: 2026-12-22T09:30:49.000Z
+date: 2026-12-22T19:00:00.000Z
 featured: false
 image: "https://www.gematsu.com/wp-content/uploads/2026/12/WHITE-ALBUM2-Visual-Enhanced-Ann_12-22-26_001.jpg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Nintendo Switch"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 La empresa AQUAPLUS ha anunciado WHITE ALBUM2 Visual Enhanced, una versión actualizada y mejorada de su aclamada novela visual de romance. Según la última edición de Weekly Famitsu, se lanzará para Switch en Japón y para PC a través de Steam en todo el mundo el 25 de marzo de 2027. La versión para PC contará con opciones de idioma en inglés, japonés, chino tradicional y chino simplificado.
