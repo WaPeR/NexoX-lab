@@ -1,13 +1,13 @@
 ---
 title: "Resumen de la experiencia de consola de Xbox en 2026"
 description: "El equipo de Xbox Experiences habla sobre las actualizaciones de la consola en 2026, incluyendo personalización y juegos en la nube"
-date: 2026-12-21T18:05:00.000Z
+date: 2026-12-22T11:00:00.000Z
 featured: false
 image: "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Wire_EP292-5629a96b0958cfd06e0e.jpg"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 El equipo de Xbox Experiences ha publicado un resumen de las actualizaciones de la consola de Xbox en 2026. En el podcast oficial de Xbox, Jason Beaumont habla sobre los cambios y mejoras realizados en la consola durante el año.
