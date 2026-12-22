@@ -1,13 +1,13 @@
 ---
 title: "Id Software descarta un Fallout en primera persona y confirma ideas para Perfect Dark"
 description: "Marty Stratton, jefe de id Software, ha negado rumores sobre un Fallout en primera persona y ha confirmado que el estudio exploró ideas para un nuevo Perfect Dark, aunque no se llevó a cabo"
-date: 2026-12-21T20:04:30.000Z
+date: 2026-12-22T09:00:00.000Z
 featured: false
 image: "https://assetsio.gnwcdn.com/close-up-of-Joanna-Dark-from-Perfect-Dark.jfif?width=690&quality=85&format=jpg&auto=webp"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Marty Stratton, jefe de id Software, ha descartado los rumores sobre un posible juego de Fallout en primera persona desarrollado por el estudio. En una entrevista con IGN, Stratton ha confirmado que id Software no está trabajando en un juego de este tipo, aunque ha admitido que el equipo exploró ideas para un nuevo juego de Perfect Dark en el pasado.
