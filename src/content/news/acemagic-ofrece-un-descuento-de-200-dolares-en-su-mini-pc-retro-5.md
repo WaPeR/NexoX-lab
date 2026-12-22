@@ -1,14 +1,14 @@
 ---
 title: "Acemagic ofrece un descuento de 200 dólares en su mini PC Retro 5"
 description: "El mini PC Acemagic Retro X5, con procesador AMD Ryzen AI 9 365, tiene un descuento de 200 dólares en Amazon, pasando a costar 999,99 dólares"
-date: 2026-12-21T17:30:00.000Z
+date: 2026-12-22T13:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/Cf8zZYuCoDg5W95nQ5jEjV-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Acemagic ha lanzado su nuevo mini PC Retro 5, que ya cuenta con un descuento de 200 dólares en Amazon. Este descuento reduce el precio del dispositivo de 1199,99 dólares a 999,99 dólares, lo que supone un ahorro del 17%.
