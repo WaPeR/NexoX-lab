@@ -1,14 +1,14 @@
 ---
 title: "Resident Evil Requiem presenta a su aterradora enemiga"
 description: "El juego de terror de Capcom cuenta con una enemiga llamada The Girl, que aterrora al jugador en el Sanitorium, y se considera una de las mejores creaciones de la empresa en años"
-date: 2026-12-22T12:00:20.000Z
+date: 2026-12-22T17:00:00.000Z
 featured: false
 image: "https://assetsio.gnwcdn.com/Resident-Evil-Requiem-Advent-Calendar-2026.jpg?width=690&quality=85&format=jpg&auto=webp"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, Los Juegos De Terror Buscan Crear Un Ambiente Aterrador Para Mantener Al Jugador En Vilo. Resident Evil Requiem, El Último Juego De La Serie, Logra Esto Gracias A Su Enemiga The Girl, Que Es La Encarnación Del Miedo En El Sanitorium. Esta Enemiga Es Una De Las Mejores Creaciones De Capcom En Años, Y Su Presencia En El Juego Es Lo Que Lo Hace Tan Aterrador.
