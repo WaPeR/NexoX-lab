@@ -1,12 +1,15 @@
 ---
-title: "Standard Procedures, un FPS de negociación de rehenes con personajes de muñecos de trapo"
-description: "El juego ha recibido más de 4.000 críticas muy positivas en Steam y cuenta con miles de jugadores diarios, a pesar de ser desarrollado por un equipo de solo seis personas"
+title: Standard Procedures, un FPS de negociación de rehenes con personajes de
+  muñecos de trapo
+description: El juego ha recibido más de 4.000 críticas muy positivas en Steam y
+  cuenta con miles de jugadores diarios, a pesar de ser desarrollado por un
+  equipo de solo seis personas
 date: 2026-12-23T07:00:00.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/img_3258.webp
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
 draft: false
 ---
