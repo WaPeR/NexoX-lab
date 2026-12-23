@@ -1,13 +1,13 @@
 ---
 title: "Tres nuevos personajes para Ananta: Mechanika, Alan y Hendrick"
 description: "NetEase ha revelado a Mechanika, Alan y Hendrick como nuevos personajes para Ananta a través de las redes sociales, con arte oficial para cada uno de ellos, lo que aumenta la expectación por el juego"
-date: 2026-12-22T22:00:00.000Z
+date: 2026-12-23T13:00:00.000Z
 featured: false
 image: "https://www.siliconera.com/wp-content/uploads/2026/12/haegnfgayaev3-h.jpeg?resize=674%2C1199"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 NetEase ha estado utilizando las redes sociales para anunciar diferentes personajes de Ananta que podrán ser utilizados en el juego. En los últimos días, se han revelado Mechanika, Alan y Hendrick como nuevos personajes.
