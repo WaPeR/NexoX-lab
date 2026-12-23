@@ -1,14 +1,14 @@
 ---
 title: "Ryn: And the Thread of Life combina metroidvania con estética de PS2"
 description: "El juego para PC recuerda a los clásicos de la consola de Sony, con un estilo que evoca la nostalgia, aunque todavía necesita pulir algunos detalles"
-date: 2026-12-22T22:51:00.000Z
+date: 2026-12-23T09:00:00.000Z
 featured: false
 image: "https://assetsio.gnwcdn.com/ryn-and-the-thread-of-life.jpg?width=690&quality=85&format=jpg&auto=webp"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Ryn: And the Thread of Life es un juego que combina elementos de metroidvania con la estética de un plataformas de la era de la PlayStation 2. Esta mezcla de estilos puede resultar atractiva para aquellos que recuerdan con cariño los juegos de su infancia en la consola de Sony.
