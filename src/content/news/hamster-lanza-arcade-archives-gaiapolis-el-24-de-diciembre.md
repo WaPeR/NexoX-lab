@@ -1,7 +1,7 @@
 ---
 title: "Hamster lanza Arcade Archives Gaiapolis el 24 de diciembre"
 description: "El juego llega a PlayStation 5, Xbox Series y Switch el 24 de diciembre, con un precio de 9,99 dólares para la versión 2"
-date: 2026-12-23T09:05:13.000Z
+date: 2026-12-23T19:00:00.000Z
 featured: false
 image: "https://www.gematsu.com/wp-content/uploads/2026/12/Arcade-Archives-Gaiapolis_12-23-6.jpg"
 imageAlt: ""
@@ -11,7 +11,7 @@ platforms:
   - "Xbox Series X|S"
   - "Nintendo Switch 2"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de arcade clásicos son muy apreciados por los jugadores que los vivieron en su momento, y ahora Hamster nos trae Arcade Archives Gaiapolis, que llegará a las plataformas de PlayStation 5, Xbox Series y Switch el 24 de diciembre.
