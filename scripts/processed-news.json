@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T06:34:36.782Z",
+  "updatedAt": "2026-12-23T14:35:33.392Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -55,6 +55,7 @@
     "https://www.gamesradar.com/games/valve-says-it-wont-let-steam-devs-set-up-alternatives-to-the-next-fest-it-canceled-as-ai-slop-floods-the-store/",
     "https://www.gamesradar.com/hardware/handhelds/sonys-new-playstation-portal-has-128gb-of-internal-storage-these-are-the-top-theories-as-to-why/",
     "https://www.gamesradar.com/hardware/we-only-gave-full-5-star-review-scores-to-12-gaming-gadgets-in-2026-these-are-our-top-picks/",
+    "https://www.gematsu.com/2026/12/arcade-archives-gaiapolis-launches-december-24",
     "https://www.gematsu.com/2026/12/bioshock-the-collection-legacy-edition-updates-now-available",
     "https://www.gematsu.com/2026/12/co-op-platformer-whisk-launches-february-18-2027-for-ps5-xbox-series-switch-2-ps4-xbox-one-switch-and-pc",
     "https://www.gematsu.com/2026/12/famitsu-sales-12-7-26-12-13-26",
@@ -125,6 +126,7 @@
     "https://www.purexbox.com/news/2026/12/multiple-customisable-faceplates-leaked-for-the-upcoming-xbox-elite-series-3",
     "https://www.purexbox.com/news/2026/12/ps5-console-exclusive-cairn-is-making-its-xbox-debut-in-spring-2027",
     "https://www.purexbox.com/news/2026/12/these-nine-games-are-coming-to-xbox-next-week-december-21-25",
+    "https://www.purexbox.com/news/2026/12/xbox-cto-explains-what-caused-the-december-22nd-server-outage",
     "https://www.pushsquare.com/features/20plus-ps5-games-to-buy-in-ps-stores-game-awards-sale",
     "https://www.pushsquare.com/features/poll-forza-horizon-6-is-a-game-of-the-year-contender-but-will-you-be-getting-it-on-ps5",
     "https://www.pushsquare.com/news/2026/12/5-december-2026-ps-plus-extra-premium-games-available-to-download-now",
@@ -137,10 +139,12 @@
     "https://www.pushsquare.com/news/2026/12/stranger-than-heaven-ps5-demo-seemingly-incoming-major-announcement-planned-for-17th-december",
     "https://www.rockpapershotgun.com/all-hope-is-not-lost-for-wild-arms-successor-armed-fantasia-despite-its-apparent-cancellation-as-its-devs-share-their-intent-to-get-it-made",
     "https://www.rockpapershotgun.com/dave-the-diver-is-getting-official-mod-support-in-2027-though-the-chaser-to-that-shot-is-the-like-a-dragon-and-godzilla-dlcs-being-delisted-this-month",
+    "https://www.rockpapershotgun.com/hollow-knight-silksongs-next-expansion-steelslayer-sees-hornet-hunted-by-mysterious-assassins",
     "https://www.rockpapershotgun.com/resident-evil-requiem-unleashes-the-spookiest-stalker-i-faced-this-year-and-shes-proof-capcoms-still-got-it",
     "https://www.rockpapershotgun.com/rizz-dungeon-skeleton-key-to-my-hearts-name-still-makes-my-millenial-heart-cringe-but-with-its-release-date-now-in-sight-im-still-looking-forward-to-it",
     "https://www.rockpapershotgun.com/ryn-and-the-thread-of-life-is-a-metroidvania-wearing-the-skin-of-a-ps2-platformer-and-once-some-loose-ends-are-tied-up-it-might-be-a-good-combo-of-the-two",
     "https://www.rockpapershotgun.com/sea-of-sorrow-is-an-excitingly-unorthodox-side-voyage-for-hollow-knight-silksong-despite-serving-the-tyranny-of-fishing-minigames",
+    "https://www.rockpapershotgun.com/the-blood-of-dawnwalkers-volatile-intricate-vampire-realm-helped-make-it-one-of-2026s-most-malleable-rpgs",
     "https://www.rockpapershotgun.com/the-sunday-papers-840",
     "https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead",
     "https://www.rockpapershotgun.com/ubisoft-have-brought-aboard-a-former-head-of-total-war-to-oversee-the-likes-of-rayman-beyond-good-evil-and-prince-of-persia",
@@ -345,6 +349,10 @@
     "Standard Procedures, un FPS de negociación de rehenes con personajes de muñecos de trapo",
     "Ryn: And the Thread of Life combina metroidvania con estética de PS2",
     "Saber Interactive descarta la inclusión de KOTOR en Game Pass",
-    "Tres nuevos personajes para Ananta: Mechanika, Alan y Hendrick"
+    "Tres nuevos personajes para Ananta: Mechanika, Alan y Hendrick",
+    "Blood of Dawnwalker se convierte en uno de los RPG más destacados de 2026",
+    "Team Cherry anuncia Steelslayer para Hollow Knight",
+    "Hamster lanza Arcade Archives Gaiapolis el 24 de diciembre",
+    "Xbox explica el motivo del apagón de servidores del 22 de diciembre"
   ]
 }
