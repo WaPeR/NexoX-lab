@@ -1,14 +1,14 @@
 ---
 title: "Blood of Dawnwalker se convierte en uno de los RPG más destacados de 2026"
 description: "El juego de rol de vampiros ofrece una experiencia única en PC, con un mundo intrincado y una jugabilidad adictiva, según Rock Paper Shotgun, que lo considera uno de los mejores RPG de 2026"
-date: 2026-12-23T12:00:30.000Z
+date: 2026-12-23T15:00:00.000Z
 featured: false
 image: "https://assetsio.gnwcdn.com/The-Blood-of-Dawnwalker-Advent-Calendar-2026.jpg?width=690&quality=85&format=jpg&auto=webp"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de rol de vampiros suelen seguir un patrón similar, pero Blood of Dawnwalker se destaca por su mundo intrincado y su jugabilidad adictiva. Este juego de PC ha sido destacado por Rock Paper Shotgun como uno de los mejores RPG de 2026, lo que indica un gran reconocimiento por parte de la crítica especializada.
