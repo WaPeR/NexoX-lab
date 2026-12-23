@@ -1,12 +1,13 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T14:36:03.515Z",
+  "updatedAt": "2026-12-23T06:34:36.782Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
     "https://indiegamesplus.com/girl-designer-preview/",
     "https://indiegamesplus.com/the-prying-glass-preview/",
     "https://kotaku.com/gta-6s-unofficial-pc-ports-already-have-mods-adding-home-ownership-star-wars-vehicles-and-more-2001010775",
+    "https://kotaku.com/kotor-wont-be-on-game-pass-day-one-2001012366",
     "https://kotaku.com/microsoft-responds-to-big-walk-devs-call-to-cancel-game-pass-and-boycott-xbox-we-take-human-rights-seriously-2001007531",
     "https://kotaku.com/nvidia-shareholders-jensen-huang-stock-price-lawsuit-affair-collapse-2001006596",
     "https://kotaku.com/sonic-the-hedgehog-4-movie-trailer-amy-shadow-eggman-2001006625",
@@ -87,6 +88,7 @@
     "https://www.pcgamer.com/games/action/spyro-a-realm-beyond-was-made-in-2-years-without-generative-ai-we-move-like-a-speedboat/",
     "https://www.pcgamer.com/games/fps/ken-levine-says-hes-not-meaningfully-involved-with-the-bioshock-remake-but-im-psyched-to-check-it-out/",
     "https://www.pcgamer.com/games/fps/marathons-fantastic-symbiosis-update-sets-the-stage-for-a-true-bungie-comeback/",
+    "https://www.pcgamer.com/games/fps/steam-mini-hit-standard-procedures-is-a-hostage-negotiation-fps-with-floppy-ragdolls/",
     "https://www.pcgamer.com/games/life-sim/mandrake-is-the-only-rural-life-sim-in-which-the-rivers-will-loudly-object-to-overfishing-it-rather-resents-the-whole-affair/",
     "https://www.pcgamer.com/games/mass-effect/mass-effect-actor-mark-meer-hasnt-finished-the-series-because-he-left-his-saves-at-bioware-i-will-do-a-complete-trilogy-playthrough-when-i-have-300-hours-to-spare/",
     "https://www.pcgamer.com/games/rpg/as-we-wait-the-elder-scrolls-6-the-developers-of-skyrims-best-imitator-have-knocked-out-a-whole-new-game/",
@@ -137,6 +139,7 @@
     "https://www.rockpapershotgun.com/dave-the-diver-is-getting-official-mod-support-in-2027-though-the-chaser-to-that-shot-is-the-like-a-dragon-and-godzilla-dlcs-being-delisted-this-month",
     "https://www.rockpapershotgun.com/resident-evil-requiem-unleashes-the-spookiest-stalker-i-faced-this-year-and-shes-proof-capcoms-still-got-it",
     "https://www.rockpapershotgun.com/rizz-dungeon-skeleton-key-to-my-hearts-name-still-makes-my-millenial-heart-cringe-but-with-its-release-date-now-in-sight-im-still-looking-forward-to-it",
+    "https://www.rockpapershotgun.com/ryn-and-the-thread-of-life-is-a-metroidvania-wearing-the-skin-of-a-ps2-platformer-and-once-some-loose-ends-are-tied-up-it-might-be-a-good-combo-of-the-two",
     "https://www.rockpapershotgun.com/sea-of-sorrow-is-an-excitingly-unorthodox-side-voyage-for-hollow-knight-silksong-despite-serving-the-tyranny-of-fishing-minigames",
     "https://www.rockpapershotgun.com/the-sunday-papers-840",
     "https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead",
@@ -145,6 +148,7 @@
     "https://www.rockpapershotgun.com/what-are-we-all-playing-this-weekend-412",
     "https://www.siliconera.com/ace-combat-8-demo-debuts/",
     "https://www.siliconera.com/magical-girl-witch-trials-english-localization-implementation-delayed/",
+    "https://www.siliconera.com/next-ananta-characters-reveals-are-mechanika-alan-and-hendrick/",
     "https://www.siliconera.com/review-you-can-see-cozy-groves-roots-in-spirit-crossing/",
     "https://www.siliconera.com/stranger-than-heaven-spotlight-will-be-online-and-at-alamo-drafthouse/",
     "https://www.theverge.com/entertainment/1055558/justice-gta-vi-bbc-interview",
@@ -337,6 +341,10 @@
     "Xbox Live sufre una caída que deja a los jugadores sin acceso a sus cuentas",
     "Resident Evil Requiem presenta a su aterradora enemiga",
     "WHITE ALBUM2 Visual Enhanced llega a Switch y PC el 25 de marzo de 2027",
-    "Spry Fox presenta Spirit Crossing con raíces en Cozy Grove"
+    "Spry Fox presenta Spirit Crossing con raíces en Cozy Grove",
+    "Standard Procedures, un FPS de negociación de rehenes con personajes de muñecos de trapo",
+    "Ryn: And the Thread of Life combina metroidvania con estética de PS2",
+    "Saber Interactive descarta la inclusión de KOTOR en Game Pass",
+    "Tres nuevos personajes para Ananta: Mechanika, Alan y Hendrick"
   ]
 }

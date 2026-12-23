@@ -1,69 +1,62 @@
 {
-  "at": "2026-12-22T14:36:03.512Z",
+  "at": "2026-12-23T06:34:36.781Z",
   "requested": 4,
   "published": false,
-  "feedArticles": 396,
-  "candidates": 16,
+  "feedArticles": 385,
+  "candidates": 17,
   "created": [
-    "xbox-sufre-una-caida-que-impide-a-los-usuarios-iniciar-sesion",
-    "resident-evil-requiem-presenta-a-su-aterradora-enemiga",
-    "white-album2-visual-enhanced-llega-a-switch-y-pc-el-25-de-marzo-de-2027",
-    "spry-fox-presenta-spirit-crossing-con-raices-en-cozy-grove"
+    "standard-procedures-un-fps-de-negociacion-de-rehenes-con-personajes-de-munecos-d",
+    "ryn-and-the-thread-of-life-combina-metroidvania-con-estetica-de-ps2",
+    "saber-interactive-descarta-la-inclusion-de-kotor-en-game-pass",
+    "tres-nuevos-personajes-para-ananta-mechanika-alan-y-hendrick"
   ],
   "scheduled": [
     {
-      "slug": "xbox-sufre-una-caida-que-impide-a-los-usuarios-iniciar-sesion",
-      "publishAt": "2026-12-22T15:00:00.000Z"
+      "slug": "standard-procedures-un-fps-de-negociacion-de-rehenes-con-personajes-de-munecos-d",
+      "publishAt": "2026-12-23T07:00:00.000Z"
     },
     {
-      "slug": "resident-evil-requiem-presenta-a-su-aterradora-enemiga",
-      "publishAt": "2026-12-22T17:00:00.000Z"
+      "slug": "ryn-and-the-thread-of-life-combina-metroidvania-con-estetica-de-ps2",
+      "publishAt": "2026-12-23T09:00:00.000Z"
     },
     {
-      "slug": "white-album2-visual-enhanced-llega-a-switch-y-pc-el-25-de-marzo-de-2027",
-      "publishAt": "2026-12-22T19:00:00.000Z"
+      "slug": "saber-interactive-descarta-la-inclusion-de-kotor-en-game-pass",
+      "publishAt": "2026-12-23T11:00:00.000Z"
     },
     {
-      "slug": "spry-fox-presenta-spirit-crossing-con-raices-en-cozy-grove",
-      "publishAt": "2026-12-22T21:00:00.000Z"
+      "slug": "tres-nuevos-personajes-para-ananta-mechanika-alan-y-hendrick",
+      "publishAt": "2026-12-23T13:00:00.000Z"
     }
   ],
-  "duplicates": [
-    {
-      "url": "https://kotaku.com/xbox-live-is-down-along-with-most-of-microsoft-services-360-2001012157",
-      "title": "Xbox Live sufre una caída que deja a los jugadores sin acceso a sus cuentas",
-      "similarTo": "Xbox sufre una caída que impide a los usuarios iniciar sesión",
-      "similarToSlug": "xbox-sufre-una-caida-que-impide-a-los-usuarios-iniciar-sesion"
-    }
-  ],
+  "duplicates": [],
   "failures": [
     {
-      "title": "Redditor builds $5 board that wakes their PC and TV with just the Steam Controller, and you can build it too",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+      "title": "My favorite game this year is a timely reminder about the importance of human connection",
+      "error": "Descripción demasiado corta o sin datos"
     },
     {
-      "title": "Relaxing gem cutting game Abyssal Lapidary reminds me of Hardspace Shipbreaker, another game where you become expert in skills you'll never need in real life",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Xbox online services are down in widespread outage but Microsoft is \"working on the issue\"",
+      "title": "From Slay the Spire 2 to Fields of Mistria 1.0, 2026 has been a victory lap for Steam Early Access",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     },
     {
-      "title": "Twitch Streamer xQc Accused Of Vibe-Coding Rip-Off Of Unreleased Indie Game After Playing Its Steam Demo",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Where are you in GTA 6? Only a fraction of players have managed to finish the game, and most are apparently in Chapter 3",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Touhou Project fighting game Touhou Niku Danmaku announced for PC",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Everholm coming to PS5, Xbox Series, and Switch on January 7, 2027",
+      "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
       "error": "Titular duplicado tras la traducción"
+    },
+    {
+      "title": "Xbox CTO Explains What Caused The December 22nd Server Outage",
+      "error": "Cuerpo con menos de 4 párrafos"
+    },
+    {
+      "title": "Dev watches as streamer xQc plays their Steam demo live and immediately makes an AI clone of it",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Simple Tools, Impossible Creations",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "3D Metroidvania Moonblade: The Goddess of the Abyss announced for PC",
+      "error": "Titular demasiado genérico"
     }
   ]
 }
