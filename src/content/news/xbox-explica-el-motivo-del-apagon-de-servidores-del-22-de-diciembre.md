@@ -1,7 +1,7 @@
 ---
 title: "Xbox explica el motivo del apagón de servidores del 22 de diciembre"
 description: "El director técnico de Xbox, Scott Van Vliet, explica que un problema de sincronización en los servidores en la nube causó el apagón, el 22 de diciembre, y que ya se ha solucionado"
-date: 2026-12-22T17:48:00.000Z
+date: 2026-12-23T21:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/5a72209954de1/large.jpg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Xbox One"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los apagones de servidores son un problema común en la industria de los videojuegos, y Xbox no es la excepción. El director técnico de Xbox, Scott Van Vliet, ha explicado que un problema de sincronización en los servidores en la nube causó el apagón del 22 de diciembre, que afectó a muchos jugadores que no pudieron iniciar sesión o jugar en línea.
