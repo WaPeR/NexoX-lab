@@ -1,7 +1,7 @@
 ---
 title: "Team Cherry anuncia Steelslayer para Hollow Knight"
 description: "La expansión llega en 2027 con nuevos jefes y herramientas, y será gratuita para PC y otras plataformas"
-date: 2026-12-23T11:17:20.000Z
+date: 2026-12-23T17:00:00.000Z
 featured: false
 image: "https://assetsio.gnwcdn.com/Hollow-Knight-Silksong-Steelslayer-promo.jpg?width=690&quality=85&format=jpg&auto=webp"
 imageAlt: ""
@@ -13,7 +13,7 @@ platforms:
   - "Nintendo Switch 2"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 En el caso de Hollow Knight: Silksong, la próxima expansión Steelslayer promete ser emocionante, con combates contra jefes letales y nuevas herramientas para expandir el arsenal del jugador.
