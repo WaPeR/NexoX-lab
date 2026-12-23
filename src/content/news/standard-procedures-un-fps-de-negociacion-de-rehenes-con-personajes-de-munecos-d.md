@@ -1,14 +1,14 @@
 ---
 title: "Standard Procedures, un FPS de negociación de rehenes con personajes de muñecos de trapo"
 description: "El juego ha recibido más de 4.000 críticas muy positivas en Steam y cuenta con miles de jugadores diarios, a pesar de ser desarrollado por un equipo de solo seis personas"
-date: 2026-12-23T00:27:32.000Z
+date: 2026-12-23T07:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Standard Procedures es un juego de disparos en primera persona que ha ganado popularidad en Steam, con más de 4.000 críticas muy positivas y miles de jugadores diarios.
