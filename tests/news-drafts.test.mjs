@@ -644,6 +644,18 @@ test('bloquea noticias de enlaces, códigos y recompensas gratuitas', () => {
 test('bloquea regalos, juegos gratis por tiempo limitado y rebajas', () => {
   assert.equal(
     commercialBlocked(
+      'Acemagic ofrece un descuento de 200 dólares en su mini PC Retro 5',
+      'El mini PC tiene un descuento de 200 dólares en Amazon y pasa a costar 999,99 dólares.'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked('Acemagic Retro 5 mini PC is already $200 off at Amazon'),
+    true
+  );
+  assert.equal(commercialBlocked('Una consola portátil rebajada 50 euros de descuento'), true);
+  assert.equal(
+    commercialBlocked(
       'Steam regala The Holiday Express hasta el 4 de enero de 2027',
       'Disfruta de un simulador de trenes navideño de 2013 gratis en Steam hasta el 4 de enero de 2027, sin necesidad de comprar el juego base Train Simulator Classic'
     ),
