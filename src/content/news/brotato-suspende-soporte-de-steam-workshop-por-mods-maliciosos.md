@@ -1,14 +1,14 @@
 ---
 title: "Brotato suspende soporte de Steam Workshop por mods maliciosos"
 description: "El juego de disparos en primera persona suspende temporalmente el soporte de Steam Workshop debido a mods maliciosos creados con inteligencia artificial, afectando a más de 117.000 usuarios"
-date: 2026-12-23T19:48:39.000Z
+date: 2026-12-24T09:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los mods son una excelente manera de prolongar la vida de un juego, pero en el caso de Brotato, los desarrolladores han decidido suspender temporalmente el soporte de Steam Workshop. Esto se debe a la creación de mods maliciosos mediante inteligencia artificial, lo que ha generado un problema de seguridad para los jugadores.
