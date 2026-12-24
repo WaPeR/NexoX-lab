@@ -1,12 +1,14 @@
 ---
-title: "Brotato suspende soporte de Steam Workshop por mods maliciosos"
-description: "El juego de disparos en primera persona suspende temporalmente el soporte de Steam Workshop debido a mods maliciosos creados con inteligencia artificial, afectando a más de 117.000 usuarios"
+title: Brotato suspende soporte de Steam Workshop por mods maliciosos
+description: El juego de disparos en primera persona suspende temporalmente el
+  soporte de Steam Workshop debido a mods maliciosos creados con inteligencia
+  artificial, afectando a más de 117.000 usuarios
 date: 2026-12-24T09:00:00.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/img_3261.webp
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
 draft: false
 ---
