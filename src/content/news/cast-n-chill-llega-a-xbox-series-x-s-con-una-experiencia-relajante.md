@@ -1,14 +1,14 @@
 ---
 title: "Cast n Chill llega a Xbox Series X|S con una experiencia relajante"
 description: "El juego de pesca Cast n Chill ya está disponible en Xbox Series X|S, ofreciendo un entorno tranquilo y relajante con gráficos de pixel art y sonidos ambientales"
-date: 2026-12-22T18:30:00.000Z
+date: 2026-12-24T13:00:00.000Z
 featured: false
 image: "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/CastnChill-TheFork-HD-638407da5f2352a571a7.jpg"
 imageAlt: ""
 platforms:
   - "Xbox Series X|S"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los videojuegos requieren nuestra atención constante y nos exigen reacciones rápidas, pero Cast n Chill ofrece una experiencia diferente. Este juego de pesca nos permite disfrutar de un entorno tranquilo y relajante, sin prisas ni presiones, donde simplemente sentarse junto al agua es suficiente.
