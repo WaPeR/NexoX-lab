@@ -1,7 +1,7 @@
 ---
 title: "Digital Foundry premia los mejores gráficos de 2026 en 10 juegos destacados"
 description: "Los expertos en gráficos de Digital Foundry han seleccionado 10 juegos con los mejores gráficos de 2026, incluyendo títulos como Galactic Racer y Ace Combat 8, que destacan por su fidelidad y dirección artística"
-date: 2026-12-22T15:00:00.000Z
+date: 2026-12-24T21:00:00.000Z
 featured: false
 image: "https://i.ytimg.com/vi/kXroXrxKtLY/maxresdefault.jpg"
 imageAlt: ""
@@ -11,7 +11,7 @@ platforms:
   - "Nintendo Switch 2"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Digital Foundry ha anunciado sus premios anuales a los mejores gráficos de 2026, destacando 10 juegos que han sobresalido en términos de fidelidad, escala y dirección artística. Entre los juegos seleccionados se encuentran Galactic Racer, Ace Combat 8 y otros títulos que han impresionado a los expertos en gráficos.
