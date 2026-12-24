@@ -1,58 +1,65 @@
 {
-  "at": "2026-12-23T14:35:33.391Z",
+  "at": "2026-12-24T06:36:17.229Z",
   "requested": 4,
   "published": false,
   "feedArticles": 394,
   "candidates": 17,
   "created": [
-    "blood-of-dawnwalker-se-convierte-en-uno-de-los-rpg-mas-destacados-de-2026",
-    "team-cherry-anuncia-steelslayer-para-hollow-knight",
-    "hamster-lanza-arcade-archives-gaiapolis-el-24-de-diciembre",
-    "xbox-explica-el-motivo-del-apagon-de-servidores-del-22-de-diciembre"
+    "system-shock-2-olvido-grabar-animaciones-de-disparo",
+    "brotato-suspende-soporte-de-steam-workshop-por-mods-maliciosos",
+    "ken-levine-opina-sobre-el-futuro-de-xbox-series-x-s-y-ps5",
+    "cast-n-chill-llega-a-xbox-series-x-s-con-una-experiencia-relajante"
   ],
   "scheduled": [
     {
-      "slug": "blood-of-dawnwalker-se-convierte-en-uno-de-los-rpg-mas-destacados-de-2026",
-      "publishAt": "2026-12-23T15:00:00.000Z"
+      "slug": "system-shock-2-olvido-grabar-animaciones-de-disparo",
+      "publishAt": "2026-12-24T07:00:00.000Z"
     },
     {
-      "slug": "team-cherry-anuncia-steelslayer-para-hollow-knight",
-      "publishAt": "2026-12-23T17:00:00.000Z"
+      "slug": "brotato-suspende-soporte-de-steam-workshop-por-mods-maliciosos",
+      "publishAt": "2026-12-24T09:00:00.000Z"
     },
     {
-      "slug": "hamster-lanza-arcade-archives-gaiapolis-el-24-de-diciembre",
-      "publishAt": "2026-12-23T19:00:00.000Z"
+      "slug": "ken-levine-opina-sobre-el-futuro-de-xbox-series-x-s-y-ps5",
+      "publishAt": "2026-12-24T11:00:00.000Z"
     },
     {
-      "slug": "xbox-explica-el-motivo-del-apagon-de-servidores-del-22-de-diciembre",
-      "publishAt": "2026-12-23T21:00:00.000Z"
+      "slug": "cast-n-chill-llega-a-xbox-series-x-s-con-una-experiencia-relajante",
+      "publishAt": "2026-12-24T13:00:00.000Z"
     }
   ],
-  "duplicates": [],
+  "duplicates": [
+    {
+      "url": "https://www.destructoid.com/kotor-remake-is-not-coming-to-game-pass-day-one/",
+      "title": "Remake de KOTOR no llegará a Xbox Game Pass el día de su lanzamiento",
+      "similarTo": "Saber Interactive descarta la inclusión de KOTOR en Game Pass",
+      "similarToSlug": "saber-interactive-descarta-la-inclusion-de-kotor-en-game-pass"
+    }
+  ],
   "failures": [
     {
-      "title": "Latest SteamOS preview makes Nvidia GPUs workable at last — near-stable support comes with the caveat of an awkward installation process",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "KOTOR Remake Boss Not 'Thrilled' About Xbox Game Pass Leak, Shuts Down 'Day One' Rumours",
+      "title": "Steam review study finds players reject gen AI that misses \"what players need\"",
       "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     },
     {
-      "title": "Metro 2039's story will be revealed in a new trailer in the new year",
+      "title": "Valve Forced To Take Beloved Indie Roguelike’s Steam Workshop Offline After It’s Flooded With AI-Generated Malware Mods",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "YouTuber plays GTA 6 on a pregnancy test before Rockstar announces the PC version — custom software sends Xbox gameplay to a 160 x 80 screen",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "Nvidia App reportedly rewrites one 5.3MB file about 30,000 times after a single screenshot — Windows logged nearly 7 terabytes of overlay writes in seven weeks",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "Mortal Shell 2, one of the most brutal Soulslikes, reaches an \"incredibly rewarding\" sales milestone",
-      "error": "Titular duplicado tras la traducción"
+      "title": "2026 year in review - the biggest launches of 2026",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
     },
     {
-      "title": "Star Wars KOTOR Remake won't be a day one Game Pass game - Saber has \"no idea\" why the logo appeared on a leaked Xbox trailer",
-      "error": "Titular duplicado tras la traducción"
-    },
-    {
-      "title": "Cast n Chill is a Fishing Game in No Hurry – Out Now on XBOX Series X|S",
-      "error": "Titular duplicado tras la traducción"
+      "title": "Euro / American Truck Simulator Dev Shares New Update On Xbox Release",
+      "error": "Cuerpo con menos de 4 párrafos"
     }
   ]
 }

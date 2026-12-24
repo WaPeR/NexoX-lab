@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T14:35:33.392Z",
+  "updatedAt": "2026-12-24T06:36:17.231Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -19,6 +19,7 @@
     "https://news.xbox.com/en-us/2026/12/18/dumpster-gang-on-pc/",
     "https://news.xbox.com/en-us/2026/12/18/take-on-the-horde-in-arcade-slay-em-up-outbreak-vengeance/",
     "https://news.xbox.com/en-us/2026/12/21/2026-xbox-console-experience-wrap-up-official-xbox-podcast/",
+    "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
     "https://nintendoeverything.com/famitsus-most-wanted-games-december-13-2026/",
     "https://nintendoeverything.com/japanese-nintendo-switch-2-and-switch-releases-for-december-17-2026/",
     "https://nintendoeverything.com/mouse-work-review-for-nintendo-switch-2/",
@@ -32,6 +33,7 @@
     "https://www.destructoid.com/all-conquerors-of-wraeclast-challenges-and-rewards-in-path-of-exile-2/",
     "https://www.destructoid.com/all-tower-boss-pal-breeding-combos-in-palworld/",
     "https://www.destructoid.com/crimson-desert-devs-dokev-delightfully-outrageous-gameplay-reveal/",
+    "https://www.destructoid.com/kotor-remake-is-not-coming-to-game-pass-day-one/",
     "https://www.destructoid.com/palworld-side-by-side-update-patch-notes/",
     "https://www.destructoid.com/path-of-exile-2-1-0-records/",
     "https://www.destructoid.com/relax-geralt-wont-die-in-the-witcher-4/",
@@ -90,6 +92,7 @@
     "https://www.pcgamer.com/games/fps/ken-levine-says-hes-not-meaningfully-involved-with-the-bioshock-remake-but-im-psyched-to-check-it-out/",
     "https://www.pcgamer.com/games/fps/marathons-fantastic-symbiosis-update-sets-the-stage-for-a-true-bungie-comeback/",
     "https://www.pcgamer.com/games/fps/steam-mini-hit-standard-procedures-is-a-hostage-negotiation-fps-with-floppy-ragdolls/",
+    "https://www.pcgamer.com/games/fps/system-shock-2s-npcs-had-such-unusual-shooting-animations-because-the-developers-forgot-to-record-mocap-for-enemies-with-guns/",
     "https://www.pcgamer.com/games/life-sim/mandrake-is-the-only-rural-life-sim-in-which-the-rivers-will-loudly-object-to-overfishing-it-rather-resents-the-whole-affair/",
     "https://www.pcgamer.com/games/mass-effect/mass-effect-actor-mark-meer-hasnt-finished-the-series-because-he-left-his-saves-at-bioware-i-will-do-a-complete-trilogy-playthrough-when-i-have-300-hours-to-spare/",
     "https://www.pcgamer.com/games/rpg/as-we-wait-the-elder-scrolls-6-the-developers-of-skyrims-best-imitator-have-knocked-out-a-whole-new-game/",
@@ -100,6 +103,7 @@
     "https://www.pcgamer.com/hardware/handheld-gaming-pcs/a-redditor-is-building-a-browser-for-the-steam-deck-on-their-steam-deck-and-it-allows-for-picture-in-picture-while-you-play/",
     "https://www.pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon/",
     "https://www.pcgamer.com/movies-tv/frank-miller-creator-of-batman-the-dark-knight-returns-has-died/",
+    "https://www.pcgamer.com/software/ai/brotato-suspends-steam-workshop-support-because-of-malicious-mods-being-made-with-ai-we-feared-for-the-safety-of-brotato-modded-players/",
     "https://www.pcgamer.com/software/ai/ea-says-its-iron-man-game-may-have-used-generative-ai-and-im-pretty-sure-that-means-it-did/",
     "https://www.pcgamer.com/software/ai/ps1-classics-show-up-on-steam-without-mention-of-their-original-creators-players-accuse-them-of-being-low-effort-vibe-coded-ports/",
     "https://www.pcgamer.com/software/platforms/we-messed-something-up-epic-says-as-it-removes-palworld-from-its-store-just-3-days-after-launch-and-cancels-a-planned-fortnite-crossover/",
@@ -120,6 +124,7 @@
     "https://www.purexbox.com/features/talking-point-what-are-you-playing-this-weekend-december-19-20",
     "https://www.purexbox.com/features/three-xbox-games-weve-given-outstanding-1010-scores-to-in-2026",
     "https://www.purexbox.com/news/2026/12/bethesda-grants-ill-fan-an-early-playtest-of-the-elder-scrolls-6",
+    "https://www.purexbox.com/news/2026/12/bioshock-creator-gives-his-thoughts-on-the-future-of-xbox-series-xs-and-ps5",
     "https://www.purexbox.com/news/2026/12/five-major-free-demos-are-now-available-to-download-on-xbox-series-xs",
     "https://www.purexbox.com/news/2026/12/heres-what-the-new-ancestors-upgrade-looks-like-on-xbox-series-xs",
     "https://www.purexbox.com/news/2026/12/itll-make-people-afraid-of-the-sound-of-knocking-hideo-kojima-says-od-is-entering-polishing-phase",
@@ -353,6 +358,11 @@
     "Blood of Dawnwalker se convierte en uno de los RPG más destacados de 2026",
     "Team Cherry anuncia Steelslayer para Hollow Knight",
     "Hamster lanza Arcade Archives Gaiapolis el 24 de diciembre",
-    "Xbox explica el motivo del apagón de servidores del 22 de diciembre"
+    "Xbox explica el motivo del apagón de servidores del 22 de diciembre",
+    "System Shock 2 olvidó grabar animaciones de disparo",
+    "Brotato suspende soporte de Steam Workshop por mods maliciosos",
+    "Remake de KOTOR no llegará a Xbox Game Pass el día de su lanzamiento",
+    "Ken Levine opina sobre el futuro de Xbox Series X|S y PS5",
+    "Cast n Chill llega a Xbox Series X|S con una experiencia relajante"
   ]
 }
