@@ -1,7 +1,7 @@
 ---
 title: "Activision confirma crecimiento de Modern Warfare 4"
 description: "Modern Warfare 4 ha logrado un crecimiento significativo en ventas en 2026, según Activision, con un buen recibimiento por parte de jugadores y críticos"
-date: 2026-12-24T12:30:00.000Z
+date: 2026-12-24T19:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/73bd306457d25/large.jpg"
 imageAlt: ""
@@ -11,7 +11,7 @@ platforms:
   - "Xbox Series X|S"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, las ventas de los juegos de la serie Call of Duty son un tema de interés para la industria, y en este caso, Activision ha proporcionado una declaración oficial sobre el rendimiento de Modern Warfare 4. En ella, se menciona que el juego ha entregado un crecimiento significativo en comparación con el año anterior, aunque no se proporcionan cifras específicas de ventas.
