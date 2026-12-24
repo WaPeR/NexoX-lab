@@ -1,14 +1,14 @@
 ---
 title: "Zeverland llega a Early Access el 17 de febrero de 2027"
 description: "El juego de supervivencia en un mundo postapocalíptico llega a PC via Steam con más de 7.000 objetos interactuables y un modo de juego sandbox"
-date: 2026-12-24T13:35:56.000Z
+date: 2026-12-24T15:00:00.000Z
 featured: false
 image: "https://www.gematsu.com/wp-content/uploads/2026/12/Zeverland-EA-Date_12-24-26.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de supervivencia en un mundo postapocalíptico siguen un patrón similar, pero Zeverland promete ofrecer algo diferente. El juego, desarrollado por Quantum Quirks, permite a los jugadores interactuar con prácticamente cualquier objeto del entorno, lo que abre un abanico de posibilidades para la exploración y la creatividad.
