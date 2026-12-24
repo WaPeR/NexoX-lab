@@ -1,14 +1,14 @@
 ---
 title: "System Shock 2 olvidó grabar animaciones de disparo"
 description: "El juego de 1999 tenía personajes con armas con animaciones extrañas, según Josh Randall, productor de Looking Glass"
-date: 2026-12-24T01:58:48.000Z
+date: 2026-12-24T07:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los videojuegos tienen personajes no jugables con animaciones de disparo realistas, pero System Shock 2 no fue el caso. En una entrevista reciente, Josh Randall, productor de Looking Glass, explicó que el equipo olvidó grabar animaciones de disparo para los enemigos con armas de fuego.
