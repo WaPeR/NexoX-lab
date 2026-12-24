@@ -1,7 +1,7 @@
 ---
 title: "Ken Levine opina sobre el futuro de Xbox Series X|S y PS5"
 description: "El creador de BioShock considera que las consolas actuales tienen mucho potencial por explotar, con juegos como GTA 6 como ejemplo, en Xbox Series X y PS5"
-date: 2026-12-23T19:00:00.000Z
+date: 2026-12-24T11:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/eba910dbda220/large.jpg"
 imageAlt: ""
@@ -10,7 +10,7 @@ platforms:
   - "Xbox Series X|S"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, las consolas de nueva generación suelen tener un ciclo de vida de varios años, y en el caso de Xbox Series X, Xbox Series S y PS5, ya llevamos seis años desde su lanzamiento. Ken Levine, creador de BioShock y Judas, ha expresado su opinión sobre el futuro de estas consolas, considerando que todavía tienen mucho potencial por explotar.
