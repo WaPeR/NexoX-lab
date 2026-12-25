@@ -1,33 +1,40 @@
 {
-  "at": "2026-12-25T11:34:34.874Z",
+  "at": "2026-12-25T14:32:42.828Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
   "feedArticles": 392,
-  "candidates": 16,
+  "candidates": 17,
   "created": [
-    "rock-paper-shotgun-lanza-su-primer-christmas-cracker-en-2026",
-    "path-of-exile-2-la-faccion-karui-lanza-un-arma-de-corrupcion",
-    "desarrolladores-de-fable-4-apoyan-a-jugadores-que-quieren-romper-cosas"
+    "gamesir-nova-lite-2-elegido-mejor-mando-de-pc-de-2026"
   ],
-  "scheduled": [],
+  "scheduled": [
+    {
+      "slug": "gamesir-nova-lite-2-elegido-mejor-mando-de-pc-de-2026",
+      "publishAt": "2026-12-25T15:00:00.000Z"
+    }
+  ],
   "duplicates": [],
   "failures": [
+    {
+      "title": "Streamer clones unreleased indie game with Claude in 20 minutes, spurring backlash — ‘What if I stole this guy’s game?’, dev fears more AI copycats will follow",
+      "error": "Cuerpo con menos de 4 párrafos"
+    },
+    {
+      "title": "Feature: Pure Xbox Game Of The Year 2026: The Top 10 Based On Your Votes",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
     {
       "title": "Merry Christmas And Happy Holidays From Your Friends At Pure Xbox!",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     },
     {
+      "title": "Knights of the Old Republic Remake took 5 years to resurface because it 'was too big' for its original devs, Saber CEO says",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
       "title": "Mysterious Mages Join Starward and Nanoha EXGV Collaboration Begins Today",
       "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Siliconera’s Mobile Game of the Year 2026",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "\"The genre shifted, but the ambition didn't\": Crimson Desert's MMORPG to \"everything game\" evolution",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     }
   ]
 }
