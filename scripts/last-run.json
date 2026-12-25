@@ -1,86 +1,33 @@
 {
-  "at": "2026-12-24T14:39:20.793Z",
+  "at": "2026-12-25T11:34:34.874Z",
   "requested": 4,
+  "aiCalls": 10,
   "published": false,
-  "feedArticles": 395,
-  "candidates": 17,
+  "feedArticles": 392,
+  "candidates": 16,
   "created": [
-    "zeverland-llega-a-early-access-el-17-de-febrero-de-2027",
-    "ataques-de-malware-con-inteligencia-artificial-afectan-a-dos-sitios-mas",
-    "activision-confirma-crecimiento-de-modern-warfare-4",
-    "digital-foundry-premia-los-mejores-graficos-de-2026-en-10-juegos-destacados"
+    "rock-paper-shotgun-lanza-su-primer-christmas-cracker-en-2026",
+    "path-of-exile-2-la-faccion-karui-lanza-un-arma-de-corrupcion",
+    "desarrolladores-de-fable-4-apoyan-a-jugadores-que-quieren-romper-cosas"
   ],
-  "scheduled": [
-    {
-      "slug": "zeverland-llega-a-early-access-el-17-de-febrero-de-2027",
-      "publishAt": "2026-12-24T15:00:00.000Z"
-    },
-    {
-      "slug": "ataques-de-malware-con-inteligencia-artificial-afectan-a-dos-sitios-mas",
-      "publishAt": "2026-12-24T17:00:00.000Z"
-    },
-    {
-      "slug": "activision-confirma-crecimiento-de-modern-warfare-4",
-      "publishAt": "2026-12-24T19:00:00.000Z"
-    },
-    {
-      "slug": "digital-foundry-premia-los-mejores-graficos-de-2026-en-10-juegos-destacados",
-      "publishAt": "2026-12-24T21:00:00.000Z"
-    }
-  ],
+  "scheduled": [],
   "duplicates": [],
   "failures": [
     {
-      "title": "I foolishly thought Valve's full ecosystem might just complete PC gaming this year",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Mortal Shell 2 is a crushing action-RPG triumph, and our favourite game of 2026",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "12 Xbox Games Are Now Getting Delisted In The Final Month Of 2026",
+      "title": "Merry Christmas And Happy Holidays From Your Friends At Pure Xbox!",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     },
     {
-      "title": "Valve is terrorising its own MOBA with game-breaking items",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Steam review study finds players reject gen AI that misses \"what players need\"",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "YouTuber plays GTA 6 on a pregnancy test before Rockstar announces the PC version",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Nvidia App reportedly rewrites one 5.3MB file about 30,000 times after a single screenshot",
+      "title": "Mysterious Mages Join Starward and Nanoha EXGV Collaboration Begins Today",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "Simple Tools, Impossible Creations",
+      "title": "Siliconera’s Mobile Game of the Year 2026",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "ReStory now available for iOS, Android",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Wish Upon a Llama Needs Some Updates",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "PlatinumGames Project G.G. Game ‘on Hold’",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Clean a shop in ‘Wand and Order: Tidy up the magic shop!’",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Hollow Knight: Silksong free expansion ‘Steelslayer’ announced",
-      "error": "Titular duplicado tras la traducción"
+      "title": "\"The genre shifted, but the ambition didn't\": Crimson Desert's MMORPG to \"everything game\" evolution",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     }
   ]
 }
