@@ -40,6 +40,10 @@ const MAX_PER_CATEGORY = positiveInt(process.env.MAX_PER_CATEGORY, 3);
 const MAX_STORED_TITLES = 1500;
 const AI_DELAY_MS = positiveInt(process.env.AI_DELAY_MS, 1200);
 const AI_MODEL = process.env.CF_AI_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+// Límites para no agotar la asignación diaria de neuronas de Workers AI.
+const AI_MAX_CALLS = positiveInt(process.env.AI_MAX_CALLS, 10);
+const AI_MAX_ATTEMPTS = positiveInt(process.env.AI_MAX_ATTEMPTS, 2);
+const AI_MAX_TOKENS = positiveInt(process.env.AI_MAX_TOKENS, 900);
 const CF_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
 const CF_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 
@@ -295,7 +299,7 @@ function rankCandidates(articles, state, now) {
   return selected;
 }
 
-async function requestArticle(item, articleText) {
+async function requestArticle(item, articleText, aiCalls) {
   const endpoint = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/v1/chat/completions`;
   const sourceMaterial = articleText
     ? `Texto del artículo:\n${articleText}`
@@ -319,7 +323,14 @@ async function requestArticle(item, articleText) {
 
   let correction = '';
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= AI_MAX_ATTEMPTS; attempt += 1) {
+    if (aiCalls.used >= AI_MAX_CALLS) {
+      const error = new Error(`Límite de ${AI_MAX_CALLS} llamadas a la IA alcanzado`);
+      error.code = 'AI_BUDGET_EXHAUSTED';
+      throw error;
+    }
+    aiCalls.used += 1;
+
     const messages = correction ? [...baseMessages, { role: 'user', content: correction }] : baseMessages;
 
     try {
@@ -332,14 +343,16 @@ async function requestArticle(item, articleText) {
         body: JSON.stringify({
           model: AI_MODEL,
           temperature: 0.35,
-          max_tokens: 1600,
+          max_tokens: AI_MAX_TOKENS,
           messages
         })
       });
 
       if (!response.ok) {
         const detail = (await response.text()).slice(0, 300);
-        throw new Error(`HTTP ${response.status}: ${detail}`);
+        const error = new Error(`HTTP ${response.status}: ${detail}`);
+        error.quotaExhausted = /daily free allocation|"code":\s*4006/i.test(detail);
+        throw error;
       }
 
       const data = await response.json();
@@ -358,6 +371,7 @@ async function requestArticle(item, articleText) {
       return validateArticle(parsed, { minBody, maxBody, minParagraphs, maxParagraphs });
     } catch (error) {
       lastError = error;
+      if (error?.quotaExhausted) throw error;
       correction =
         `El intento anterior no fue válido: ${error.message}. ` +
         'Devuelve solo JSON válido. El titular debe incluir el sujeto y el hecho concreto, con un verbo conjugado, entre 60 y 85 caracteres (mínimo 50, máximo 100), sin frases vagas como "agrega contenido" ni titulares telegráficos como "Juego en Plataforma". ' +
@@ -366,7 +380,7 @@ async function requestArticle(item, articleText) {
         'El "body" debe tener exactamente cuatro párrafos separados por una línea en blanco y entre 1.100 y 1.500 caracteres en total. ' +
         'Cada párrafo debe empezar con mayúscula y una oración completa, nunca a media frase. ' +
         'Aprovecha todos los datos del artículo de origen y añade contexto o análisis sin inventar hechos. Prohibidas las frases de relleno.';
-      if (attempt < 3) await sleep(1500 * attempt);
+      if (attempt < AI_MAX_ATTEMPTS) await sleep(1500 * attempt);
     }
   }
 
@@ -433,9 +447,14 @@ async function main() {
   const created = [];
   const failures = [];
   const duplicates = [];
+  const aiCalls = { used: 0 };
 
   for (const item of candidates) {
     if (created.length >= MAX_DRAFTS) break;
+    if (aiCalls.used >= AI_MAX_CALLS) {
+      console.warn(`Límite de ${AI_MAX_CALLS} llamadas a la IA alcanzado; se dejan el resto de candidatas para la próxima tanda.`);
+      break;
+    }
 
     const sourceUrl = item.link;
     const originalTitle = cleanText(item.title);
@@ -457,7 +476,7 @@ async function main() {
         throw new Error('Contenido patrocinado');
       }
 
-      const article = await requestArticle(item, articleText);
+      const article = await requestArticle(item, articleText, aiCalls);
       if (isNearDuplicate(article.title, state.processedTitles)) {
         throw new Error('Titular duplicado tras la traducción');
       }
@@ -517,14 +536,20 @@ async function main() {
 
       if (created.length < MAX_DRAFTS && AI_DELAY_MS > 0) await sleep(AI_DELAY_MS);
     } catch (error) {
+      if (error?.code === 'AI_BUDGET_EXHAUSTED') {
+        console.warn(error.message);
+        break;
+      }
       failures.push({ url: sourceUrl, title: originalTitle, error: error.message });
       console.warn(`Omitida «${originalTitle}»: ${error.message}`);
+      if (error?.quotaExhausted) break;
     }
   }
 
   const summary = {
     at: new Date().toISOString(),
     requested: MAX_DRAFTS,
+    aiCalls: aiCalls.used,
     published: !QUEUED && PUBLISH,
     feedArticles: articles.length,
     candidates: candidates.length,
@@ -548,6 +573,7 @@ async function main() {
   }
 
   console.log(`Borradores creados: ${created.length}`);
+  console.log(`Llamadas a la IA: ${aiCalls.used}/${AI_MAX_CALLS}`);
   if (failures.length > 0) {
     console.log(`Candidatas omitidas: ${failures.length}`);
   }
