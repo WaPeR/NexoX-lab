@@ -10,7 +10,7 @@ platforms:
   - PC
   - Xbox Series X|S
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos de rol buscan guiar al jugador a través de una historia lineal, pero Fable 4 parece tomar un enfoque diferente. Según Ralph Fulton, cofundador y director general de Playground Games, el equipo ha investigado lo que los jugadores quieren de Fable y ha encontrado que muchos de ellos desean un juego que les permita experimentar y romper cosas.
