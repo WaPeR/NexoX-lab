@@ -1,5 +1,5 @@
 ---
-title: Desarrolladores de Fable 4 apoyan a jugadores que quieren romper cosas
+title: Los desarrolladores de Fable 4 apoyan a jugadores que quieren romper cosas
 description: Fable 4 llega en febrero, con un enfoque en la libertad del jugador
   y un sistema de moralidad renovado, según Ralph Fulton de Playground Games
 date: 2026-12-24T22:02:10.000Z
