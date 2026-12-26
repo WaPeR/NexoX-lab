@@ -249,7 +249,7 @@ const PROMO_CONTENT =
 
 // Componentes y periféricos de PC: no son noticia salvo las excepciones de abajo.
 const PC_HARDWARE_TOPIC =
-  /\b(motherboards?|placas? base|keyboards?|teclados?|(gaming|wireless|computer|optical|usb) mouse|mouse (review|gaming|wireless|pad|dpi|sensor)|(gaming|wireless|computer|optical|usb) mice|mousepads?|rat[oó]n(es)?|headsets?|auriculares|monitors?|monitores?|webcams?|c[aá]maras? web|gaming chairs?|sillas? gamer|pc cases?|cajas? de (pc|ordenador)|ssds?|hdds?|\bram\b|memorias? (ram|ddr[45])|gpus?|graphics cards?|tarjetas? gr[aá]ficas?|cpus?|procesadores?|peripherals?|perif[eé]ricos?|power supplies?|fuentes? de alimentaci[oó]n|\bpsus?\b|routers?|alfombrillas?|coolers?|usb[- ]c (hub|dock)|docking stations?|pre-?built (pc|desktop)s?|gaming (pc|rig)s?|ordenadores? de sobremesa|port[aá]tiles?|laptops?|notebooks?|nvidia|amd|intel|geforce|radeon|rtx|gtx|ryzen|threadripper|core i[3579]|\brx \d{3,4}\b|\barc [ab]?\d{3}\b)\b/i;
+  /\b(motherboards?|placas? base|keyboards?|teclados?|(gaming|wireless|computer|optical|usb) mouse|mouse (review|gaming|wireless|pad|dpi|sensor)|(gaming|wireless|computer|optical|usb) mice|mousepads?|rat[oó]n(es)?|headsets?|auriculares|monitors?|monitores?|webcams?|c[aá]maras? web|gaming chairs?|sillas? gamer|pc cases?|cajas? de (pc|ordenador)|ssds?|hdds?|\bram\b|memorias? (ram|ddr[45])|gpus?|graphics cards?|tarjetas? gr[aá]ficas?|cpus?|procesadores?|peripherals?|perif[eé]ricos?|controllers?|gamepads?|joysticks?|razer|logitech|corsair|steelseries|hyperx|turtle beach|gamesir|8bitdo|power supplies?|fuentes? de alimentaci[oó]n|\bpsus?\b|routers?|alfombrillas?|coolers?|usb[- ]c (hub|dock)|docking stations?|pre-?built (pc|desktop)s?|gaming (pc|rig)s?|ordenadores? de sobremesa|port[aá]tiles?|laptops?|notebooks?|nvidia|amd|intel|geforce|radeon|rtx|gtx|ryzen|threadripper|core i[3579]|\brx \d{3,4}\b|\barc [ab]?\d{3}\b)\b/i;
 
 const GPU_VENDOR = /\b(nvidia|amd|intel|geforce|radeon|arc)\b/i;
 const GPU_PRODUCT = /\b(gpus?|graphics cards?|tarjetas? gr[aá]ficas?|geforce|radeon|arc)\b/i;
@@ -337,6 +337,26 @@ export function isBlockedCommercialTopic({ title = '', summary = '', link = '' }
   // noticias de juegos mencionan CPU, GPU o SSD de pasada y no deben bloquear.
   if (!isPcHardwareTopic(title)) return false;
   return !isHardwareException(meta) && !isGameRequirements(title);
+}
+
+// Piezas editoriales (opinión, reportajes, listas, secciones fijas como
+// "What are you playing", "The Sunday Papers" o "Christmas Cracker",
+// retrospectivas y premios anuales): no son noticias con un hecho concreto.
+const EDITORIAL_URL =
+  /\/(?:features?|opinions?|editorials?|columns?|op-?eds?|talking-?points?|essays?|commentary)\/|\/(?:what-are-(?:you|we)(?:-all)?-playing|the-sunday-papers|rps-100|rps-selection-box|christmas-cracker|wishlister|hardware-highlights)\b/i;
+
+const EDITORIAL_TITLE =
+  /^(?:feature|talking point|opinion|editorial|column|op-?ed|essay|commentary|editor['’]s note|genuine question|hot take|unpopular opinion|let['’]s talk|we need to talk|remember (?:when|how|the|that))\b|\b(?:what are (?:you|we)(?: all)? playing|what we['’]re playing|christmas cracker|the sunday papers|rps 100|rps selection box|selection box|reader edition|merry christmas|happy holidays|happy new year|from your friends at)\b|\breaders?\s+(?:choose|chose|pick|picks|favourites?|favorites?|vote|voted|say|says|rank|ranked)\b|\b(?:your|our|my)\s+(?:favourite|favorite|top|highlights?|picks?|selection|bonus)\b|\b(?:some of our|highlights? of 20\d\d|favourite games of all time|most anticipated|pros and cons|we owe|but we)\b|^game of the year\b|\b['’]s\s+(?:[\w-]+\s+){0,3}game of the year\b|\bgame of the year\b.{0,80}\b(?:top \d+|top picks|our picks|your votes|voted|reader)\b|\bgames of the year\b|\bbest games of 20\d\d\b|,\s*ranked\b|\bmust-(?:play|see|watch)\b|\bfor people with\b|\b(?:year in review|retrospective|looking back at|looks back at)\b|^(?:i|we)\s+(?:think|thought|played|tried|want|need|love|hate|can['’]t|cannot|don['’]t|do not|won['’]t|will|would|should|could|asked|spent|tested|ranked|picked|choose|chose)\b|\b(?:we['’]ve|we have|we gave|we awarded|we scored|we rate|we ranked|we picked|we chose|our scores?)\b|\b(?:i|we)\s+(?:faced|played|tried|tested|spent|saw|found)\b|\b(?:i['’]ve|i have|we['’]ve|we have)\s+(?:tested|tried|played|used|seen)\b|,\s*actually\b|\b(?:isn['’]t|is not|wasn['’]t) what you think\b/i;
+
+const EDITORIAL_SUMMARY = /\b(?:personal picks?|editor['’]s picks?)\b/i;
+
+export function isEditorialContent({ title = '', summary = '', link = '' } = {}) {
+  const cleanTitle = String(title ?? '').replace(/\s+/g, ' ').trim();
+  return (
+    EDITORIAL_URL.test(String(link ?? '')) ||
+    EDITORIAL_TITLE.test(cleanTitle) ||
+    EDITORIAL_SUMMARY.test(String(summary ?? '').replace(/\s+/g, ' ').trim())
+  );
 }
 
 // Línea editorial: menos peso a lo exclusivo de Nintendo y PlayStation y

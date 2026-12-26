@@ -10,6 +10,7 @@ import {
   findSameStory,
   hasSponsoredMarker,
   isBlockedCommercialTopic,
+  isEditorialContent,
   isFresh,
   isGameRequirements,
   isHardwareException,
@@ -567,6 +568,39 @@ test('permite las dos excepciones de hardware relevante', () => {
   );
   assert.equal(isHardwareException('Intel presenta sus nuevas tarjetas gráficas Arc B770'), true);
   assert.equal(isHardwareException('AMD Radeon GPUs tienen una vulnerabilidad en la vBIOS'), false);
+});
+
+test('descarta piezas editoriales, de opinión, listas y secciones fijas', () => {
+  const editorial = (title, link = '') => isEditorialContent({ title, link });
+  assert.equal(editorial('Feature: What Are You Playing This Weekend? (December 26-27)'), true);
+  assert.equal(
+    editorial(
+      'The RPS 100: Reader Edition (2026) - your favourite games of all time',
+      'https://www.rockpapershotgun.com/the-rps-100-reader-edition-2025-your-favourite-games-of-all-time-1'
+    ),
+    true
+  );
+  assert.equal(editorial('The second RPS Christmas Cracker 2026'), true);
+  assert.equal(
+    editorial('Three Xbox Games We\'ve Given Outstanding 10/10 Scores To In 2026'),
+    true
+  );
+  assert.equal(editorial('Pure Xbox Game Of The Year 2026: The Top 10 Based On Your Votes'), true);
+  assert.equal(editorial("Siliconera's PC Game of the Year 2026"), true);
+  assert.equal(editorial('Genuine question: does anyone really care about DLSS 5 now?'), true);
+  assert.equal(editorial('8 Must-Play JRPGs For People With Real-Life Schedules'), true);
+  assert.equal(editorial("2026's Weirdest Little Guys in Video Games, Ranked"), true);
+  assert.equal(editorial('The Sunday Papers'), true);
+  assert.equal(editorial('Noticia normal', 'https://www.purexbox.com/features/algo'), true);
+  assert.equal(editorial('Noticia normal', 'https://www.pushsquare.com/opinion/algo'), true);
+  assert.equal(
+    editorial('Noticia normal', 'https://www.polygon.com/wishlister-dec-25/'),
+    true
+  );
+  assert.equal(editorial('GTA 6 wins Game of the Year at The Game Awards'), false);
+  assert.equal(editorial('Activision confirms Modern Warfare 4 sales growth'), false);
+  assert.equal(editorial('Ananta llega a PS5 y PC el 15 de enero'), false);
+  assert.equal(editorial('Brotato suspende el soporte de Steam Workshop por mods maliciosos'), false);
 });
 
 test('no bloquea noticias de videojuegos que mencionan hardware de pasada', () => {

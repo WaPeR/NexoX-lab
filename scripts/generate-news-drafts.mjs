@@ -11,6 +11,7 @@ import {
   findSameStory,
   hasSponsoredMarker,
   isBlockedCommercialTopic,
+  isEditorialContent,
   isFresh,
   isNearDuplicate,
   nextPublishSlots,
@@ -79,15 +80,15 @@ const DEALS_AND_GIFTS =
 
 // Gadgets y comparativas de compra: no son noticia de videojuegos.
 const GADGET_ROUNDUP =
-  /\b(gadgets?|top picks?|best (gaming )?(gadgets?|accessories|headsets?|keyboards?|mice|mouse|controllers?|monitors?)|mejores (gadgets?|accesorios|auriculares|teclados|ratones|mandos|monitores)|round-?up|we only gave)\b/i;
+  /\b(gadgets?|hardware (?:awards?|highlights?|round-?ups?)|top picks?|best (?:pc |gaming |wireless )*(?:gadgets?|accessories|headsets?|keyboards?|mice|mouse|controllers?|gamepads?|monitors?|handhelds?|docks?)|mejores (gadgets?|accesorios|auriculares|teclados|ratones|mandos|monitores)|round-?up|we only gave)\b/i;
 
 // Listas y calendarios de lanzamientos: son recopilaciones, no noticias.
 const RELEASE_ROUNDUP =
-  /\b(lanzamientos? .{0,40}(de la semana|jap[oó]n|semanales)|calendario de lanzamientos|japanese .{0,30}releases?|weekly .{0,30}releases?|this week'?s .{0,30}releases?|releases? (for|this week))\b/i;
+  /\b(lanzamientos? .{0,40}(de la semana|jap[oó]n|semanales)|calendario de lanzamientos|japanese .{0,30}releases?|weekly .{0,30}releases?|this week'?s .{0,30}releases?|releases? (for|this week)|these .{0,20}games (?:are )?coming to|games (?:are )?coming to .{0,20}next week|coming to .{0,20}next week)\b/i;
 
 // Tecnología ajena al juego: memorias HBM, investigación con IA o aprendizaje automático.
 const NON_GAMING_TECH =
-  /\b(hbm[234]?|high[- ]bandwidth memory|memoria hbm|isscc|agentes? de (ia|inteligencia artificial)|ai agents?|large language models?|llms?|machine learning|aprendizaje autom[aá]tico)\b/i;
+  /\b(hbm[234]?|high[- ]bandwidth memory|memoria hbm|isscc|agentes? de (ia|inteligencia artificial)|ai agents?|large language models?|llms?|machine learning|aprendizaje autom[aá]tico|ntdev|tiny11)\b|\bwindows (?:10|11)\b.{0,80}\b(?:mod|tool|boot|shutdown|logging|registry|explorer|taskbar|start menu)\b/i;
 
 // Cotilleos sobre actores o famosos: no son información de videojuegos.
 // Excepción manual: la noticia de GTA 6 del 11/12/2026 se conserva publicada.
@@ -111,6 +112,7 @@ Reglas estrictas:
 - Escribe siempre en español de España, incluidos el titular y la descripción. No uses palabras ni frases en inglés salvo nombres propios de juegos, empresas, plataformas o productos; traduce el resto (por ejemplo, "oneself" → "uno mismo", "gamer" → "jugador").
 - Cíñete a videojuegos y su industria: no escribas sobre gadgets o accesorios de compra, memorias HBM, centros de datos, investigación sobre inteligencia artificial ni ciberseguridad.
 - Línea editorial: prioriza juegos multiplataforma y noticias de Xbox o PC, además de Steam, requisitos y componentes de PC relevantes; no redactes piezas centradas en exclusivas de Nintendo o PlayStation.
+- Solo noticias con un hecho concreto (anuncio, lanzamiento, retraso, actualización, cifras, declaraciones). Descarta editoriales, artículos de opinión, reportajes, impresiones, entrevistas, crónicas, listas, rankings, premios anuales, retrospectivas y secciones tipo "lo que estamos jugando este fin de semana" o "lo que eligen los lectores".
 - Descarta el contenido patrocinado, las promociones y las ofertas, así como las noticias de periféricos o componentes de PC (placas base, teclados, ratones, auriculares, monitores, SSD, RAM, GPU, portátiles). Solo se admiten dos excepciones: una caída fuerte del precio de la RAM o el anuncio de una GPU nueva de NVIDIA, AMD o Intel.
 - No escribas sobre enlaces gratuitos, códigos de regalo o canje, dados o giros gratis ni recompensas diarias de juegos móviles: es contenido promocional, no una noticia.
 - No escribas sobre juegos regalados o gratis por tiempo limitado, reclamaciones de licencias gratis, rebajas, ventas estacionales de Steam ni descuentos: es contenido promocional, no una noticia.
@@ -253,6 +255,7 @@ function rankCandidates(articles, state, now) {
       if (isBlockedCommercialTopic({ title, summary, link: item.link })) {
         return false;
       }
+      if (isEditorialContent({ title, summary, link: item.link })) return false;
       if (!GAMING_SIGNAL.test(`${title} ${summary} ${item.category}`)) return false;
       return summary.length >= 40;
     })
