@@ -1,14 +1,14 @@
 ---
 title: "Valve no debe abandonar la Steam Machine pese a las críticas"
 description: "Un escritor de PC Gamer defiende la Steam Machine de Valve pese a su alto precio y critica en internet, destacando su potencial y libertad para personalizar juegos"
-date: 2026-12-26T14:00:00.000Z
+date: 2026-12-26T15:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/AsW4qBw4bSzuvNYt8UooeJ-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 El escritor de PC Gamer Josh Wilding defiende su Steam Machine de Valve, pese a las críticas en internet, destacando su potencial y libertad para personalizar juegos. La Steam Machine, lanzada a principios de año, es una consola de juegos basada en SteamOS 3.0 y Proton, que ha recibido críticas por su alto precio debido a la crisis de la RAM.
