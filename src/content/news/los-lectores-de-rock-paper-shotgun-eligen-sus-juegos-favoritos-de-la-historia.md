@@ -1,14 +1,16 @@
 ---
-title: "Los lectores de Rock Paper Shotgun eligen sus juegos favoritos de la historia"
-description: "La cuarta edición de la lista RPS 100: Reader Edition revela los juegos preferidos de los lectores, con una oportunidad para corregir y complementar la lista de los mejores juegos de PC de todos los tiempos"
+title: Los lectores de Rock Paper Shotgun eligen sus juegos favoritos de la historia
+description: "La cuarta edición de la lista RPS 100: Reader Edition revela los
+  juegos preferidos de los lectores, con una oportunidad para corregir y
+  complementar la lista de los mejores juegos de PC de todos los tiempos"
 date: 2026-12-26T17:00:00.000Z
 featured: false
-image: "https://assetsio.gnwcdn.com/RPS-100-Readers_Edition_Render_AW.png?width=690&quality=85&format=jpg&auto=webp"
+image: https://assetsio.gnwcdn.com/RPS-100-Readers_Edition_Render_AW.png?width=690&quality=85&format=jpg&auto=webp
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
-draft: false
+draft: true
 ---
 
 La cuarta edición de la lista RPS 100: Reader Edition ha sido publicada por Rock Paper Shotgun, permitiendo a los lectores compartir sus juegos favoritos de la historia. Esta lista sigue a la publicación de la lista de los mejores juegos de PC de todos los tiempos realizada por el personal de la web.
