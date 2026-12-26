@@ -1,12 +1,14 @@
 ---
-title: "Paralives, un nuevo esperanzador en el género de simulación de vida"
-description: "Desarrollado por Paralives Studio, este juego ofrece una experiencia cálida y acogedora, con un estilo artístico pintoresco y herramientas de construcción robustas, y podría ser un rival para The Sims"
+title: Paralives, una nueva esperanza en el género de simulación de vida
+description: Desarrollado por Paralives Studio, este juego ofrece una
+  experiencia cálida y acogedora, con un estilo artístico pintoresco y
+  herramientas de construcción robustas, y podría ser un rival para The Sims
 date: 2026-12-26T09:00:00.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/QsRsmYzs4ZfSvq6ao2GT4N-1920-80.jpg"
+image: https://cdn.mos.cms.futurecdn.net/QsRsmYzs4ZfSvq6ao2GT4N-1920-80.jpg
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
 draft: false
 ---
