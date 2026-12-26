@@ -1,14 +1,16 @@
 ---
-title: "Polygon destaca seis juegos de Steam después de Navidad"
-description: "Seis juegos destacados en las showcases de diciembre, incluyendo C2135 y Twin Peaks: The Game, que podrían ser de interés para los jugadores de Steam en 2027"
+title: Polygon destaca seis juegos de Steam después de Navidad
+description: "Seis juegos destacados en las showcases de diciembre, incluyendo
+  C2135 y Twin Peaks: The Game, que podrían ser de interés para los jugadores de
+  Steam en 2027"
 date: 2026-12-26T07:00:00.000Z
 featured: false
-image: "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/c2135-climbing-wall.jpg"
+image: https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/c2135-climbing-wall.jpg
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
-draft: false
+draft: true
 ---
 
 Generalmente, después de eventos como The Game Awards, algunos anuncios de juegos más pequeños pueden pasar desapercibidos. Sin embargo, al revisar las showcases de diciembre, como el Day of the Devs, el Women-Led Games Showcase y el Latin American Games Showcase, se pueden encontrar joyas escondidas que merecen la pena ser incluidas en la lista de deseos de Steam.
