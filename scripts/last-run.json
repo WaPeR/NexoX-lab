@@ -1,40 +1,41 @@
 {
-  "at": "2026-12-25T14:32:42.828Z",
+  "at": "2026-12-26T06:32:46.435Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
-  "feedArticles": 392,
-  "candidates": 17,
+  "feedArticles": 393,
+  "candidates": 15,
   "created": [
-    "gamesir-nova-lite-2-elegido-mejor-mando-de-pc-de-2026"
+    "polygon-destaca-seis-juegos-de-steam-despues-de-navidad",
+    "paralives-un-nuevo-esperanzador-en-el-genero-de-simulacion-de-vida"
   ],
   "scheduled": [
     {
-      "slug": "gamesir-nova-lite-2-elegido-mejor-mando-de-pc-de-2026",
-      "publishAt": "2026-12-25T15:00:00.000Z"
+      "slug": "polygon-destaca-seis-juegos-de-steam-despues-de-navidad",
+      "publishAt": "2026-12-26T07:00:00.000Z"
+    },
+    {
+      "slug": "paralives-un-nuevo-esperanzador-en-el-genero-de-simulacion-de-vida",
+      "publishAt": "2026-12-26T09:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "Streamer clones unreleased indie game with Claude in 20 minutes, spurring backlash — ‘What if I stole this guy’s game?’, dev fears more AI copycats will follow",
-      "error": "Cuerpo con menos de 4 párrafos"
+      "title": "Siliconera’s PC Game of the Year 2026",
+      "error": "Titular demasiado genérico"
     },
     {
-      "title": "Feature: Pure Xbox Game Of The Year 2026: The Top 10 Based On Your Votes",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Merry Christmas And Happy Holidays From Your Friends At Pure Xbox!",
+      "title": "Genuine question: does anyone really care about DLSS 5 now?",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     },
     {
-      "title": "Knights of the Old Republic Remake took 5 years to resurface because it 'was too big' for its original devs, Saber CEO says",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+      "title": "James' most anticipated PC games for 2027",
+      "error": "Cuerpo con menos de 4 párrafos"
     },
     {
-      "title": "Mysterious Mages Join Starward and Nanoha EXGV Collaboration Begins Today",
-      "error": "Titular demasiado genérico"
+      "title": "Feature: 25+ More Of The Best Discounted Games From Xbox's Countdown Sale 2026",
+      "error": "Titular cortado a mitad de frase"
     }
   ]
 }
