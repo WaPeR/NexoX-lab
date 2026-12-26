@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-26T06:32:46.440Z",
+  "updatedAt": "2026-12-26T14:32:24.898Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -109,6 +109,7 @@
     "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
     "https://www.pcgamer.com/hardware/handheld-gaming-pcs/a-redditor-is-building-a-browser-for-the-steam-deck-on-their-steam-deck-and-it-allows-for-picture-in-picture-while-you-play/",
     "https://www.pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon/",
+    "https://www.pcgamer.com/hardware/steam-machines/i-bloody-love-my-steam-machine-no-matter-what-the-internet-says-and-i-hope-valve-sticks-to-its-guns/",
     "https://www.pcgamer.com/movies-tv/frank-miller-creator-of-batman-the-dark-knight-returns-has-died/",
     "https://www.pcgamer.com/software/ai/brotato-suspends-steam-workshop-support-because-of-malicious-mods-being-made-with-ai-we-feared-for-the-safety-of-brotato-modded-players/",
     "https://www.pcgamer.com/software/ai/ea-says-its-iron-man-game-may-have-used-generative-ai-and-im-pretty-sure-that-means-it-did/",
@@ -131,6 +132,7 @@
     "https://www.polygon.com/wishlister-dec-25/",
     "https://www.purexbox.com/features/talking-point-what-are-you-playing-this-weekend-december-19-20",
     "https://www.purexbox.com/features/three-xbox-games-weve-given-outstanding-1010-scores-to-in-2026",
+    "https://www.purexbox.com/features/what-are-you-playing-this-weekend-december-26-27",
     "https://www.purexbox.com/news/2026/12/activision-issues-official-statement-in-response-to-modern-warfare-4-sales-report",
     "https://www.purexbox.com/news/2026/12/bethesda-grants-ill-fan-an-early-playtest-of-the-elder-scrolls-6",
     "https://www.purexbox.com/news/2026/12/bioshock-creator-gives-his-thoughts-on-the-future-of-xbox-series-xs-and-ps5",
@@ -160,6 +162,7 @@
     "https://www.rockpapershotgun.com/sea-of-sorrow-is-an-excitingly-unorthodox-side-voyage-for-hollow-knight-silksong-despite-serving-the-tyranny-of-fishing-minigames",
     "https://www.rockpapershotgun.com/the-blood-of-dawnwalkers-volatile-intricate-vampire-realm-helped-make-it-one-of-2026s-most-malleable-rpgs",
     "https://www.rockpapershotgun.com/the-first-rps-christmas-cracker-2026",
+    "https://www.rockpapershotgun.com/the-rps-100-reader-edition-2025-your-favourite-games-of-all-time-1",
     "https://www.rockpapershotgun.com/the-sunday-papers-840",
     "https://www.rockpapershotgun.com/the-war-thunder-forums-are-soon-to-close-which-im-sure-will-definitely-stop-classified-military-documents-being-posted-on-the-new-discord-instead",
     "https://www.rockpapershotgun.com/ubisoft-have-brought-aboard-a-former-head-of-total-war-to-oversee-the-likes-of-rayman-beyond-good-evil-and-prince-of-persia",
@@ -177,6 +180,7 @@
     "https://www.tomshardware.com/desktops/mini-pcs/acemagics-new-retro-5-mini-pc-is-already-usd200-off-at-amazon-solid-performance-in-a-nostalgic-shell",
     "https://www.tomshardware.com/pc-components/cpus/hp-confirms-next-gen-amd-zen-6-mobile-processors-will-arrive-by-summer-next-year-elitebook-x-g3-launches-with-amd-and-intel-nova-lake-in-2027",
     "https://www.tomshardware.com/pc-components/dram/huawei-to-detail-new-64-channel-4-096-bit-custom-hbm-at-trade-show-5-layer-hybrid-bonded-design-doubles-hbm4-width-to-bypass-chinas-process-limits",
+    "https://www.tomshardware.com/software/windows/windows-11-gets-linux-inspired-verbose-boot-and-shutdown-logging-via-new-ntdev-mod-tool-replaces-startup-logo-with-deeper-real-time-diagnostics-than-stock-windows",
     "https://www.tomshardware.com/tech-industry/cyber-security/ai-hacking-agents-burn-hours-playing-tetris-pong-and-frogger-traps-during-aws-cyberattacks-giving-defenders-time-to-respond-fake-admin-keys-slow-attacks-2-5x-and-cut-success-by-21-percent",
     "https://www.tomshardware.com/video-games/pc-gaming/unofficial-gta-6-linux-port-clears-30-fps-could-let-gamers-play-the-game-on-handhelds-before-the-official-rockstar-release-project-marked-97-2-percent-playable",
     "https://www.tomshardware.com/video-games/playstation/windows-now-runs-directly-on-ps4-hardware-thanks-to-open-source-tools-no-vm-or-compatibility-layer-needed-gta-iv-muse-dash-and-minecraft-playable-with-unreleased-amd-microcode",
@@ -384,6 +388,11 @@
     "Los desarrolladores de Fable 4 apoyan a jugadores que quieren romper cosas",
     "GameSir Nova Lite 2, elegido mejor mando de PC de 2026",
     "Polygon destaca seis juegos de Steam después de Navidad",
-    "Paralives, un nuevo esperanzador en el género de simulación de vida"
+    "Paralives, un nuevo esperanzador en el género de simulación de vida",
+    "Paralives, una nueva esperanza en el género de simulación de vida",
+    "Valve no debe abandonar la Steam Machine pese a las críticas",
+    "Los lectores de Rock Paper Shotgun eligen sus juegos favoritos de la historia",
+    "Pure Xbox comparte sus juegos para el fin de semana",
+    "Windows 11 incorpora registro detallado de arranque y apagado"
   ]
 }
