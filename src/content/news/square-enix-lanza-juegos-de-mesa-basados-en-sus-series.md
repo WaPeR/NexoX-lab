@@ -1,13 +1,13 @@
 ---
 title: "Square Enix lanza juegos de mesa basados en sus series"
 description: "La compañía ofrece una variedad de juegos de mesa y de rol basados en series como Final Fantasy, incluyendo un juego de rol de FFXIV y otros títulos originales"
-date: 2026-12-27T14:00:00.000Z
+date: 2026-12-27T17:00:00.000Z
 featured: false
 image: "https://www.siliconera.com/wp-content/uploads/2026/12/pxl-20261217-0347258602.jpg?resize=1200%2C674"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Square Enix ha lanzado una variedad de juegos de mesa y de rol basados en sus series más populares. Algunos de estos títulos son completamente originales, como el juego de rol de Final Fantasy XIV.
