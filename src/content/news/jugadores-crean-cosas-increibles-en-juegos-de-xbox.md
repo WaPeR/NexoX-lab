@@ -1,7 +1,7 @@
 ---
 title: "Jugadores crean cosas increíbles en juegos de Xbox"
 description: "Los jugadores han creado contenido sorprendente en juegos como Minecraft y Forza Horizon, con herramientas simples, desde 2024"
-date: 2026-12-22T17:00:00.000Z
+date: 2026-12-27T15:00:00.000Z
 featured: false
 image: "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Forza-Horizon-54c672abbfe288d43a11.jpg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Nintendo Switch"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los jugadores han demostrado una gran creatividad en los juegos de Xbox, creando cosas que los estudios de desarrollo nunca imaginaron. En juegos como Minecraft, los jugadores han utilizado herramientas simples para crear cosas increíbles, como un ordenador que juega Minecraft dentro del propio juego.
