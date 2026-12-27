@@ -1,13 +1,13 @@
 ---
 title: "Starward se une a Magical Girl Lyrical Nanoha Exceeds con cuatro personajes"
 description: "La colaboración entre Starward y Magical Girl Lyrical Nanoha Exceeds comienza hoy con cuatro personajes jugables y recompensas especiales, incluyendo la posibilidad de obtener a Nanoha Takamachi de forma gratuita"
-date: 2026-12-24T21:00:00.000Z
+date: 2026-12-27T09:00:00.000Z
 featured: false
 image: "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/02-4ffaf222dbaf81a95cdf.jpg"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 La colaboración entre Starward y Magical Girl Lyrical Nanoha Exceeds ha comenzado hoy, lo que supone la llegada de cuatro nuevos personajes jugables al juego: Shiina Kuze, Towa Yorumi, Nanoha Takamachi y Fate Testarossa Harlaown.
