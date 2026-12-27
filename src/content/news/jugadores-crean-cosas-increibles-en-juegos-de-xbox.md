@@ -1,13 +1,14 @@
 ---
-title: "Jugadores crean cosas increíbles en juegos de Xbox"
-description: "Los jugadores han creado contenido sorprendente en juegos como Minecraft y Forza Horizon, con herramientas simples, desde 2024"
+title: Los jugadores crean cosas increíbles en los juegos de Xbox
+description: Los jugadores han creado contenido sorprendente en juegos como
+  Minecraft y Forza Horizon, con herramientas simples, desde 2024
 date: 2026-12-27T15:00:00.000Z
 featured: false
-image: "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Forza-Horizon-54c672abbfe288d43a11.jpg"
+image: https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Forza-Horizon-54c672abbfe288d43a11.jpg
 imageAlt: ""
 platforms:
-  - "Nintendo Switch"
-  - "PC"
+  - Nintendo Switch
+  - PC
 youtube: ""
 draft: false
 ---
