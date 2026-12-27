@@ -1,49 +1,44 @@
 {
-  "at": "2026-12-27T06:32:42.393Z",
+  "at": "2026-12-27T14:32:51.672Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
-  "feedArticles": 395,
-  "candidates": 16,
+  "feedArticles": 288,
+  "candidates": 10,
   "created": [
-    "spike-chunsoft-actua-contra-filtraciones-de-danganronpa-2x2",
-    "starward-se-une-a-magical-girl-lyrical-nanoha-exceeds-con-cuatro-personajes",
-    "metro-2039-muestra-su-trama-en-un-nuevo-trailer-en-enero"
+    "jugadores-crean-cosas-increibles-en-juegos-de-xbox",
+    "square-enix-lanza-juegos-de-mesa-basados-en-sus-series"
   ],
   "scheduled": [
     {
-      "slug": "spike-chunsoft-actua-contra-filtraciones-de-danganronpa-2x2",
-      "publishAt": "2026-12-27T07:00:00.000Z"
+      "slug": "jugadores-crean-cosas-increibles-en-juegos-de-xbox",
+      "publishAt": "2026-12-27T15:00:00.000Z"
     },
     {
-      "slug": "starward-se-une-a-magical-girl-lyrical-nanoha-exceeds-con-cuatro-personajes",
-      "publishAt": "2026-12-27T09:00:00.000Z"
-    },
-    {
-      "slug": "metro-2039-muestra-su-trama-en-un-nuevo-trailer-en-enero",
-      "publishAt": "2026-12-27T11:00:00.000Z"
+      "slug": "square-enix-lanza-juegos-de-mesa-basados-en-sus-series",
+      "publishAt": "2026-12-27T17:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
+      "title": "The best games like GTA 6 that you can play right now",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "There were some positives about PC hardware in 2026",
+      "error": "Titular demasiado genérico"
+    },
+    {
       "title": "The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     },
     {
-      "title": "GTA 6 PC mod slashes load times by 67% from 38.3 to 12.5 seconds",
+      "title": "Star Citizen's Alpha 5.0 update is here just in time to suck up time you could be spending with friends and family over the holiday season",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "12 Xbox Games Are Now Getting Delisted In The Final Month Of 2026",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Euro / American Truck Simulator Dev Shares New Update On Xbox Release",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Fortnite x The Lord of the Rings release countdown: Exact date and time",
+      "title": "The 9 Biggest Gaming Disappointments of 2026",
       "error": "Titular demasiado genérico"
     }
   ]
