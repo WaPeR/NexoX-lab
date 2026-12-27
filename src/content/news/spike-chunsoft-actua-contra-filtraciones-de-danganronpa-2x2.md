@@ -1,14 +1,14 @@
 ---
 title: "Spike Chunsoft actúa contra filtraciones de Danganronpa 2x2"
 description: "La empresa tomará medidas legales contra los responsables de las filtraciones, que incluyen imágenes y vídeos del juego"
-date: 2026-12-26T18:29:55.000Z
+date: 2026-12-27T07:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, las filtraciones de contenido de juegos pueden ser un problema para los desarrolladores, ya que pueden arruinar la experiencia para los jugadores que esperan el lanzamiento oficial. En el caso de Danganronpa 2x2, Spike Chunsoft ha anunciado que tomará medidas enérgicas contra aquellos que compartan o publiquen contenido filtrado del juego.
