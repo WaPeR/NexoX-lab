@@ -1,42 +1,49 @@
 {
-  "at": "2026-12-26T14:32:24.897Z",
+  "at": "2026-12-27T06:32:42.393Z",
   "requested": 4,
-  "aiCalls": 8,
+  "aiCalls": 10,
   "published": false,
-  "feedArticles": 393,
+  "feedArticles": 395,
   "candidates": 16,
   "created": [
-    "valve-no-debe-abandonar-la-steam-machine-pese-a-las-criticas",
-    "los-lectores-de-rock-paper-shotgun-eligen-sus-juegos-favoritos-de-la-historia",
-    "pure-xbox-comparte-sus-juegos-para-el-fin-de-semana",
-    "windows-11-incorpora-registro-detallado-de-arranque-y-apagado"
+    "spike-chunsoft-actua-contra-filtraciones-de-danganronpa-2x2",
+    "starward-se-une-a-magical-girl-lyrical-nanoha-exceeds-con-cuatro-personajes",
+    "metro-2039-muestra-su-trama-en-un-nuevo-trailer-en-enero"
   ],
   "scheduled": [
     {
-      "slug": "valve-no-debe-abandonar-la-steam-machine-pese-a-las-criticas",
-      "publishAt": "2026-12-26T15:00:00.000Z"
+      "slug": "spike-chunsoft-actua-contra-filtraciones-de-danganronpa-2x2",
+      "publishAt": "2026-12-27T07:00:00.000Z"
     },
     {
-      "slug": "los-lectores-de-rock-paper-shotgun-eligen-sus-juegos-favoritos-de-la-historia",
-      "publishAt": "2026-12-26T17:00:00.000Z"
+      "slug": "starward-se-une-a-magical-girl-lyrical-nanoha-exceeds-con-cuatro-personajes",
+      "publishAt": "2026-12-27T09:00:00.000Z"
     },
     {
-      "slug": "pure-xbox-comparte-sus-juegos-para-el-fin-de-semana",
-      "publishAt": "2026-12-26T19:00:00.000Z"
-    },
-    {
-      "slug": "windows-11-incorpora-registro-detallado-de-arranque-y-apagado",
-      "publishAt": "2026-12-26T21:00:00.000Z"
+      "slug": "metro-2039-muestra-su-trama-en-un-nuevo-trailer-en-enero",
+      "publishAt": "2026-12-27T11:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "These Six Games Are Coming To Xbox Next Week (December 28-31)",
-      "error": "Titular duplicado tras la traducción"
+      "title": "The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     },
     {
-      "title": "PC Gamer Hardware Awards: The best gaming handheld of 2026 is... the Acer Predator Atlas 8",
+      "title": "GTA 6 PC mod slashes load times by 67% from 38.3 to 12.5 seconds",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "12 Xbox Games Are Now Getting Delisted In The Final Month Of 2026",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Euro / American Truck Simulator Dev Shares New Update On Xbox Release",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Fortnite x The Lord of the Rings release countdown: Exact date and time",
       "error": "Titular demasiado genérico"
     }
   ]

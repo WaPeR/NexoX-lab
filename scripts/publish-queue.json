@@ -1,5 +1,18 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T18:40:00.000Z",
-  "items": []
+  "updatedAt": "2026-12-27T06:32:42.394Z",
+  "items": [
+    {
+      "slug": "spike-chunsoft-actua-contra-filtraciones-de-danganronpa-2x2",
+      "publishAt": "2026-12-27T07:00:00.000Z"
+    },
+    {
+      "slug": "starward-se-une-a-magical-girl-lyrical-nanoha-exceeds-con-cuatro-personajes",
+      "publishAt": "2026-12-27T09:00:00.000Z"
+    },
+    {
+      "slug": "metro-2039-muestra-su-trama-en-un-nuevo-trailer-en-enero",
+      "publishAt": "2026-12-27T11:00:00.000Z"
+    }
+  ]
 }
