@@ -1,14 +1,14 @@
 ---
 title: "Metro 2039 muestra su trama en un nuevo tráiler en enero"
 description: "El tráiler de la trama de Metro 2039 se estrenará el 7 de enero de 2027 y revelará más sobre su mundo y personajes, antes de su lanzamiento el 4 de febrero"
-date: 2026-12-23T11:56:54.000Z
+date: 2026-12-27T11:00:00.000Z
 featured: false
 image: "https://www.pcgamesn.com/wp-content/sites/pcgamesn/2026/04/metro-2039-reveal-trailer-xbox-first.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 El estudio 4A Games ha anunciado que un tráiler de la trama de Metro 2039 se estrenará el 7 de enero de 2027, lo que permitirá a los jugadores conocer más sobre la trama del juego y sus personajes.
