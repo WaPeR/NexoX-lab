@@ -1,12 +1,13 @@
 ---
-title: "Spike Chunsoft actúa contra filtraciones de Danganronpa 2x2"
-description: "La empresa tomará medidas legales contra los responsables de las filtraciones, que incluyen imágenes y vídeos del juego"
+title: Spike Chunsoft actúa contra filtraciones de Danganronpa 2x2
+description: La empresa tomará medidas legales contra los responsables de las
+  filtraciones, que incluyen imágenes y vídeos del juego
 date: 2026-12-27T07:00:00.000Z
 featured: false
-image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
+image: /images/uploads/img_3280.webp
 imageAlt: ""
 platforms:
-  - "PC"
+  - PC
 youtube: ""
 draft: false
 ---
