@@ -1,15 +1,17 @@
 ---
-title: "Un año de agotamiento para un periodista de videojuegos"
-description: "Un periodista de Kotaku confiesa que el agotamiento le impidió disfrutar de los videojuegos en 2026, un año marcado por la pérdida de empleo y luchas personales, y cómo Love and Deepspace le ayudó a recuperar su pasión"
+title: Un año de agotamiento para un periodista de videojuegos
+description: Un periodista de Kotaku confiesa que el agotamiento le impidió
+  disfrutar de los videojuegos en 2026, un año marcado por la pérdida de empleo
+  y luchas personales, y cómo Love and Deepspace le ayudó a recuperar su pasión
 date: 2026-12-28T15:00:00.000Z
 featured: false
-image: "https://kotaku.com/app/uploads/2026/12/burnout-2026-kotaku-1280x720.jpg"
+image: https://kotaku.com/app/uploads/2026/12/burnout-2026-kotaku-1280x720.jpg
 imageAlt: ""
 platforms:
-  - "Nintendo Switch"
-  - "PC"
+  - Nintendo Switch
+  - PC
 youtube: ""
-draft: false
+draft: true
 ---
 
 Un periodista de Kotaku ha confesado que el año 2026 ha sido un año de agotamiento para él, en el que perdió su pasión por los videojuegos debido a la pérdida de su empleo y luchas personales.
