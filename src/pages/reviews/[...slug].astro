@@ -10,7 +10,6 @@ import RelatedArticles from '../../components/RelatedArticles.astro';
 import { withBase } from '../../lib/paths';
 import { getYouTubeId } from '../../lib/youtube';
 import { safeHttpUrl } from '../../lib/urls.js';
-import { readingTimeLabel } from '../../lib/reading-time.js';
 import { getRelated } from '../../lib/related.js';
 import { buildReview, buildBreadcrumb, graph } from '../../lib/jsonld.js';
 import { gameName, gamePath, isGameArticle } from '../../lib/taxonomy.js';
@@ -41,7 +40,6 @@ const related = getRelated(entry, 'reviews', { reviews, noticias: news, previews
 const youtubeId = getYouTubeId(data.youtube);
 const purchaseLinks = getPurchaseLinks(data);
 const shareUrl = new URL(withBase(`/reviews/${entry.id}/`), Astro.site).href;
-const readingTime = readingTimeLabel(entry.body);
 const showGame = isGameArticle(entry);
 const game = gameName(entry);
 const jsonld = graph(
@@ -78,7 +76,7 @@ const jsonld = graph(
     <span class="eyebrow">{data.genre || 'Review'}</span>
     <h1>{data.title}</h1>
     <p class="lead">{data.description}</p>
-    <ArticleByline date={data.date} readingTime={readingTime} />
+    <ArticleByline date={data.date} />
     <TagList platforms={data.platforms} />
     {showGame && (
       <a class="game-link" href={withBase(gamePath(entry))}>Todo sobre {game} →</a>

@@ -8,7 +8,6 @@ import CoverImage from '../../components/CoverImage.astro';
 import RelatedArticles from '../../components/RelatedArticles.astro';
 import { withBase } from '../../lib/paths';
 import { getYouTubeId } from '../../lib/youtube';
-import { readingTimeLabel } from '../../lib/reading-time.js';
 import { getRelated } from '../../lib/related.js';
 import { buildNewsArticle, buildBreadcrumb, graph } from '../../lib/jsonld.js';
 
@@ -28,7 +27,6 @@ const [reviews, news, previews] = await Promise.all([
 const related = getRelated(entry, 'noticias', { reviews, noticias: news, previews });
 const youtubeId = getYouTubeId(data.youtube);
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
-const readingTime = readingTimeLabel(entry.body);
 const jsonld = graph(
   buildNewsArticle({ entry, url: shareUrl, site: Astro.site }),
   buildBreadcrumb(
@@ -63,7 +61,7 @@ const jsonld = graph(
     <span class="eyebrow">Noticia</span>
     <h1>{data.title}</h1>
     <p class="lead">{data.description}</p>
-    <ArticleByline date={data.date} readingTime={readingTime} />
+    <ArticleByline date={data.date} />
     <TagList platforms={data.platforms} />
     <CoverImage src={data.image} alt={data.imageAlt} title={data.title} />
     <div class="prose"><Content /></div>

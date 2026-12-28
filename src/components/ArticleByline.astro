@@ -5,11 +5,10 @@ import { formatPublicationDate } from '../lib/publication-date.js';
 
 interface Props {
   date: Date;
-  readingTime: string;
   author?: string;
 }
 
-const { date, readingTime, author = AUTHOR_NAME } = Astro.props;
+const { date, author = AUTHOR_NAME } = Astro.props;
 const dateLabel = formatPublicationDate(date);
 ---
 
@@ -17,6 +16,4 @@ const dateLabel = formatPublicationDate(date);
   <span>Por <a class="byline-author" href={withBase(AUTHOR_URL)}>{author}</a></span>
   <span aria-hidden="true">·</span>
   <time datetime={date.toISOString()}>{dateLabel}</time>
-  <span aria-hidden="true">·</span>
-  <span>{readingTime}</span>
 </p>

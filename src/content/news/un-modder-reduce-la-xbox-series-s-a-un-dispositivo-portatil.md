@@ -6,12 +6,7 @@ featured: false
 image: "https://cdn.mos.cms.futurecdn.net/NH9vt3byedvbvRk3g4s97e-1920-80.png"
 imageAlt: ""
 platforms:
-  - "PlayStation 5"
-  - "PlayStation 4"
   - "Xbox Series X|S"
-  - "PC"
-  - "Android"
-  - "iOS"
 youtube: ""
 draft: false
 ---
