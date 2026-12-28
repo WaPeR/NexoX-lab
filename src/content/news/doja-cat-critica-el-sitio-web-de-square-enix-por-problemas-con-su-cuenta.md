@@ -1,14 +1,14 @@
 ---
 title: "Doja Cat critica el sitio web de Square Enix por problemas con su cuenta"
 description: "La cantante expresa su frustración en redes sociales por problemas con su cuenta de Final Fantasy XIV, calificando el sitio web de Square Enix como 'basura'"
-date: 2026-12-27T18:03:36.000Z
+date: 2026-12-28T07:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 La cantante Doja Cat ha expresado su frustración con el sitio web de Square Enix debido a problemas con su cuenta de Final Fantasy XIV. En una serie de publicaciones en redes sociales, calificó el sitio web de la empresa como 'basura' y acusó a Square Enix de estafar a los jugadores.
