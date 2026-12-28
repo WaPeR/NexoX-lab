@@ -591,6 +591,20 @@ test('descarta piezas editoriales, de opinión, listas y secciones fijas', () =>
   assert.equal(editorial('8 Must-Play JRPGs For People With Real-Life Schedules'), true);
   assert.equal(editorial("2026's Weirdest Little Guys in Video Games, Ranked"), true);
   assert.equal(editorial('The Sunday Papers'), true);
+  assert.equal(editorial('The Year Of Burnout'), true);
+  assert.equal(
+    editorial('The Year Of Burnout', 'https://kotaku.com/the-year-of-burnout-2001012953'),
+    true
+  );
+  assert.equal(editorial('Un año de agotamiento para un periodista de videojuegos'), true);
+  assert.equal(
+    isEditorialContent({
+      title: 'The Year Of Burnout',
+      summary: 'This year I lost my passion for games and struggled to keep playing'
+    }),
+    true
+  );
+  assert.equal(editorial('Burnout Paradise servers shut down'), false);
   assert.equal(editorial('Noticia normal', 'https://www.purexbox.com/features/algo'), true);
   assert.equal(editorial('Noticia normal', 'https://www.pushsquare.com/opinion/algo'), true);
   assert.equal(
