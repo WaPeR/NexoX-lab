@@ -1,45 +1,45 @@
 {
-  "at": "2026-12-27T14:32:51.672Z",
+  "at": "2026-12-28T06:32:30.350Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
-  "feedArticles": 288,
-  "candidates": 10,
+  "feedArticles": 394,
+  "candidates": 12,
   "created": [
-    "jugadores-crean-cosas-increibles-en-juegos-de-xbox",
-    "square-enix-lanza-juegos-de-mesa-basados-en-sus-series"
+    "doja-cat-critica-el-sitio-web-de-square-enix-por-problemas-con-su-cuenta",
+    "un-modder-reduce-la-xbox-series-s-a-un-dispositivo-portatil"
   ],
   "scheduled": [
     {
-      "slug": "jugadores-crean-cosas-increibles-en-juegos-de-xbox",
-      "publishAt": "2026-12-27T15:00:00.000Z"
+      "slug": "doja-cat-critica-el-sitio-web-de-square-enix-por-problemas-con-su-cuenta",
+      "publishAt": "2026-12-28T07:00:00.000Z"
     },
     {
-      "slug": "square-enix-lanza-juegos-de-mesa-basados-en-sus-series",
-      "publishAt": "2026-12-27T17:00:00.000Z"
+      "slug": "un-modder-reduce-la-xbox-series-s-a-un-dispositivo-portatil",
+      "publishAt": "2026-12-28T09:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "The best games like GTA 6 that you can play right now",
+      "title": "Free Bingo Blitz credits (December 2026)",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Valve reportedly sold 76 percent fewer Steam Decks in 2026 as hardware prices keep spiraling out of control",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "VRChat hits a new all-time concurrent player count peak on Steam for the holidays, nearly a decade after release",
+      "error": "Descripción demasiado corta o sin datos"
+    },
+    {
+      "title": "What to Expect From Xbox in 2027",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Ex-PlayStation boss wants Xbox to get \"its mojo back\" because the competition will be good for Sony",
       "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "There were some positives about PC hardware in 2026",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Star Citizen's Alpha 5.0 update is here just in time to suck up time you could be spending with friends and family over the holiday season",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "The 9 Biggest Gaming Disappointments of 2026",
-      "error": "Titular demasiado genérico"
     }
   ]
 }
