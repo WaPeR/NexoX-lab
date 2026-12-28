@@ -1,7 +1,7 @@
 ---
 title: "Un modder reduce la Xbox Series S a un dispositivo portátil"
 description: "Un usuario de Reddit ha logrado convertir la consola en un dispositivo que cabe en un bolsillo, con una pantalla de 7 pulgadas y una batería que dura una hora"
-date: 2026-12-27T15:00:00.000Z
+date: 2026-12-28T09:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/NH9vt3byedvbvRk3g4s97e-1920-80.png"
 imageAlt: ""
@@ -13,7 +13,7 @@ platforms:
   - "Android"
   - "iOS"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Un modder ha logrado reducir la Xbox Series S a un dispositivo portátil que cabe en un bolsillo, lo que permite jugar a juegos como GTA VI en movimiento. El dispositivo cuenta con una pantalla de 7 pulgadas y una batería que dura alrededor de una hora.
