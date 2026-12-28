@@ -1,7 +1,7 @@
 ---
 title: "Tres juegos de EA abandonan Xbox Game Pass Ultimate en 2027"
 description: "Tres juegos de EA dejarán Xbox Game Pass Ultimate en enero de 2027, incluyendo Sea of Solitude, que tendrá una versión Director's Cut en Xbox Series X|S"
-date: 2026-12-28T11:10:00.000Z
+date: 2026-12-28T17:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/90a4984c93529/large.jpg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Xbox Series X|S"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos que forman parte de Xbox Game Pass Ultimate pueden jugarse durante un período determinado, después del cual pueden ser retirados del catálogo. Ahora, EA ha anunciado que tres de sus juegos dejarán el servicio en enero de 2027.
