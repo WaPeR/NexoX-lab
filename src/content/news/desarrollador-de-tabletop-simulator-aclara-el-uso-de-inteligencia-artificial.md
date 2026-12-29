@@ -1,5 +1,5 @@
 ---
-title: Desarrollador de Tabletop Simulator aclara el uso de inteligencia artificial
+title: El desarrollador de Tabletop Simulator aclara el uso de inteligencia artificial
 description: Berserk Games confirma el uso de 'programación asistida por IA'
   para mejorar la eficiencia, pero niega el uso de arte generado por IA en su
   actualización 2.0
