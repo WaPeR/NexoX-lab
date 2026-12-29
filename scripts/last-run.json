@@ -1,45 +1,41 @@
 {
-  "at": "2026-12-28T14:32:36.106Z",
+  "at": "2026-12-29T06:32:42.602Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
-  "feedArticles": 396,
-  "candidates": 11,
+  "feedArticles": 393,
+  "candidates": 13,
   "created": [
-    "un-ano-de-agotamiento-para-un-periodista-de-videojuegos",
-    "tres-juegos-de-ea-abandonan-xbox-game-pass-ultimate-en-2027"
+    "desarrollador-de-tabletop-simulator-aclara-el-uso-de-inteligencia-artificial",
+    "creador-de-gesundheit-denuncia-version-no-autorizada-en-steam"
   ],
   "scheduled": [
     {
-      "slug": "un-ano-de-agotamiento-para-un-periodista-de-videojuegos",
-      "publishAt": "2026-12-28T15:00:00.000Z"
+      "slug": "desarrollador-de-tabletop-simulator-aclara-el-uso-de-inteligencia-artificial",
+      "publishAt": "2026-12-29T07:00:00.000Z"
     },
     {
-      "slug": "tres-juegos-de-ea-abandonan-xbox-game-pass-ultimate-en-2027",
-      "publishAt": "2026-12-28T17:00:00.000Z"
+      "slug": "creador-de-gesundheit-denuncia-version-no-autorizada-en-steam",
+      "publishAt": "2026-12-29T09:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "The future of Fallout and The Elder Scrolls: Everything Bethesda announced in 2026",
-      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "68 Arcade Archives Games Have Been Released For Xbox Series X|S In 2026",
-      "error": "Titular duplicado tras la traducción"
-    },
-    {
-      "title": "\"Steam shouldn't be gatekeeping,\" says Palworld lead, but Valve's AI disclosures are a good thing",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
       "title": "Free Bingo Blitz credits (December 2026)",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "Valve reportedly sold 76 percent fewer Steam Decks in 2026 as hardware prices keep spiraling out of control",
+      "title": "Otome Game Starry Sky: Spring Memories Will Be in English on PC",
       "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "PC Gamer's hardware reviews of 2026: The PC gear which scored the highest... and the pariahs which scored the lowest",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "The Elder Scrolls: A Legacy of Innovation",
+      "error": "Descripción demasiado larga (máximo 220 caracteres)"
     }
   ]
 }

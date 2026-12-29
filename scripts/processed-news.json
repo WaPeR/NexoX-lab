@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-28T14:32:36.107Z",
+  "updatedAt": "2026-12-29T06:32:42.603Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
     "https://indiegamesplus.com/girl-designer-preview/",
     "https://indiegamesplus.com/the-prying-glass-preview/",
+    "https://kotaku.com/dev-behind-beloved-puzzle-game-says-rogue-steam-version-blatantly-exploits-my-copyrighted-material-2001014201",
     "https://kotaku.com/gta-6s-unofficial-pc-ports-already-have-mods-adding-home-ownership-star-wars-vehicles-and-more-2001010775",
     "https://kotaku.com/kotor-wont-be-on-game-pass-day-one-2001012366",
     "https://kotaku.com/microsoft-responds-to-big-walk-devs-call-to-cancel-game-pass-and-boycott-xbox-we-take-human-rights-seriously-2001007531",
@@ -111,6 +112,7 @@
     "https://www.pcgamer.com/games/survival-crafting/dean-hall-has-a-new-submarine-management-game-out-and-a-new-games-platform-to-launch-it-on/",
     "https://www.pcgamer.com/games/the-witcher/witcher-4-director-says-there-is-a-promise-to-the-shot-of-ciri-fighting-alongside-newcomer-zayin-there-is-some-light-and-hope-in-the-people-that-we-are-coping-with/",
     "https://www.pcgamer.com/games/visual-novel/spike-chunsoft-says-it-will-take-firm-action-against-leaked-danganrona-2x2-footage-and-pursue-further-legal-action-in-the-most-serious-cases/",
+    "https://www.pcgamer.com/gaming-industry/game-development/tabletop-simulator-dev-uses-ai-assisted-programming-but-denies-use-of-ai-generated-art-following-community-suspicions/",
     "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
     "https://www.pcgamer.com/hardware/handheld-gaming-pcs/a-redditor-is-building-a-browser-for-the-steam-deck-on-their-steam-deck-and-it-allows-for-picture-in-picture-while-you-play/",
     "https://www.pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon/",
@@ -413,6 +415,8 @@
     "Doja Cat critica el sitio web de Square Enix por problemas con su cuenta",
     "Un modder reduce la Xbox Series S a un dispositivo portátil",
     "Un año de agotamiento para un periodista de videojuegos",
-    "Tres juegos de EA abandonan Xbox Game Pass Ultimate en 2027"
+    "Tres juegos de EA abandonan Xbox Game Pass Ultimate en 2027",
+    "Desarrollador de Tabletop Simulator aclara el uso de inteligencia artificial",
+    "Creador de Gesundheit! denuncia versión no autorizada en Steam"
   ]
 }
