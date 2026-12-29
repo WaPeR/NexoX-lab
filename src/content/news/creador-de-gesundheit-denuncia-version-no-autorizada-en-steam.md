@@ -1,7 +1,7 @@
 ---
 title: "Creador de Gesundheit! denuncia versión no autorizada en Steam"
 description: "Matt Hammill, desarrollador del juego de rompecabezas, afirma que la versión en Steam explota su material con copyright sin permiso, incluyendo nombre, personajes y audio"
-date: 2026-12-28T19:21:34.000Z
+date: 2026-12-29T09:00:00.000Z
 featured: false
 image: "https://kotaku.com/app/uploads/2026/12/Gesundheit1-1280x720.jpg"
 imageAlt: ""
@@ -10,7 +10,7 @@ platforms:
   - "Android"
   - "iOS"
 youtube: ""
-draft: true
+draft: false
 ---
 
 El creador de Gesundheit!, Matt Hammill, ha confirmado que la versión reciente del juego en Steam es no autorizada y explota su material con copyright. Hammill desarrolló inicialmente el juego para PC entre 2006 y 2010, y posteriormente se portó a móviles por Revolutionary Concepts y publicado por Konami.
