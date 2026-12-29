@@ -1,14 +1,16 @@
 ---
-title: "Creador de Gesundheit! denuncia versión no autorizada en Steam"
-description: "Matt Hammill, desarrollador del juego de rompecabezas, afirma que la versión en Steam explota su material con copyright sin permiso, incluyendo nombre, personajes y audio"
+title: El creador de Gesundheit! denuncia versión no autorizada en Steam
+description: Matt Hammill, desarrollador del juego de rompecabezas, afirma que
+  la versión en Steam explota su material con copyright sin permiso, incluyendo
+  nombre, personajes y audio
 date: 2026-12-29T09:00:00.000Z
 featured: false
-image: "https://kotaku.com/app/uploads/2026/12/Gesundheit1-1280x720.jpg"
+image: https://kotaku.com/app/uploads/2026/12/Gesundheit1-1280x720.jpg
 imageAlt: ""
 platforms:
-  - "PC"
-  - "Android"
-  - "iOS"
+  - PC
+  - Android
+  - iOS
 youtube: ""
 draft: false
 ---
