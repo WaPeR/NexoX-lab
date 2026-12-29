@@ -1,5 +1,5 @@
 ---
-title: "Jugadores de Magic critican el nuevo formato de torneo"
+title: "Los jugadores de Magic critican el nuevo formato de torneo"
 description: "Wizards of the Coast anuncia Arena Pro Tour Qualifiers en Magic: Arena, con críticas por su formato de pago"
 date: 2026-12-14T11:08:26.000Z
 featured: false

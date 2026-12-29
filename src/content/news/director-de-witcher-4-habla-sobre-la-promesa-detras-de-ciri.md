@@ -1,5 +1,5 @@
 ---
-title: Director de Witcher 4 habla sobre la promesa detrás de Ciri
+title: El director de Witcher 4 habla sobre la promesa detrás de Ciri
 description: Sebastian Kalemba comenta sobre la relación de Ciri con Zayin en el
   juego, que se desarrollará en un mundo oscuro con momentos de luz y esperanza,
   en PC

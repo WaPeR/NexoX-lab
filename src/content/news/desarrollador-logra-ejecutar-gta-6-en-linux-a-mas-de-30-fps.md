@@ -1,5 +1,5 @@
 ---
-title: "Desarrollador logra ejecutar GTA 6 en Linux a más de 30 fps"
+title: "Un desarrollador logra ejecutar GTA 6 en Linux a más de 30 fps"
 description: "Un proyecto no oficial permite jugar a GTA 6 en Linux con una tasa de frames aceptable, superando los 30 fps en pruebas con GPUs de AMD"
 date: 2026-12-20T12:10:00.000Z
 featured: false

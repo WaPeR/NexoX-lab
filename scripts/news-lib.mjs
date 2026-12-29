@@ -577,11 +577,35 @@ const TITLE_MAX = 100;
 const DESCRIPTION_MIN = 100;
 const DESCRIPTION_MAX = 220;
 
+// Un titular que empieza por un nombre común con función de sujeto necesita
+// artículo en español («El desarrollador de…», «Los jugadores de…»).
+const BARE_ROLE_TITLE =
+  /^(Desarrollador|Desarrolladora|Desarrolladores|Desarrolladoras|Creador|Creadora|Creadores|Creadoras|Director|Directora|Directores|Directoras|Estudio|Estudios|Equipo|Equipos|Fundador|Fundadora|Fundadores|Fundadoras|Productor|Productora|Productores|Productoras|Editor|Editora|Editores|Editoras|Diseñador|Diseñadora|Diseñadores|Diseñadoras|Programador|Programadora|Programadores|Programadoras|Modder|Modders|Jugador|Jugadora|Jugadores|Jugadoras|Guionista|Guionistas|Autor|Autora|Autores|Autoras|Periodista|Periodistas|Analista|Analistas|Empresa|Empresas|Compañía|Compañías|Compania|Companias|Actor|Actriz|Actores|Actrices)(?=\s|$)/i;
+
+function roleArticle(role) {
+  const lower = role.toLowerCase();
+  const plural = lower.endsWith('s');
+  let feminine;
+  if (/^(?:empresas?|compa[ñn][ií]as?|actriz|actrices)$/.test(lower)) feminine = true;
+  else if (/^(?:guionistas?|periodistas?|analistas?)$/.test(lower)) feminine = false;
+  else if (plural) feminine = lower.endsWith('as');
+  else feminine = lower.endsWith('a');
+  if (feminine) return plural ? 'Las' : 'La';
+  return plural ? 'Los' : 'El';
+}
+
+function normalizeTitleArticle(title) {
+  const match = title.match(BARE_ROLE_TITLE);
+  if (!match) return title;
+  const lowerFirst = title.charAt(0).toLowerCase() + title.slice(1);
+  return `${roleArticle(match[1])} ${lowerFirst}`;
+}
+
 export function validateArticle(
   raw,
   { minBody = 180, maxBody = Infinity, minParagraphs = 2, maxParagraphs = Infinity } = {}
 ) {
-  let title = String(raw?.title ?? '').trim().replace(/\s+/g, ' ');
+  let title = normalizeTitleArticle(String(raw?.title ?? '').trim().replace(/\s+/g, ' '));
   let description = String(raw?.description ?? '').trim().replace(/\s+/g, ' ');
   const rawBody = String(raw?.body ?? '')
     .replace(/\r\n?/g, '\n')

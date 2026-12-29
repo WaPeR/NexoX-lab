@@ -140,6 +140,44 @@ test('validateArticle rechaza titulares y descripciones demasiado largos', () =>
   assert.throws(() => validateArticle({ title: 'Corto', description: 'x', body: 'y' }));
 });
 
+test('validateArticle añade el artículo cuando el titular empieza por un rol sin artículo', () => {
+  const description =
+    'La comunidad y el estudio explican los cambios del juego y su impacto en la próxima actualización para PC y consolas.';
+  const body = [
+    `El desarrollador ha explicado los detalles de la actualización y sus planes para las próximas semanas. ${'x'.repeat(120)}`,
+    'La comunidad ha recibido la noticia con interés y espera nuevos datos sobre el lanzamiento.'
+  ].join('\n\n');
+  const cases = [
+    [
+      'Desarrollador de Tabletop Simulator aclara el uso de inteligencia artificial',
+      'El desarrollador de Tabletop Simulator aclara el uso de inteligencia artificial'
+    ],
+    [
+      'Creador de Gesundheit! denuncia versión no autorizada en Steam',
+      'El creador de Gesundheit! denuncia versión no autorizada en Steam'
+    ],
+    [
+      'Jugadores de Magic critican el nuevo formato de torneo',
+      'Los jugadores de Magic critican el nuevo formato de torneo'
+    ],
+    [
+      'Empresas del sector piden cambios en las tiendas digitales',
+      'Las empresas del sector piden cambios en las tiendas digitales'
+    ]
+  ];
+  for (const [input, expected] of cases) {
+    assert.equal(validateArticle({ title: input, description, body }).title, expected);
+  }
+  assert.equal(
+    validateArticle({
+      title: 'El director de Witcher 4 habla sobre la promesa detrás de Ciri',
+      description,
+      body
+    }).title,
+    'El director de Witcher 4 habla sobre la promesa detrás de Ciri'
+  );
+});
+
 test('validateArticle rechaza titulares y descripciones demasiado cortos', () => {
   const body = `Primer párrafo con suficiente contenido para pasar la validación. ${'x'.repeat(200)}\n\nSegundo párrafo.`;
   assert.throws(
