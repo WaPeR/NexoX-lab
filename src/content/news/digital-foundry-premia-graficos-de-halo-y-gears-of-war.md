@@ -1,7 +1,7 @@
 ---
 title: "Digital Foundry premia gráficos de Halo y Gears of War"
 description: "Dos juegos de Xbox destacan en los premios de gráficos del año 2026, junto a GTA 6, en la lista de Digital Foundry"
-date: 2026-12-30T13:03:00.000Z
+date: 2026-12-30T15:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/cf8fc0c3f38ed/large.jpg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Xbox Series X|S"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los premios de juego del año se centran en la experiencia general de los títulos, pero Digital Foundry se enfoca en los aspectos técnicos y gráficos de los juegos. En su lista de premios de gráficos del año 2026, dos juegos de Xbox destacan por sus logros visuales.
