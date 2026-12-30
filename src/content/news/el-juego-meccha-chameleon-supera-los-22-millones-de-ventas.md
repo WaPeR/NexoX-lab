@@ -1,7 +1,7 @@
 ---
 title: "El juego Meccha Chameleon supera los 22 millones de ventas"
 description: "Lemorion anuncia que su título de multiplayer en línea ha vendido más de 22 millones de unidades desde su lanzamiento en PC y Nintendo Switch 2 en junio y septiembre de 2026"
-date: 2026-12-30T11:19:09.000Z
+date: 2026-12-30T19:00:00.000Z
 featured: false
 image: "https://nintendoeverything.com/wp-content/uploads/HaxM8AZbcAAElYT-scaled.jpeg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Nintendo Switch 2"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 El desarrollador Lemorion ha anunciado que su juego Meccha Chameleon ha superado los 22 millones de unidades vendidas. El título se lanzó inicialmente para PC el 9 de junio de 2026 y posteriormente para Nintendo Switch 2 el 9 de septiembre del mismo año.
