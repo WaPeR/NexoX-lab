@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T06:32:52.423Z",
+  "updatedAt": "2026-12-30T14:33:02.283Z",
   "processedUrls": [
     "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation/",
     "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed/",
@@ -26,6 +26,7 @@
     "https://news.xbox.com/en-us/2026/12/24/mysterious-mages-join-starward/",
     "https://nintendoeverything.com/famitsus-most-wanted-games-december-13-2026/",
     "https://nintendoeverything.com/japanese-nintendo-switch-2-and-switch-releases-for-december-17-2026/",
+    "https://nintendoeverything.com/meccha-chameleon-surpasses-22-million-in-sales/",
     "https://nintendoeverything.com/mouse-work-review-for-nintendo-switch-2/",
     "https://nintendoeverything.com/nintendo-switch-eshop-charts-december-12-2026/",
     "https://nintendoeverything.com/stellar-blade-1-0-4-update-out-now-on-nintendo-switch-2-patch-notes-new-graphics-modes-docked-vrr-support-more/",
@@ -146,12 +147,14 @@
     "https://www.purexbox.com/news/2026/12/bethesda-grants-ill-fan-an-early-playtest-of-the-elder-scrolls-6",
     "https://www.purexbox.com/news/2026/12/bioshock-creator-gives-his-thoughts-on-the-future-of-xbox-series-xs-and-ps5",
     "https://www.purexbox.com/news/2026/12/five-major-free-demos-are-now-available-to-download-on-xbox-series-xs",
+    "https://www.purexbox.com/news/2026/12/gta-6-update-quietly-makes-it-easier-to-ruin-your-relationship",
     "https://www.purexbox.com/news/2026/12/heres-what-the-new-ancestors-upgrade-looks-like-on-xbox-series-xs",
     "https://www.purexbox.com/news/2026/12/itll-make-people-afraid-of-the-sound-of-knocking-hideo-kojima-says-od-is-entering-polishing-phase",
     "https://www.purexbox.com/news/2026/12/multiple-customisable-faceplates-leaked-for-the-upcoming-xbox-elite-series-3",
     "https://www.purexbox.com/news/2026/12/ps5-console-exclusive-cairn-is-making-its-xbox-debut-in-spring-2027",
     "https://www.purexbox.com/news/2026/12/these-nine-games-are-coming-to-xbox-next-week-december-21-25",
     "https://www.purexbox.com/news/2026/12/three-ea-games-are-leaving-xbox-game-pass-ultimate-in-early-2027",
+    "https://www.purexbox.com/news/2026/12/two-first-party-xbox-games-feature-in-digital-foundrys-graphics-of-the-year-awards",
     "https://www.purexbox.com/news/2026/12/xbox-cto-explains-what-caused-the-december-22nd-server-outage",
     "https://www.pushsquare.com/features/20plus-ps5-games-to-buy-in-ps-stores-game-awards-sale",
     "https://www.pushsquare.com/features/poll-forza-horizon-6-is-a-game-of-the-year-contender-but-will-you-be-getting-it-on-ps5",
@@ -426,6 +429,9 @@
     "El director de Witcher 4 habla sobre la promesa detrás de Ciri",
     "Los jugadores de Magic critican el nuevo formato de torneo",
     "El juego Girls’ Frontline: The Lunasia Covenant abre su pré-inscripción",
-    "El juego Bingo Blitz ofrece créditos gratuitos diarios"
+    "El juego Bingo Blitz ofrece créditos gratuitos diarios",
+    "Digital Foundry premia gráficos de Halo y Gears of War",
+    "El sistema de relaciones de GTA 6 se vuelve más difícil",
+    "El juego Meccha Chameleon supera los 22 millones de ventas"
   ]
 }

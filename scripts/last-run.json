@@ -1,53 +1,42 @@
 {
-  "at": "2026-12-30T06:32:52.422Z",
+  "at": "2026-12-30T14:33:02.281Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
-  "feedArticles": 286,
+  "feedArticles": 395,
   "candidates": 12,
   "created": [
-    "el-juego-girls-frontline-the-lunasia-covenant-abre-su-pre-inscripcion",
-    "el-juego-bingo-blitz-ofrece-creditos-gratuitos-diarios"
+    "digital-foundry-premia-graficos-de-halo-y-gears-of-war",
+    "el-sistema-de-relaciones-de-gta-6-se-vuelve-mas-dificil",
+    "el-juego-meccha-chameleon-supera-los-22-millones-de-ventas"
   ],
   "scheduled": [
     {
-      "slug": "el-juego-girls-frontline-the-lunasia-covenant-abre-su-pre-inscripcion",
-      "publishAt": "2026-12-30T07:00:00.000Z"
+      "slug": "digital-foundry-premia-graficos-de-halo-y-gears-of-war",
+      "publishAt": "2026-12-30T15:00:00.000Z"
     },
     {
-      "slug": "el-juego-bingo-blitz-ofrece-creditos-gratuitos-diarios",
-      "publishAt": "2026-12-30T09:00:00.000Z"
+      "slug": "el-sistema-de-relaciones-de-gta-6-se-vuelve-mas-dificil",
+      "publishAt": "2026-12-30T17:00:00.000Z"
+    },
+    {
+      "slug": "el-juego-meccha-chameleon-supera-los-22-millones-de-ventas",
+      "publishAt": "2026-12-30T19:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "Playing James Bond in a videogame 'felt the closest thing to theater,' says 007: First Light lead Patrick Gibson",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+      "title": "PC Gamer's most-read news stories of 2026: Fallout, layoffs, crime, and more Fallout",
+      "error": "Titular demasiado genérico"
     },
     {
-      "title": "The 15 Best Gaming Surprises In 2026",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+      "title": "Xbox Ends 2026 with More Changes, More Drama, and Still No Plan",
+      "error": "Titular demasiado genérico"
     },
     {
-      "title": "Steam slop is a problem, but stricter Valve curation is a fraught solution",
+      "title": "Arcade Archives Kung-Fu Taikun launches December 31",
       "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
-    },
-    {
-      "title": "Twitch Racing Game Plummets To Just 11-Percent Positive Rating On Steam After Embracing AI: ‘I Won’t Abandon Tools That Help Our Team’",
-      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
-    },
-    {
-      "title": "Behind Closed Doors: The Unique Personalities of XBOX Studios",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Marbles on Stream developer says it won't \"abandon\" AI tools after Twitch boycott and Steam review backlash",
-      "error": "Cuerpo con menos de 4 párrafos"
-    },
-    {
-      "title": "Asus, Acer, and MSI inventories rocket as they seek to protect themselves from price rises",
-      "error": "Titular demasiado genérico"
     }
   ]
 }
