@@ -1,41 +1,53 @@
 {
-  "at": "2026-12-29T06:32:42.602Z",
+  "at": "2026-12-30T06:32:52.422Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
-  "feedArticles": 393,
-  "candidates": 13,
+  "feedArticles": 286,
+  "candidates": 12,
   "created": [
-    "desarrollador-de-tabletop-simulator-aclara-el-uso-de-inteligencia-artificial",
-    "creador-de-gesundheit-denuncia-version-no-autorizada-en-steam"
+    "el-juego-girls-frontline-the-lunasia-covenant-abre-su-pre-inscripcion",
+    "el-juego-bingo-blitz-ofrece-creditos-gratuitos-diarios"
   ],
   "scheduled": [
     {
-      "slug": "desarrollador-de-tabletop-simulator-aclara-el-uso-de-inteligencia-artificial",
-      "publishAt": "2026-12-29T07:00:00.000Z"
+      "slug": "el-juego-girls-frontline-the-lunasia-covenant-abre-su-pre-inscripcion",
+      "publishAt": "2026-12-30T07:00:00.000Z"
     },
     {
-      "slug": "creador-de-gesundheit-denuncia-version-no-autorizada-en-steam",
-      "publishAt": "2026-12-29T09:00:00.000Z"
+      "slug": "el-juego-bingo-blitz-ofrece-creditos-gratuitos-diarios",
+      "publishAt": "2026-12-30T09:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "Free Bingo Blitz credits (December 2026)",
+      "title": "Playing James Bond in a videogame 'felt the closest thing to theater,' says 007: First Light lead Patrick Gibson",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "The 15 Best Gaming Surprises In 2026",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Steam slop is a problem, but stricter Valve curation is a fraught solution",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "Twitch Racing Game Plummets To Just 11-Percent Positive Rating On Steam After Embracing AI: ‘I Won’t Abandon Tools That Help Our Team’",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Behind Closed Doors: The Unique Personalities of XBOX Studios",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "Otome Game Starry Sky: Spring Memories Will Be in English on PC",
-      "error": "Titular demasiado genérico"
+      "title": "Marbles on Stream developer says it won't \"abandon\" AI tools after Twitch boycott and Steam review backlash",
+      "error": "Cuerpo con menos de 4 párrafos"
     },
     {
-      "title": "PC Gamer's hardware reviews of 2026: The PC gear which scored the highest... and the pariahs which scored the lowest",
+      "title": "Asus, Acer, and MSI inventories rocket as they seek to protect themselves from price rises",
       "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "The Elder Scrolls: A Legacy of Innovation",
-      "error": "Descripción demasiado larga (máximo 220 caracteres)"
     }
   ]
 }
