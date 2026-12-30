@@ -629,6 +629,11 @@ test('descarta piezas editoriales, de opinión, listas y secciones fijas', () =>
   assert.equal(editorial('8 Must-Play JRPGs For People With Real-Life Schedules'), true);
   assert.equal(editorial("2026's Weirdest Little Guys in Video Games, Ranked"), true);
   assert.equal(editorial('The Sunday Papers'), true);
+  assert.equal(
+    editorial("Two First-Party Xbox Games Feature In Digital Foundry's Graphics Of The Year Awards"),
+    true
+  );
+  assert.equal(editorial('Digital Foundry premia gráficos de Halo y Gears of War'), true);
   assert.equal(editorial('The Year Of Burnout'), true);
   assert.equal(
     editorial('The Year Of Burnout', 'https://kotaku.com/the-year-of-burnout-2001012953'),
@@ -718,6 +723,28 @@ test('bloquea noticias de enlaces, códigos y recompensas gratuitas', () => {
   );
   assert.equal(
     commercialBlocked('Genshin Impact redeem codes', 'New gift codes are available this week.'),
+    true
+  );
+  assert.equal(
+    commercialBlocked(
+      'Free Bingo Blitz credits (December 2026)',
+      'Daily links to claim free credits in Bingo Blitz, updated every day.'
+    ),
+    true
+  );
+  assert.equal(
+    commercialBlocked(
+      'Bingo Blitz ofrece créditos gratuitos diarios',
+      'Enlaces diarios para conseguir créditos gratuitos y recompensas en el juego.'
+    ),
+    true
+  );
+  assert.equal(
+    isBlockedCommercialTopic({
+      title: 'Bingo Blitz daily links',
+      summary: 'Updated links for the game.',
+      link: 'https://www.pcgamesn.com/bingo-blitz/free-credits'
+    }),
     true
   );
   assert.equal(
