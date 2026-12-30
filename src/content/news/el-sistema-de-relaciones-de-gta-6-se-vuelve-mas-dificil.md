@@ -1,13 +1,13 @@
 ---
 title: "El sistema de relaciones de GTA 6 se vuelve más difícil"
 description: "Un parche reciente ha reducido los puntos de relación en GTA 6, lo que hace que sea más fácil arruinar la relación entre los protagonistas, según un dataminer, lo que puede afectar la experiencia de juego"
-date: 2026-12-30T11:31:00.000Z
+date: 2026-12-30T17:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/35dd500bdd212/large.jpg"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 El sistema de relaciones de GTA 6 se ha vuelto más difícil tras un parche reciente que ha reducido los puntos de relación que se obtienen al realizar ciertas actividades. Esto hace que sea más fácil arruinar la relación entre los protagonistas Jason y Lucia.
