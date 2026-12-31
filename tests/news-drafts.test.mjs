@@ -634,6 +634,40 @@ test('descarta piezas editoriales, de opinión, listas y secciones fijas', () =>
     true
   );
   assert.equal(editorial('Digital Foundry premia gráficos de Halo y Gears of War'), true);
+  assert.equal(
+    editorial(
+      'Does This Man Have the Strangest Job at an XBOX Studio?',
+      'https://news.xbox.com/en-us/2026/12/30/blizzard-historian-interview-xbox/'
+    ),
+    true
+  );
+  assert.equal(
+    editorial('Noticia normal', 'https://news.xbox.com/en-us/2026/12/30/blizzard-historian-interview-xbox/'),
+    true
+  );
+  assert.equal(
+    editorial(
+      'Seven Original Xbox Games We Hope To See More Of In 2027',
+      'https://www.purexbox.com/news/2026/12/seven-original-xbox-games-we-hope-to-see-more-of-in-2027'
+    ),
+    true
+  );
+  assert.equal(
+    editorial(
+      "9 Gaming New Year's Resolutions You Might Actually Keep in 2027",
+      'https://www.polygon.com/gaming-new-years-resolutions-2027/'
+    ),
+    true
+  );
+  assert.equal(editorial('Los jugadores intentan cumplir sus propósitos de año nuevo'), true);
+  assert.equal(editorial('El mod Wuber de WoW: Forever ofrece ventajas a donantes'), false);
+  assert.equal(
+    editorial(
+      'El Winterfest de Fortnite ofrece Infinite Hours el 2 de enero',
+      'https://www.destructoid.com/fortnite-winterfest-infinite-hours-jan-2-timings-and-perks/'
+    ),
+    false
+  );
   assert.equal(editorial('The Year Of Burnout'), true);
   assert.equal(
     editorial('The Year Of Burnout', 'https://kotaku.com/the-year-of-burnout-2001012953'),
