@@ -1,42 +1,44 @@
 {
-  "at": "2026-12-30T14:33:02.281Z",
+  "at": "2026-12-31T06:32:56.038Z",
   "requested": 4,
   "aiCalls": 10,
   "published": false,
-  "feedArticles": 395,
+  "feedArticles": 393,
   "candidates": 12,
   "created": [
-    "digital-foundry-premia-graficos-de-halo-y-gears-of-war",
-    "el-sistema-de-relaciones-de-gta-6-se-vuelve-mas-dificil",
-    "el-juego-meccha-chameleon-supera-los-22-millones-de-ventas"
+    "el-historiador-de-blizzard-sean-copeland-lidera-el-equipo"
   ],
   "scheduled": [
     {
-      "slug": "digital-foundry-premia-graficos-de-halo-y-gears-of-war",
-      "publishAt": "2026-12-30T15:00:00.000Z"
-    },
-    {
-      "slug": "el-sistema-de-relaciones-de-gta-6-se-vuelve-mas-dificil",
-      "publishAt": "2026-12-30T17:00:00.000Z"
-    },
-    {
-      "slug": "el-juego-meccha-chameleon-supera-los-22-millones-de-ventas",
-      "publishAt": "2026-12-30T19:00:00.000Z"
+      "slug": "el-historiador-de-blizzard-sean-copeland-lidera-el-equipo",
+      "publishAt": "2026-12-31T07:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "PC Gamer's most-read news stories of 2026: Fallout, layoffs, crime, and more Fallout",
+      "title": "'This is a call to arms,' says Game UI Database creator after AI-generated copycat website crops up",
       "error": "Titular demasiado genérico"
     },
     {
-      "title": "Xbox Ends 2026 with More Changes, More Drama, and Still No Plan",
-      "error": "Titular demasiado genérico"
-    },
-    {
-      "title": "Arcade Archives Kung-Fu Taikun launches December 31",
+      "title": "WoW: Forever Uber-style taxi mod caught giving advantages to real money supporters",
       "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "Grand Theft Auto is among the most-played games on Steam in 2026 twice over, so I shudder to think of the records it will break next year",
+      "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Xbox & Microsoft Maintain Their Dominance Over Annual 'Most Covered' Gaming Companies List",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Half of Steam’s best-selling games of 2026 came from new and independent studios",
+      "error": "Cuerpo con menos de 4 párrafos"
+    },
+    {
+      "title": "Ex-PlayStation boss says console wars were \"theater\" and Sony, Xbox, and Nintendo are \"cordial\"",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
     }
   ]
 }
