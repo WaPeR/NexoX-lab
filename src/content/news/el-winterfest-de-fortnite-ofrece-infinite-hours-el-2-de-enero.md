@@ -1,14 +1,14 @@
 ---
 title: "El Winterfest de Fortnite ofrece Infinite Hours el 2 de enero"
 description: "Epic Games anuncia dos ventanas de Infinite Hours durante el Winterfest, que comenzará el 2 de enero, con recompensas y beneficios para los jugadores"
-date: 2026-12-31T07:52:57.000Z
+date: 2026-12-31T19:00:00.000Z
 featured: false
 image: ""
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 El desarrollador de Fortnite, Epic Games, ha anunciado que el Winterfest de Fortnite contará con dos ventanas de Infinite Hours a partir del 2 de enero. Esta es la tercera vez que se celebra este evento durante las celebraciones del Winterfest, y la primera en la que se incluirán beneficios para Froz.
