@@ -1,14 +1,14 @@
 ---
 title: "Microsoft revive juegos de Xbox con remakes en 2027"
 description: "Seis juegos originales de Xbox podrían tener remakes o actualizaciones en 2027, incluyendo Fable y Star Wars: Knights of the Old Republic, según anuncios y rumores"
-date: 2026-12-31T12:34:00.000Z
+date: 2026-12-31T15:00:00.000Z
 featured: false
 image: "https://images.purexbox.com/ea015fe4fd554/large.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los remakes de juegos clásicos generan mucho interés entre los jugadores, y en este caso, Microsoft parece estar apostando por la nostalgia con varios títulos de su consola original. Fable, por ejemplo, tiene una fecha de lanzamiento confirmada para el 23 de febrero, y se espera que sea un éxito de ventas.
