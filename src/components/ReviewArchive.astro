@@ -6,7 +6,6 @@ import { withBase } from '../lib/paths';
 import { getCollection } from 'astro:content';
 import { getHomeFeed, HOME_PAGE_SIZE } from '../lib/home-feed.js';
 import { contentPath, getContentType } from '../lib/content-types.js';
-import { getGameGroups, getPlatformGroups } from '../lib/taxonomy.js';
 import { buildWebsite, graph } from '../lib/jsonld.js';
 import { formatPublicationDate } from '../lib/publication-date.js';
 
@@ -22,8 +21,6 @@ const feedEntries = [
   ...news.map((entry) => ({ entry, type: 'noticias' })),
   ...previews.map((entry) => ({ entry, type: 'previews' }))
 ];
-const published = feedEntries.filter(({ entry }) => !entry.data.draft);
-const gameEntries = published.filter(({ type }) => type !== 'noticias');
 const feed = getHomeFeed(feedEntries);
 const page = Math.min(feed.totalPages, Math.max(1, Math.floor(Number(pageNumber)) || 1));
 const items = feed.items.slice((page - 1) * HOME_PAGE_SIZE, page * HOME_PAGE_SIZE);
@@ -31,15 +28,6 @@ const featured = page === 1 ? feed.featured : undefined;
 const featuredType = featured ? getContentType(featured.type) : null;
 const pagePath = (number: number) => (number <= 1 ? '/' : `/pagina/${number}/`);
 const title = page === 1 ? 'NexoX' : `Publicaciones — Página ${page}`;
-const games = getGameGroups(gameEntries).length;
-const platforms = getPlatformGroups(published).length;
-const rail = [
-  { label: 'Reviews', href: '/reviews/', count: published.filter(({ type }) => type === 'reviews').length },
-  { label: 'Previews', href: '/previews/', count: published.filter(({ type }) => type === 'previews').length },
-  { label: 'Noticias', href: '/noticias/', count: published.filter(({ type }) => type === 'noticias').length },
-  { label: 'Juegos', href: '/juegos/', count: games },
-  { label: 'Plataformas', href: '/plataformas/', count: platforms }
-];
 const jsonld = graph(buildWebsite(Astro.site));
 ---
 
@@ -52,16 +40,8 @@ const jsonld = graph(buildWebsite(Astro.site));
   <section class="hero hero--compact">
     <span class="eyebrow">NexoX · Tu punto de encuentro</span>
     <h1>Aquí empieza tu próximo juego.</h1>
+    <p class="lead">Reviews, previews y noticias de videojuegos, sin ruido ni spoilers.</p>
   </section>
-
-  <nav class="home-rail" aria-label="Explorar secciones">
-    {rail.map((item) => (
-      <a class="rail-card" href={withBase(item.href)}>
-        <span class="rail-count">{item.count}</span>
-        <span class="rail-label">{item.label}</span>
-      </a>
-    ))}
-  </nav>
 
   {featured && (
     <section class="featured-block" aria-labelledby="featured-label">
@@ -97,13 +77,7 @@ const jsonld = graph(buildWebsite(Astro.site));
 
   <section aria-labelledby="latest">
     <header class="latest-head">
-      <div>
-        <h2 id="latest">{page === 1 ? 'Últimas publicaciones' : `Publicaciones — Página ${page}`}</h2>
-        <p class="meta">
-          {feed.total} {feed.total === 1 ? 'publicación' : 'publicaciones'}
-          {feed.total > 0 ? ` · Página ${page} de ${feed.totalPages}` : ''}
-        </p>
-      </div>
+      <h2 id="latest">{page === 1 ? 'Últimas publicaciones' : `Publicaciones — Página ${page}`}</h2>
     </header>
     <div class="grid">
       {items.map(({ entry, type }) => (
@@ -122,50 +96,18 @@ const jsonld = graph(buildWebsite(Astro.site));
 
 <style>
   .hero--compact {
-    padding: 6px 0 20px;
+    padding: 6px 0 24px;
   }
 
   .hero--compact h1 {
     max-width: 940px;
+    margin-bottom: 10px;
+  }
+
+  .hero--compact .lead {
+    max-width: 620px;
     margin-bottom: 0;
-  }
-
-  .home-rail {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    margin: 0 0 34px;
-    padding: 10px;
-    border: 1px solid #262a3b;
-    border-radius: 16px;
-    background: #10131d;
-  }
-
-  .rail-card {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    transition: background .16s ease;
-  }
-
-  .rail-card:hover {
-    background: #1a1e2b;
-  }
-
-  .rail-count {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--accent);
-  }
-
-  .rail-label {
-    color: #b8bed1;
-    font-size: 13px;
-    font-weight: 650;
+    font-size: 18px;
   }
 
   .featured-block {
@@ -223,26 +165,11 @@ const jsonld = graph(buildWebsite(Astro.site));
   }
 
   .latest-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px 20px;
     margin-bottom: 18px;
   }
 
   .latest-head h2 {
-    margin: 0 0 4px;
-  }
-
-  .latest-head .meta {
     margin: 0;
-  }
-
-  @media (max-width: 820px) {
-    .home-rail {
-      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-    }
   }
 
   @media (max-width: 700px) {

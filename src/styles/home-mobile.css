@@ -3,8 +3,9 @@
   body .site-header > .site-search:not([open]) { top: 15px; }
   body .primary-nav a { min-height: 36px; padding: 0 7px; }
   body main { padding: 26px 0 20px; }
-  body .hero.hero--compact { padding: 8px 0 16px; }
-  body .hero.hero--compact h1 { margin: 10px 0 0; }
+  body .hero.hero--compact { padding: 8px 0 18px; }
+  body .hero.hero--compact h1 { margin: 10px 0 8px; }
+  body .hero.hero--compact .lead { font-size: 16px; line-height: 1.45; margin-bottom: 0; }
   body .featured-block { margin-bottom: 28px; }
   body .archive-pagination { margin-top: 24px; }
   body .taxonomy-grid { gap: 12px; }

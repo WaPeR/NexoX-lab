@@ -42,7 +42,6 @@ const isHome = path === withBase('/') || path.startsWith(withBase('/pagina/'));
 const isReviews = path.startsWith(withBase('/reviews/'));
 const isNews = path.startsWith(withBase('/noticias/'));
 const isPreviews = path.startsWith(withBase('/previews/'));
-const isGames = path.startsWith(withBase('/juegos/'));
 const jsonldText = jsonld ? JSON.stringify(jsonld).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
@@ -88,7 +87,6 @@ const jsonldText = jsonld ? JSON.stringify(jsonld).replace(/</g, '\\u003c') : ''
         <a href={withBase('/reviews/')} aria-current={isReviews ? 'location' : undefined}>Reviews</a>
         <a href={withBase('/previews/')} aria-current={isPreviews ? 'location' : undefined}>Previews</a>
         <a href={withBase('/noticias/')} aria-current={isNews ? 'location' : undefined}>Noticias</a>
-        <a href={withBase('/juegos/')} aria-current={isGames ? 'location' : undefined}>Juegos</a>
       </nav>
       <HeaderSearch />
     </header>
