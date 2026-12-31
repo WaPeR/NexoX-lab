@@ -1,13 +1,13 @@
 ---
 title: "El historiador de Blizzard, Sean Copeland, lidera el equipo"
 description: "Con 20 años de experiencia, Copeland mantiene la coherencia de las franquicias de Blizzard, como World of Warcraft y Hearthstone, desde 2003"
-date: 2026-12-30T17:00:00.000Z
+date: 2026-12-31T07:00:00.000Z
 featured: false
 image: "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/WoW_Camelot_Announce_Zones_Dalaran_021-1-67c41707f0b3c169f6bb.jpg"
 imageAlt: ""
 platforms: []
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, cuando se habla de empleos en la industria de los videojuegos, se mencionan puestos como desarrolladores, directores, testers, artistas o escritores, pero hay un cargo menos conocido: el historiador de juegos. Sean Copeland, el historiador jefe de Blizzard, es el encargado de mantener la coherencia y la continuidad de las franquicias de la empresa, como World of Warcraft o Hearthstone.
