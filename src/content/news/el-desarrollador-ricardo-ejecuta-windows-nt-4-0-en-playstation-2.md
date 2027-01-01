@@ -1,7 +1,7 @@
 ---
 title: "El desarrollador Ricardo ejecuta Windows NT 4.0 en PlayStation 2"
 description: "El proyecto ps2nt permite ejecutar Windows NT 4.0 en PlayStation 2, gracias a un firmware de código abierto que emula instrucciones y parchea diferencias críticas"
-date: 2026-12-31T16:47:27.000Z
+date: 2027-01-01T09:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/aQEJAyVdTaJvDAD6pQKVo3-1920-80.jpg"
 imageAlt: ""
@@ -12,7 +12,7 @@ platforms:
   - "Android"
   - "iOS"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los intentos de ejecutar sistemas operativos antiguos en consolas de videojuegos no tienen éxito, pero el desarrollador Ricardo ha logrado ejecutar Windows NT 4.0 en PlayStation 2. Esto se ha conseguido gracias a un firmware de código abierto llamado ps2nt, que emula instrucciones y parchea diferencias críticas entre el procesador de la consola y el que requiere el sistema operativo.
