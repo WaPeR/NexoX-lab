@@ -660,6 +660,29 @@ test('descarta piezas editoriales, de opinión, listas y secciones fijas', () =>
     true
   );
   assert.equal(editorial('Los jugadores intentan cumplir sus propósitos de año nuevo'), true);
+  assert.equal(editorial("5 Surprising Truths Hiding in Steam's Best-Selling Games of 2026"), true);
+  assert.equal(editorial('Procedural Generation: The curous case of the detective game boom'), true);
+  assert.equal(
+    editorial(
+      'EverQuest Legends and WoW: Forever won over this MMO hater by recalling the best parts of MUDs'
+    ),
+    true
+  );
+  assert.equal(editorial('Behind Closed Doors: The Unique Personalities of XBOX Studios'), true);
+  assert.equal(
+    editorial("STALKER 2 Team Teases Its 'Next Chapter' Coming In 2027"),
+    false
+  );
+  assert.equal(
+    editorial("Warren Spector's cancelled stealth game goes open source as fate of studio remains unknown"),
+    false
+  );
+  assert.equal(
+    editorial(
+      'Anti-Piracy Measure Reportedly Morphs Cutesy New Ant Colony Sim Into A Horror Game With Multiple Endings'
+    ),
+    false
+  );
   assert.equal(editorial('El mod Wuber de WoW: Forever ofrece ventajas a donantes'), false);
   assert.equal(
     editorial(

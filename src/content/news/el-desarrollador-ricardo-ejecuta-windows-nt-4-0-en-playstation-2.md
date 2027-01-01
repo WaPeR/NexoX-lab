@@ -5,12 +5,7 @@ date: 2027-01-01T09:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/aQEJAyVdTaJvDAD6pQKVo3-1920-80.jpg"
 imageAlt: ""
-platforms:
-  - "PlayStation 5"
-  - "PlayStation 4"
-  - "PC"
-  - "Android"
-  - "iOS"
+platforms: []
 youtube: ""
 draft: false
 ---
