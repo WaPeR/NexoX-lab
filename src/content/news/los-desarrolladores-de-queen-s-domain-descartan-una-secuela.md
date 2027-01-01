@@ -1,7 +1,7 @@
 ---
 title: "Los desarrolladores de Queen's Domain descartan una secuela"
 description: "El estudio Freshly Baked Games planea un nuevo juego inspirado en Resident Evil, con un enfoque en acción y poder"
-date: 2026-12-31T20:43:37.000Z
+date: 2027-01-01T07:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
 imageAlt: ""
@@ -9,7 +9,7 @@ platforms:
   - "Nintendo Switch"
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 Generalmente, los juegos que sorprenden a los jugadores suelen tener secuelas, pero en el caso de Queen's Domain, su equipo de desarrollo ha decidido no seguir esta ruta. En una entrevista con Polygon, Eric Berger, de Freshly Baked Games, explicó que uno de los principios básicos de su estudio es no hacer secuelas, sino crear un universo conectado.
