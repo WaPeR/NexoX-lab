@@ -1,39 +1,41 @@
 {
-  "at": "2026-12-31T14:32:38.899Z",
+  "at": "2027-01-01T06:32:51.970Z",
   "requested": 4,
-  "aiCalls": 9,
+  "aiCalls": 10,
   "published": false,
   "feedArticles": 393,
-  "candidates": 12,
+  "candidates": 14,
   "created": [
-    "microsoft-revive-juegos-de-xbox-con-remakes-en-2027",
-    "los-jugadores-intentan-cumplir-sus-propositos-de-ano-nuevo",
-    "el-winterfest-de-fortnite-ofrece-infinite-hours-el-2-de-enero",
-    "el-mod-wuber-de-wow-forever-ofrece-ventajas-a-donantes"
+    "los-desarrolladores-de-queen-s-domain-descartan-una-secuela",
+    "el-desarrollador-ricardo-ejecuta-windows-nt-4-0-en-playstation-2"
   ],
   "scheduled": [
     {
-      "slug": "microsoft-revive-juegos-de-xbox-con-remakes-en-2027",
-      "publishAt": "2026-12-31T15:00:00.000Z"
+      "slug": "los-desarrolladores-de-queen-s-domain-descartan-una-secuela",
+      "publishAt": "2027-01-01T07:00:00.000Z"
     },
     {
-      "slug": "los-jugadores-intentan-cumplir-sus-propositos-de-ano-nuevo",
-      "publishAt": "2026-12-31T17:00:00.000Z"
-    },
-    {
-      "slug": "el-winterfest-de-fortnite-ofrece-infinite-hours-el-2-de-enero",
-      "publishAt": "2026-12-31T19:00:00.000Z"
-    },
-    {
-      "slug": "el-mod-wuber-de-wow-forever-ofrece-ventajas-a-donantes",
-      "publishAt": "2026-12-31T21:00:00.000Z"
+      "slug": "el-desarrollador-ricardo-ejecuta-windows-nt-4-0-en-playstation-2",
+      "publishAt": "2027-01-01T09:00:00.000Z"
     }
   ],
   "duplicates": [],
   "failures": [
     {
-      "title": "'This is a call to arms,' says Game UI Database creator after AI-generated copycat website crops up",
+      "title": "Warren Spector's cancelled stealth game goes open source as fate of studio remains unknown",
+      "error": "Cuerpo demasiado largo (máximo 1500 caracteres)"
+    },
+    {
+      "title": "5 Surprising Truths Hiding in Steam's Best-Selling Games of 2026",
       "error": "Titular demasiado genérico"
+    },
+    {
+      "title": "Anti-Piracy Measure Reportedly Morphs Cutesy New Ant Colony Sim Into A Horror Game With Multiple Endings",
+      "error": "Noticia ajena al videojuego (cine, TV u otros medios)"
+    },
+    {
+      "title": "Procedural Generation: The curous case of the detective game boom",
+      "error": "Descripción demasiado corta o sin datos"
     }
   ]
 }
