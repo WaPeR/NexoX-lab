@@ -1,14 +1,14 @@
 ---
 title: "El mod Skyblivion de The Elder Scrolls 4: Oblivion ya tiene fecha de lanzamiento"
 description: "Skyblivion se lanzará el 20 de marzo de 2027, fecha que coincide con el aniversario de Oblivion, y contará con más de 30 minutos de nuevo metraje"
-date: 2027-01-01T17:50:25.000Z
+date: 2027-01-02T07:00:00.000Z
 featured: false
 image: "https://cdn.mos.cms.futurecdn.net/6offQUY4CXebir2TC27dMd-1920-80.jpg"
 imageAlt: ""
 platforms:
   - "PC"
 youtube: ""
-draft: true
+draft: false
 ---
 
 El mod Skyblivion, que remonta a 2012, finalmente tiene una fecha de lanzamiento. El equipo de desarrollo ha anunciado que estará disponible el 20 de marzo de 2027, coincidiendo con el aniversario del lanzamiento de The Elder Scrolls 4: Oblivion en 2006.
